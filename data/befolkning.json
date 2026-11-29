@@ -1,0 +1,18 @@
+{
+  "verifisert": false,
+  "merk": "Alt her er spilltall satt for balansens skyld. Folketallet er bare grovt tilpasset 227 626 i 1900 og 241 834 i 1910. Hvilke strøk tilflytterne kommer til, er ikke kontrollert.",
+  "plass_per_kvartal": {"mur": 600, "leiegard": 800, "trehus": 440, "villa": 180, "slum": 800},
+  "tilflytterstrok": ["vika", "hammersborg", "vaterland", "gronland", "grunerlokka", "sagene", "torshov", "bjolsen", "rodelokka", "toyen", "kampen", "valerenga"],
+  "fylt_ved_start": {"tilflytter": 1.04, "andre": 0.86},
+  "tilflytting": [7000, 8000, 9000, 10000, 9000, 8000, 1000, 1000, 1500, 1800, 2200, 2500],
+  "privat_andel": [0.7, 0.7, 0.7, 0.7, 0.7, 0.65, 0.4, 0.4, 0.45, 0.45, 0.5, 0.5],
+  "slum_toleranse": 1.1,
+  "arbeid": {
+    "andel_i_arbeid": 0.4,
+    "dekning_ved_start": 0.95,
+    "privat_dekning_av_nye": 0.85,
+    "krakk_periode": 7,
+    "krakk_tap": 0.05,
+    "jobber_per_fabrikk": 800
+  }
+}

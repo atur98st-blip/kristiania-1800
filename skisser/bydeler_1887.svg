@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1325" height="1250" viewBox="135 0 530 500" font-family="Georgia, 'Times New Roman', serif" fill="#2b2118">
+  <defs>
+    <pattern id="tett" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect x="0.5" y="0.5" width="3.8" height="3.4" fill="#a9452b"/>
+    </pattern>
+    <pattern id="spredt" width="10" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+      <rect x="1" y="1" width="2.6" height="2.2" fill="#8a5a3c"/>
+      <rect x="6" y="5.5" width="2" height="2" fill="#8a5a3c"/>
+    </pattern>
+    <clipPath id="ramme"><rect x="143" y="7" width="514" height="442"/></clipPath>
+  </defs>
+
+  <rect x="135" y="0" width="530" height="500" fill="#2a221c"/>
+  <rect x="143" y="7" width="514" height="442" fill="#e9dcba"/>
+
+  <g clip-path="url(#ramme)">
+    <!-- bydeler -->
+    <g id="bydeler" stroke="#5c4630" stroke-width="0.8" stroke-linejoin="round">
+      <path id="ytre_vest" fill="#c9cf9f" d="M150 360 L166 305 200 272 253 185 298 172 318 120 335 90 345 150 365 215 390 250 340 262 292 290 290 345 303 380 292 393 278 404 255 408 225 404 188 386 160 366 Z"/>
+      <path id="akerselva" fill="#d9b48f" d="M335 90 L333 45 350 20 385 24 425 80 450 115 478 195 495 235 470 255 440 256 418 258 390 250 365 215 345 150 Z"/>
+      <path id="sentrum_vika" fill="#e5c777" d="M390 250 L418 258 425 290 436 318 452 338 435 345 428 378 420 396 396 403 377 396 372 378 364 368 348 372 334 360 318 372 303 380 290 345 292 290 340 262 Z"/>
+      <path id="indre_ost" fill="#d49a7c" d="M418 258 L440 256 470 255 495 235 520 265 515 320 495 352 476 352 452 338 436 318 425 290 Z"/>
+      <path id="ytre_ost" fill="#cdbd8c" d="M495 235 L535 232 598 268 640 288 600 322 560 340 520 362 495 372 495 352 515 320 520 265 Z"/>
+    </g>
+
+    <!-- bebyggelse -->
+    <g id="tett_bebyggelse" fill="url(#tett)">
+      <path d="M300 300 L322 282 345 268 380 258 415 262 424 292 434 320 428 342 400 346 372 340 352 345 330 340 332 322 352 318 350 303 318 296 Z"/>
+      <path d="M404 170 L425 163 440 185 446 225 436 250 418 248 400 225 392 200 Z"/>
+      <path d="M445 265 L468 262 492 285 505 305 490 314 468 296 448 298 Z"/>
+      <path d="M520 248 L540 244 548 262 530 272 518 264 Z"/>
+      <path d="M560 262 L585 256 596 276 574 288 562 278 Z"/>
+      <path d="M420 24 L430 30 424 46 410 40 Z"/>
+      <path d="M368 96 L382 100 386 128 372 132 Z"/>
+      <path d="M425 120 L440 126 450 160 432 158 Z"/>
+    </g>
+    <g id="spredt_bebyggelse" fill="url(#spredt)">
+      <path d="M205 300 L245 250 300 230 355 232 385 252 340 264 296 292 288 345 255 372 205 365 175 345 Z"/>
+      <path d="M350 55 L390 50 420 110 440 190 405 165 375 175 355 130 Z"/>
+      <path d="M498 275 L522 285 548 300 590 292 570 325 515 340 500 330 Z"/>
+    </g>
+
+    <!-- parker -->
+    <g fill="#9fb07a" stroke="#6f7f50" stroke-width="0.6">
+      <ellipse cx="312" cy="311" rx="20" ry="14"/>
+      <ellipse cx="366" cy="232" rx="13" ry="16"/>
+      <ellipse cx="490" cy="248" rx="14" ry="10"/>
+    </g>
+
+    <!-- fjord -->
+    <path id="fjord" fill="#9fbcc0" stroke="#4f7077" stroke-width="1" d="M143 358 L160 366 188 386 225 404 255 408 278 404 292 393 303 380 318 372 334 360 348 372 364 368 372 378 377 396 396 403 420 396 428 378 435 345 452 338 466 352 476 352 495 350 490 368 482 386 500 406 514 430 524 449 L143 449 Z"/>
+
+    <!-- elv -->
+    <path id="elv" fill="none" stroke="#4f7f8c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M346 7 L348 22 346 37 362 54 373 65 362 84 366 108 360 132 370 155 378 161 375 174 377 186 383 199 381 212 388 227 391 240 399 249 416 252 424 257 439 256 440 278 441 297 444 307 449 330 452 339"/>
+
+    <!-- jernbane -->
+    <g fill="none">
+      <path stroke="#2b2118" stroke-width="2" d="M429 314 L460 315 500 308 560 296 610 275 662 250 M463 315 L480 335 500 365 530 395 580 430 600 449 M348 353 L330 358 300 352 250 340 190 338 143 325"/>
+      <path stroke="#e9dcba" stroke-width="0.9" stroke-dasharray="4 4" d="M429 314 L460 315 500 308 560 296 610 275 662 250 M463 315 L480 335 500 365 530 395 580 430 600 449 M348 353 L330 358 300 352 250 340 190 338 143 325"/>
+    </g>
+
+    <!-- bygrense 1878 -->
+    <path id="bygrense" fill="none" stroke="#7a1f1f" stroke-width="1.4" stroke-dasharray="7 3" d="M150 360 L166 305 200 272 253 185 298 172 318 120 335 90 333 45 350 20 385 24 425 80 450 115 478 195 495 235 535 232 598 268 640 288 600 322 560 340 520 362 495 372"/>
+
+    <!-- landemerker -->
+    <g id="landemerker" fill="#2b2118">
+      <rect x="303" y="307" width="12" height="9"/>
+      <rect x="342" y="307" width="10" height="7"/>
+      <path d="M367 326 L367 320 372 315 377 320 377 326 Z"/>
+      <path d="M372 372 L380 360 392 364 390 376 380 380 Z" fill="#6b5a48"/>
+      <rect x="423" y="311" width="12" height="6"/>
+      <rect x="343" y="350" width="9" height="5"/>
+    </g>
+    <g font-size="7" paint-order="stroke" stroke="#f2e8cc" stroke-width="2.4" stroke-linejoin="round">
+      <text x="309" y="326" text-anchor="middle">Slottet</text>
+      <text x="344" y="303" text-anchor="middle">Universitetet</text>
+      <text x="376" y="336" text-anchor="middle">Stortinget</text>
+      <text x="386" y="390" text-anchor="middle">Akershus</text>
+      <text x="431" y="308" text-anchor="middle">Østbanen</text>
+      <text x="338" y="348" text-anchor="end">Vestbanen</text>
+      <text x="338" y="394" font-style="italic">Piperviken</text>
+      <text x="436" y="372" font-style="italic">Bjørvika</text>
+      <text x="354" y="75" font-style="italic" text-anchor="end">Akerselva</text>
+    </g>
+
+    <!-- bydelsnavn -->
+    <g font-size="12" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#f2e8cc" stroke-width="3.4" stroke-linejoin="round">
+      <text x="238" y="292">Ytre vest</text>
+      <text x="402" y="140">Akerselva</text>
+      <text x="356" y="281">Sentrum og Vika</text>
+      <text x="478" y="284">Indre øst</text>
+      <text x="566" y="308">Ytre øst</text>
+    </g>
+    <g font-size="7" text-anchor="middle" paint-order="stroke" stroke="#f2e8cc" stroke-width="2.4" stroke-linejoin="round">
+      <text x="402" y="151">Sagene og Grünerløkka</text>
+      <text x="478" y="294">Grønland og Vaterland</text>
+      <text x="566" y="318">Kampen og Vålerenga</text>
+    </g>
+
+    <!-- tittel -->
+    <g text-anchor="middle">
+      <text x="226" y="42" font-size="12" letter-spacing="3">KART OVER</text>
+      <text x="226" y="62" font-size="19" font-weight="bold" letter-spacing="2">KRISTIANIA</text>
+      <text x="226" y="79" font-size="10">1887</text>
+    </g>
+
+    <!-- nordpil -->
+    <g stroke="#2b2118" stroke-width="1.2" fill="none">
+      <path d="M634 110 L606 50 M606 50 L606 62 M606 50 L615 58"/>
+    </g>
+    <text x="600" y="45" font-size="10">N</text>
+  </g>
+
+  <rect x="143" y="7" width="514" height="442" fill="none" stroke="#8a6a3a" stroke-width="2"/>
+
+  <!-- tegnforklaring -->
+  <g font-size="8" fill="#e9dcba">
+    <rect x="145" y="460" width="12" height="8" fill="url(#tett)" stroke="#e9dcba" stroke-width="0.5"/>
+    <text x="162" y="467">Tett bebyggelse</text>
+    <rect x="245" y="460" width="12" height="8" fill="#e9dcba"/><rect x="245" y="460" width="12" height="8" fill="url(#spredt)"/>
+    <text x="262" y="467">Spredt bebyggelse</text>
+    <path d="M354 464 h22" stroke="#d4766a" stroke-width="1.6" stroke-dasharray="7 3"/>
+    <text x="382" y="467">Bygrensen fra 1878, omtrentlig</text>
+    <text x="145" y="484">Skisse etter Kart over Christiania 1887, Oslo byarkiv. Former og plasseringer er forenklet.</text>
+    <text x="145" y="495">Inndelingen i fem bydeler er spillets, ikke historisk.</text>
+  </g>
+</svg>

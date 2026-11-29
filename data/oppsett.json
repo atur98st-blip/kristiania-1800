@@ -1,0 +1,22 @@
+{
+  "verifisert": false,
+  "start_kroner": 1000,
+  "start_aar": 1887,
+  "aar_per_periode": 2,
+  "antall_perioder": 12,
+  "inntekt": {"innbyggere_per_krone": 300, "per_fabrikk_du_har_bygget": 40},
+  "byggetid_sekunder": 7.0,
+  "rivetid_sekunder": 2.5,
+  "bygg": [
+    {"id": "trehus", "navn": "Trehus", "pris": 80, "om": "Billige trehus tett i tett. Rimelig plass, lav standard."},
+    {"id": "leiegard", "navn": "Leiegård", "pris": 200, "om": "Murgård i fire etasjer. Mye plass og bedre standard."},
+    {"id": "fabrikk", "navn": "Fabrikk", "pris": 300, "om": "Gir arbeid og inntekt. Røyken går ut over strøkene rundt."},
+    {"id": "park", "navn": "Park", "pris": 100, "om": "Bedre luft og mer grøntareal."}
+  ],
+  "rydding": {"navn": "Rydd slum", "pris": 60, "om": "River ett slumkvartal så tomta kan bygges på igjen. Folkene blir boende i strøket, så de må få et annet sted å bo."},
+  "tiltak": [
+    {"id": "vann", "navn": "Vann og kloakk", "pris": 250, "effekt": {"vann": 30}, "om": "Vannposter og kloakk i hele strøket."},
+    {"id": "sporvei", "navn": "Sporvei", "pris": 200, "effekt": {"transport": 30}, "om": "Sporvei fra sentrum til strøket."},
+    {"id": "lokale", "navn": "Møtelokale", "pris": 120, "effekt": {"forhold": 20}, "om": "Et forsamlingslokale der arbeidsfolk kan møtes og organisere seg."}
+  ]
+}

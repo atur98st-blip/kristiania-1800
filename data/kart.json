@@ -1,0 +1,94 @@
+{
+  "verifisert": false,
+  "kilde": "Forenklet etter Kart over Christiania 1887, Oslo byarkiv. Strøkgrenser og utbygging er omtrentlige.",
+  "utsnitt": [178, 62, 432, 346],
+  "bydeler": {
+    "vest": {"navn": "Vest", "farge": "c3cb98"},
+    "sentrum": {"navn": "Sentrum", "farge": "e5c777"},
+    "akerselva": {"navn": "Akerselva", "farge": "d9b48f"},
+    "indre_ost": {"navn": "Indre øst", "farge": "d49a7c"},
+    "ost": {"navn": "Øst", "farge": "c9b783"}
+  },
+  "strok": [
+    {"id": "majorstuen", "navn": "Majorstuen", "bydel": "vest", "type": "leiegard", "start": 0.08, "slutt": 0.7, "vinkel": 24, "kjerne": [262, 245], "etikett": [248, 228],
+     "poly": [[230,215],[298,172],[318,195],[275,215],[270,248],[232,255],[215,235]]},
+    {"id": "fagerborg", "navn": "Fagerborg", "bydel": "vest", "type": "leiegard", "start": 0.15, "slutt": 0.9, "vinkel": -18, "kjerne": [295, 255], "etikett": [294, 226],
+     "poly": [[275,215],[318,195],[322,235],[300,260],[270,248]]},
+    {"id": "st_hanshaugen", "navn": "St. Hanshaugen", "bydel": "vest", "type": "leiegard", "start": 0.25, "slutt": 0.9, "vinkel": 30, "kjerne": [355, 260], "etikett": [346, 238],
+     "poly": [[318,195],[345,150],[372,220],[390,250],[340,262],[300,260],[322,235]]},
+    {"id": "homansbyen", "navn": "Homansbyen", "bydel": "vest", "type": "villa", "start": 0.75, "slutt": 0.95, "vinkel": -12, "kjerne": [305, 285], "etikett": [303, 272],
+     "poly": [[270,248],[300,260],[340,262],[345,295],[292,300],[262,280]]},
+    {"id": "frogner", "navn": "Frogner", "bydel": "vest", "type": "villa", "innslag": "leiegard", "start": 0.22, "slutt": 0.75, "vinkel": 32, "kjerne": [285, 320], "etikett": [230, 305],
+     "poly": [[200,272],[232,255],[270,248],[262,280],[292,300],[292,345],[303,380],[278,404],[240,400],[188,386],[160,366],[166,305]]},
+    {"id": "hammersborg", "navn": "Hammersborg", "bydel": "sentrum", "type": "mur", "innslag": "trehus", "start": 0.85, "slutt": 0.95, "vinkel": -20, "kjerne": [395, 285], "etikett": [366, 270],
+     "poly": [[340,262],[390,250],[405,256],[411,290],[372,300],[345,295]]},
+    {"id": "vika", "navn": "Vika", "bydel": "sentrum", "type": "mur", "innslag": "trehus", "start": 0.8, "slutt": 0.95, "vinkel": 20, "kjerne": [350, 330], "etikett": [333, 340],
+     "poly": [[292,300],[345,295],[372,300],[364,368],[348,372],[334,360],[318,372],[303,380],[292,345]]},
+    {"id": "kvadraturen", "navn": "Kvadraturen", "bydel": "sentrum", "type": "mur", "start": 0.95, "slutt": 1.0, "vinkel": -25, "kjerne": [400, 320], "etikett": [402, 356],
+     "poly": [[372,300],[411,290],[424,320],[452,340],[435,345],[428,378],[420,396],[396,403],[377,396],[372,378],[364,368]]},
+    {"id": "bjolsen", "navn": "Bjølsen", "bydel": "akerselva", "type": "leiegard", "innslag": "trehus", "start": 0.18, "slutt": 0.8, "vinkel": 28, "kjerne": [375, 105], "etikett": [358, 83],
+     "poly": [[330,75],[350,55],[385,70],[395,105],[345,115]]},
+    {"id": "sagene", "navn": "Sagene", "bydel": "akerselva", "type": "leiegard", "innslag": "fabrikk", "start": 0.45, "slutt": 0.9, "vinkel": -30, "kjerne": [375, 135], "etikett": [383, 128],
+     "poly": [[345,115],[395,105],[412,150],[358,165],[345,150]]},
+    {"id": "torshov", "navn": "Torshov", "bydel": "akerselva", "type": "leiegard", "start": 0.05, "slutt": 0.75, "vinkel": 22, "kjerne": [425, 150], "etikett": [425, 112],
+     "poly": [[385,70],[425,80],[455,130],[468,170],[412,150],[395,105]]},
+    {"id": "grunerlokka", "navn": "Grünerløkka", "bydel": "akerselva", "type": "leiegard", "innslag": "fabrikk", "start": 0.65, "slutt": 0.97, "vinkel": -22, "kjerne": [425, 230], "etikett": [410, 200],
+     "poly": [[358,165],[412,150],[440,185],[448,225],[448,258],[405,256],[390,250],[372,220]]},
+    {"id": "vaterland", "navn": "Vaterland", "bydel": "indre_ost", "type": "trehus", "innslag": "leiegard", "start": 0.9, "slutt": 0.98, "vinkel": 18, "kjerne": [428, 290], "etikett": [446, 278],
+     "poly": [[405,256],[448,258],[452,340],[424,320],[411,290]]},
+    {"id": "gronland", "navn": "Grønland", "bydel": "indre_ost", "type": "leiegard", "innslag": "trehus", "start": 0.62, "slutt": 0.95, "vinkel": -28, "kjerne": [460, 295], "etikett": [484, 332],
+     "poly": [[448,258],[470,272],[505,285],[505,320],[535,335],[500,352],[466,352],[452,338]]},
+    {"id": "rodelokka", "navn": "Rodeløkka", "bydel": "ost", "type": "trehus", "start": 0.5, "slutt": 0.85, "vinkel": 15, "kjerne": [445, 195], "etikett": [458, 188],
+     "poly": [[412,150],[468,170],[485,215],[448,225],[440,185]]},
+    {"id": "toyen", "navn": "Tøyen", "bydel": "ost", "type": "leiegard", "start": 0.15, "slutt": 0.85, "vinkel": -15, "kjerne": [465, 265], "etikett": [481, 262],
+     "poly": [[448,225],[485,215],[495,235],[510,255],[505,285],[470,272],[448,258]]},
+    {"id": "kampen", "navn": "Kampen", "bydel": "ost", "type": "trehus", "start": 0.6, "slutt": 0.92, "vinkel": 35, "kjerne": [530, 258], "etikett": [529, 245],
+     "poly": [[495,235],[548,235],[560,275],[505,285],[510,255]]},
+    {"id": "valerenga", "navn": "Vålerenga", "bydel": "ost", "type": "trehus", "start": 0.35, "slutt": 0.75, "vinkel": -8, "kjerne": [575, 285], "etikett": [555, 308],
+     "poly": [[505,285],[560,275],[598,268],[620,285],[585,320],[535,335],[505,320]]}
+  ],
+  "fjord": [[150,352],[160,366],[188,386],[225,404],[255,408],[278,404],[292,393],[303,380],[318,372],[334,360],[348,372],[364,368],[372,378],[377,396],[396,403],[420,396],[428,378],[435,345],[452,338],[466,352],[476,352],[495,350],[490,368],[482,386],[500,406],[514,430],[524,480],[150,480]],
+  "elv": [[342,20],[346,40],[362,54],[373,65],[362,84],[366,108],[360,132],[370,155],[378,161],[375,174],[377,186],[383,199],[381,212],[388,227],[391,240],[399,249],[416,252],[424,257],[439,256],[440,278],[441,297],[444,307],[449,330],[452,340]],
+  "jernbane": [
+    [[429,314],[460,315],[500,308],[560,296],[610,275],[660,252]],
+    [[463,315],[480,335],[500,365],[530,395],[580,430]],
+    [[348,353],[330,358],[300,352],[250,340],[190,338],[130,322]]
+  ],
+  "parker": [
+    {"navn": "Slottsparken", "pos": [312,311], "radius": [18,12]},
+    {"navn": "St. Hanshaugen park", "pos": [333,215], "radius": [9,11]},
+    {"navn": "Botanisk hage", "pos": [473,238], "radius": [10,8]}
+  ],
+  "gater": [
+    {"navn": "Karl Johans gate", "bredde": 2.6, "linje": [[319,314],[345,317],[372,315],[398,315],[424,313]]},
+    {"navn": "Storgata", "bredde": 2.0, "linje": [[401,308],[407,288],[414,270],[420,252]]},
+    {"navn": "Torggata", "bredde": 1.6, "linje": [[392,306],[394,285],[398,262],[402,250]]},
+    {"navn": "Drammensveien", "bredde": 2.0, "linje": [[303,318],[285,326],[255,334],[215,350],[160,356]]},
+    {"navn": "Trondheimsveien", "bredde": 2.0, "linje": [[420,252],[438,235],[446,205],[455,172],[462,140],[470,90],[490,30]]},
+    {"navn": "Maridalsveien", "bredde": 1.8, "linje": [[390,257],[378,225],[366,190],[350,150],[338,110],[322,70],[300,20]]},
+    {"navn": "Bogstadveien", "bredde": 1.8, "linje": [[318,292],[300,270],[275,255],[248,238],[210,215],[150,190]]},
+    {"navn": "Grønlandsleiret", "bredde": 1.8, "linje": [[438,296],[462,298],[485,304],[510,318],[560,335],[640,345]]},
+    {"navn": "Strømsveien", "bredde": 1.8, "linje": [[445,278],[470,268],[500,272],[540,268],[580,255],[650,225]]},
+    {"navn": "Kirkegata", "bredde": 1.3, "linje": [[396,314],[403,345],[408,372]]},
+    {"navn": "Rådhusgata", "bredde": 1.3, "linje": [[372,352],[398,345],[432,340]]}
+  ],
+  "torg": [
+    {"navn": "Stortorvet", "pos": [401,305], "radius": [6,5]},
+    {"navn": "Nytorget", "pos": [408,278], "radius": [6,5]}
+  ],
+  "landemerker": [
+    {"id": "slottet", "navn": "Slottet", "pos": [309,311], "radius": 12},
+    {"id": "gronland_kirke", "navn": "Grønland kirke", "pos": [483,288], "radius": 8},
+    {"id": "sofienberg_kirke", "navn": "Sofienberg kirke", "pos": [438,212], "radius": 8},
+    {"id": "var_frelsers", "navn": "Vår Frelsers kirke", "pos": [409,306], "radius": 6},
+    {"id": "universitetet", "navn": "Universitetet", "pos": [347,307], "radius": 9},
+    {"id": "stortinget", "navn": "Stortinget", "pos": [374,324], "radius": 9},
+    {"id": "akershus", "navn": "Akershus", "pos": [382,371], "radius": 13},
+    {"id": "ostbanen", "navn": "Østbanen", "pos": [429,314], "radius": 8},
+    {"id": "vestbanen", "navn": "Vestbanen", "pos": [346,352], "radius": 6}
+  ],
+  "vann_navn": [
+    {"navn": "Piperviken", "pos": [345,396]},
+    {"navn": "Bjørvika", "pos": [450,375]}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "verifisert": false,
+  "merk": "Vektene er verdivalg gjort for spillet, ikke historiske fakta. Startverdiene for vann og transport og sporveienes løp er satt på skjønn.",
+  "laveste_verdi": 5,
+  "variabler": [
+    {"id": "bolig", "navn": "Bolig"},
+    {"id": "vann", "navn": "Vann og avløp"},
+    {"id": "luft", "navn": "Ren luft og elv"},
+    {"id": "arbeid", "navn": "Arbeid"},
+    {"id": "forhold", "navn": "Arbeidsforhold"},
+    {"id": "transport", "navn": "Transport"},
+    {"id": "gront", "navn": "Grøntareal"}
+  ],
+  "grupper": [
+    {"id": "arbeidere", "navn": "Arbeidere",
+     "vekter": {"bolig": 0.22, "vann": 0.15, "luft": 0.08, "arbeid": 0.30, "forhold": 0.15, "transport": 0.07, "gront": 0.03}},
+    {"id": "dagarbeidere", "navn": "Dagarbeidere og tjenestefolk",
+     "vekter": {"bolig": 0.24, "vann": 0.16, "luft": 0.06, "arbeid": 0.36, "forhold": 0.10, "transport": 0.06, "gront": 0.02}},
+    {"id": "handverkere", "navn": "Håndverkere og småhandlende",
+     "vekter": {"bolig": 0.20, "vann": 0.17, "luft": 0.12, "arbeid": 0.22, "forhold": 0.07, "transport": 0.14, "gront": 0.08}},
+    {"id": "kjopmenn", "navn": "Kjøpmenn og fabrikkeiere",
+     "vekter": {"bolig": 0.20, "vann": 0.18, "luft": 0.20, "arbeid": 0.05, "forhold": 0.02, "transport": 0.15, "gront": 0.20}},
+    {"id": "embetsmenn", "navn": "Embetsmenn og akademikere",
+     "vekter": {"bolig": 0.20, "vann": 0.22, "luft": 0.20, "arbeid": 0.04, "forhold": 0.02, "transport": 0.14, "gront": 0.18}}
+  ],
+  "boligstandard": {"villa": 90, "mur": 75, "leiegard": 62, "trehus": 45, "slum": 8},
+  "stemning": {"forventning_tilpasses": 0.25, "utslag": 2.0, "tempo": 0.5},
+  "strok": {
+    "majorstuen": {"vann": 55, "transport": 35, "spor": [[372,315],[330,316],[318,292],[300,270],[275,255],[252,241]]},
+    "fagerborg": {"vann": 60, "transport": 40, "spor": [[372,315],[330,316],[318,292],[300,270],[290,250]]},
+    "st_hanshaugen": {"vann": 60, "transport": 45, "spor": [[399,310],[394,285],[390,257],[378,235],[362,232]]},
+    "homansbyen": {"vann": 75, "transport": 60, "spor": [[372,315],[330,316],[318,292],[303,282]]},
+    "frogner": {"vann": 70, "transport": 50, "spor": [[372,315],[330,317],[303,318],[285,326],[255,334],[232,340]]},
+    "hammersborg": {"vann": 40, "transport": 65, "spor": [[401,308],[394,285],[385,274]]},
+    "vika": {"vann": 35, "transport": 70, "arbeid": 10, "spor": [[372,315],[345,317],[338,335]]},
+    "kvadraturen": {"vann": 70, "transport": 80, "arbeid": 20, "spor": [[372,315],[401,310],[403,345],[408,368]]},
+    "bjolsen": {"vann": 30, "transport": 20, "spor": [[399,310],[394,285],[390,257],[378,225],[366,190],[350,150],[345,110],[365,100]]},
+    "sagene": {"vann": 40, "transport": 35, "spor": [[399,310],[394,285],[390,257],[378,225],[366,190],[355,160],[376,136]]},
+    "torshov": {"vann": 35, "transport": 25, "spor": [[401,308],[414,270],[420,252],[438,235],[446,205],[455,172],[440,145]]},
+    "grunerlokka": {"vann": 55, "transport": 55, "spor": [[401,308],[414,270],[420,252],[430,236]]},
+    "vaterland": {"vann": 30, "transport": 65, "arbeid": 8, "spor": [[401,308],[420,300],[432,290]]},
+    "gronland": {"vann": 40, "transport": 55, "arbeid": 5, "spor": [[401,308],[424,305],[438,296],[462,298],[485,304]]},
+    "rodelokka": {"vann": 25, "transport": 35, "spor": [[401,308],[414,270],[420,252],[438,235],[446,205],[447,197]]},
+    "toyen": {"vann": 35, "transport": 40, "spor": [[401,308],[414,270],[445,278],[470,268]]},
+    "kampen": {"vann": 25, "transport": 30, "spor": [[401,308],[438,285],[470,268],[500,272],[530,262]]},
+    "valerenga": {"vann": 22, "transport": 25, "spor": [[401,308],[438,296],[485,304],[510,318],[560,300]]}
+  }
+}
