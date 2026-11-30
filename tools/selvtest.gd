@@ -28,6 +28,7 @@ func _init() -> void:
 	sjekk(utfall["ingenting"] != "fullført", "den som ingenting gjør, skal tape")
 	sjekk(utfall["vest"] != "fullført", "den som bare pynter i vest, skal tape")
 	sjekk(utfall["blandet"] == "fullført", "en gjennomtenkt spiller skal kunne klare seg")
+	_billige_seire()
 	print("Selvtest ferdig, %d feil" % feil)
 	quit(1 if feil > 0 else 0)
 
@@ -115,7 +116,7 @@ func _innovasjonene() -> void:
 	for id in ider:
 		m.innovasjoner[id] = true
 	m.beregn()
-	sjekk(Befolkning.plass(m, "leiegard") == 900, "moderne leiegårder rommer flere")
+	sjekk(Befolkning.plass(m, "leiegard") > int(m.regler_folk["plass_per_kvartal"]["leiegard"]), "moderne leiegårder rommer flere")
 	sjekk(Innovasjon.sum(m, "brannvern") > 0.0, "brannvesenet virker")
 	var tomt: Dictionary = m.ledige_tomter(s)[0]
 	sjekk(m.bygg(s, tomt, "hageby"), "hageby kan bygges når den er låst opp")
@@ -180,6 +181,27 @@ func _spill(navn: String) -> String:
 			break
 	print("Spiller: %s, utfall: %s i %d%s" % [navn, m.slutt, m.aar(), linjer])
 	return m.slutt
+
+
+## Funnet i balansetesten: noen få billige innovasjoner i 1887 og så ingenting
+## skal ikke holde til 1911. Og ingen skal tape ved overgangen til 1911.
+func _billige_seire() -> void:
+	for sett in [["byggeforskrifter", "folkeskole"], ["folkeskole", "motelokaler", "arbeidsformidling", "bystyremoter"]]:
+		var m := ny()
+		while true:
+			_forsk(m, sett, 0)
+			if not m.neste_periode():
+				break
+		sjekk(m.slutt != "fullført", "billig sett uten kart skal tape: %s" % ", ".join(sett))
+	var m := ny()
+	m.periode = m.siste_periode - 1
+	for id in Samfunn.ider(m):
+		m.stemning[id]["lojalitet"] = 10.0
+		m.stemning[id]["radikalisme"] = 95.0
+	m.varsler["opprør"] = m.periode
+	m.periode = m.siste_periode
+	Samfunn.sjekk_tap(m)
+	sjekk(m.slutt == "fullført" and m.paa_randen, "ingen taper ved overgangen til 1911")
 
 
 func _forsk(m: Bymodell, ider: Array, spar: int) -> void:

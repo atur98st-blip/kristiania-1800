@@ -203,6 +203,16 @@ Slik testes den lokalt: eksporter forhåndsinnstillingen "Web", kjør `powershel
 - Menyvalget Codex kalte Tiltak heter Innovasjoner.
 - Mappa `codex-isolert` er ikke slettet. Godot hopper over den.
 
+## 30. november 2026: Balanse og QA før første klasse
+
+Se `QA_BALANSE.md` for funn, alle tallendringer og målinger.
+
+- Lærer ba om balansetesting med mange agenter. Spillet kunne vinnes for 350 kr uten å bruke kartet. Nå virker innovasjonenes byomfattende bonuser bare fullt i strøk der kommunen har bygget eller innført tiltak.
+- Ett felles varsel for opprør og mistillit. Ingen taper ved overgangen til 1911. Det er lagt til et forvarsel.
+- Valg i saker kan nå ha `effekt` (kroner, lojalitet, bevissthet). Tallene for de 11 sakene er satt av boten for spillets skyld og er ikke historiske. VERIFISER at fortegnene gir mening.
+- Sluttsiden har tre aviser og egne titler for spillestiler. Avisnavnene er VERIFISER.
+- Avvik fra spilldesignet: avsnitt 2 krever autolagring. Den er fortsatt ikke laget. Nettleseren advarer før fanen lukkes.
+
 ## Godlia, Oppsal og Lambertseter
 
 Tas ikke med. De var gårder og landområder i spillperioden. Boligutbyggingen kom senere: Godlia fra omkring første verdenskrig ([Lokalhistoriewiki](https://lokalhistoriewiki.no/wiki/Godlia_(str%C3%B8k))), Lambertseter som drabantby etter 1948 ([SNL](https://snl.no/Lambertseter)). For Oppsal er bare banen i 1926 funnet. Alt er lest som søkesammendrag.

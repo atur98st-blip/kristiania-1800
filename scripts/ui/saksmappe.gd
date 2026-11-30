@@ -238,7 +238,7 @@ func _vis_fortellinger() -> void:
 			for id in fortellinger[navn]:
 				if _register.ventende.has(id):
 					antall += 1
-			var tekst: String = navn if antall == 0 else "%s   ·   %d til behandling" % [navn, antall]
+			var tekst: String = navn if antall == 0 else "%s (%d til behandling)" % [navn, antall]
 			_knapp(_ark, tekst, _aapne_fortelling.bind(navn)).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return
 	_knapp(_ark, "Alle fortellinger", _aapne_fortelling.bind(""))
@@ -283,7 +283,7 @@ func _fortellingsrad(id: String, barn: Dictionary, dybde: int, valgt_bort: bool)
 	else:
 		var status := "Valgt bort" if valgt_bort else ("Senere" if sak["historisk"] else "Mulig oppfølging")
 		var prefiks := Hendelsesregister.dato(sak) + "   " if sak["historisk"] else ""
-		var tekst := Stil.tekst(rad, "%s%s   ·   %s" % [prefiks, sak["tittel"], status], 16, Stil.SVAK, false, true)
+		var tekst := Stil.tekst(rad, "%s%s, %s" % [prefiks, sak["tittel"], status.to_lower()], 16, Stil.SVAK, false, true)
 		tekst.size_flags_horizontal = SIZE_EXPAND_FILL
 	for neste in barn.get(id, []):
 		_fortellingsrad(neste, barn, dybde + 1, valgt_bort)
@@ -310,7 +310,7 @@ func _kilde(sak: Dictionary) -> void:
 		Stil.tekst(_ark, "Historisk tekst til faglig gjennomgang.", 15, Stil.SVAK)
 	var bilde: Dictionary = _register.bilder.get(sak.get("bilde", ""), {})
 	if not bilde.is_empty():
-		var kreditering := "%s · %s" % [bilde["opphav"], bilde["lisens"]]
+		var kreditering := "%s, %s" % [bilde["opphav"], bilde["lisens"]]
 		Stil.tekst(_ark, kreditering, 15, Stil.SVAK, false, true)
 		var lenker := HBoxContainer.new()
 		_ark.add_child(lenker)
@@ -422,6 +422,9 @@ func _vis_valg(sak: Dictionary) -> void:
 		_korttekst(_folgetekst, "%s kr fra kommunekassa" % Bymodell.tusen(pris), 18, _serif, Stil.ROD)
 	_korttekst(_folgetekst, "Følger", 16, _fet, SVAK)
 	_korttekst(_folgetekst, str(alternativ.get("folge", alternativ["resultat"])), 17, _serif)
+	var grupper := Hendelsesregister.folger_for_grupper(_modell, alternativ)
+	if not grupper.is_empty():
+		_korttekst(_folgetekst, grupper, 17, _fet)
 	var hindring := _register.hindring(_modell, _id, alternativ)
 	if hindring != "":
 		_korttekst(_folgetekst, hindring, 17, _fet, Stil.ROD)
@@ -491,6 +494,12 @@ func _bytt_tre(verdi: bool) -> void:
 
 func _velg(nr: int) -> void:
 	_alternativ = nr
+	# Kort med bare ett valg arkiveres med ett klikk.
+	var sak: Dictionary = _register.saker.get(_id, {})
+	if sak.get("valg", []).size() == 1 and not sak["valg"][0].get("signeres", false) \
+			and _register.hindring(_modell, _id, sak["valg"][0]) == "":
+		_bekreft()
+		return
 	_vis()
 	if _forhandsvisning.get_parent() == _ark:
 		_rulle.ensure_control_visible.call_deferred(_forhandsvisning)
@@ -508,7 +517,7 @@ func _bekreft() -> void:
 		_signerer = true
 		for knapp in _kortknapper:
 			knapp.disabled = true
-		_kortknapper.back().text = "Signerer …"
+		_kortknapper.back().text = "Signerer"
 		var signatur := Signatur.new()
 		_signaturplass.add_child(signatur)
 		_signaturplass.show()
@@ -519,6 +528,15 @@ func _bekreft() -> void:
 		_signerer = false
 	_register.oppdater(_modell)
 	utfort.emit()
+	# Har saken bare én oppfølging, går vi rett til den.
+	var oppfolginger: Array = []
+	for id in _register.ventende:
+		var vilkar: Dictionary = _register.saker[id].get("vilkar", {})
+		if vilkar.get("etter", vilkar.get("etter_vedtak", "")) == _id:
+			oppfolginger.append(id)
+	if oppfolginger.size() == 1:
+		aapne("sak", oppfolginger[0])
+		return
 	_vis()
 
 

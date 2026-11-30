@@ -34,6 +34,10 @@ var regler_inno: Dictionary = {}
 ## Innovasjonene som virker, og dem som er betalt, med perioden de blir klare.
 var innovasjoner: Dictionary = {}
 var under_arbeid: Dictionary = {}
+## Lojalitet gruppene har fått eller mistet av valg i sakene. Blekner hver periode.
+var vedtaksminne: Dictionary = {}
+## Sant når byen var i fare ved siste periodeskifte, men tiden likevel var ute.
+var paa_randen := false
 ## Bare for testboten: tall som skal erstatte det som står i datafilene, med
 ## filnavnet uten .json som første nøkkel. Lister med "id" flettes etter id.
 static var overstyring: Dictionary = {}
@@ -279,6 +283,10 @@ func byggepris(s: Dictionary, id: String) -> int:
 func invester(s: Dictionary, id: String) -> Dictionary:
 	if s.is_empty():
 		return {}
+	# En tomt spilleren nettopp har ryddet, bygges først.
+	for t in s["tomter"]:
+		if t["bygg"] == "lokke" and t["rives"] == "slum":
+			return t if bygg(s, t, id) else {}
 	for t in s["tomter"]:
 		if t["bygg"] == "lokke":
 			return t if bygg(s, t, id) else {}
@@ -304,7 +312,7 @@ func bygg(s: Dictionary, tomt: Dictionary, id: String) -> bool:
 
 ## River et slumkvartal. Tomta kan bygges på igjen med det samme.
 func rydd(s: Dictionary, tomt: Dictionary) -> bool:
-	if kroner < ryddepris() or tomt["bygg"] != "slum" or not s["tomter"].has(tomt):
+	if slutt != "" or kroner < ryddepris() or tomt["bygg"] != "slum" or not s["tomter"].has(tomt):
 		return false
 	kroner -= ryddepris()
 	tomt["bygg"] = "lokke"
@@ -317,7 +325,7 @@ func rydd(s: Dictionary, tomt: Dictionary) -> bool:
 
 func innfor_tiltak(s: Dictionary, id: String) -> bool:
 	var valg := tiltaksvalg(id)
-	if valg.is_empty() or not er_laast_opp(valg) or s["tiltak"].has(id) or kroner < int(valg["pris"]):
+	if slutt != "" or valg.is_empty() or not er_laast_opp(valg) or s["tiltak"].has(id) or kroner < int(valg["pris"]):
 		return false
 	kroner -= int(valg["pris"])
 	s["tiltak"][id] = true

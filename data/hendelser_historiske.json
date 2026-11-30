@@ -84,13 +84,30 @@
         "id": "arbeidere",
         "tekst": "Hør arbeiderne på et møte",
         "resultat": "I ditt spill forteller arbeiderne direkte om arbeidsvilkår og bøter.",
-        "folge": "Åpner et kort om støtte og organisering."
+        "folge": "Åpner et kort om støtte og organisering.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 4,
+            "dagarbeidere": 2,
+            "kjopmenn": -3
+          },
+          "bevissthet": {
+            "arbeidere": 3
+          }
+        }
       },
       {
         "id": "rapporter",
         "tekst": "Be om opplysninger fra flere hold",
         "resultat": "I ditt spill får du to beskrivelser av samme arbeidskonflikt.",
-        "folge": "Åpner et kort om hvem som får prege referatet."
+        "folge": "Åpner et kort om hvem som får prege referatet.",
+        "effekt": {
+          "lojalitet": {
+            "kjopmenn": 2,
+            "embetsmenn": 2,
+            "arbeidere": -2
+          }
+        }
       }
     ]
   },
@@ -158,13 +175,27 @@
         "id": "vest",
         "tekst": "Utred en forbindelse ved Majorstuen",
         "resultat": "I ditt spill ber kommunen om et forslag som kan gjøre det lettere å bo utenfor den tette byen.",
-        "folge": "Åpner en oppfølgingssak med et forslag ved Majorstuen."
+        "folge": "Åpner en oppfølgingssak med et forslag ved Majorstuen.",
+        "effekt": {
+          "lojalitet": {
+            "embetsmenn": 3,
+            "kjopmenn": 2,
+            "arbeidere": -1
+          }
+        }
       },
       {
         "id": "ost",
         "tekst": "Utred en forbindelse fra Grønland",
         "resultat": "I ditt spill ber kommunen om et forslag rettet mot arbeidsreiser fra østsiden.",
-        "folge": "Åpner en oppfølgingssak med et forslag på Grønland."
+        "folge": "Åpner en oppfølgingssak med et forslag på Grønland.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 3,
+            "handverkere": 1,
+            "embetsmenn": -1
+          }
+        }
       }
     ],
     "kartsted": "ostbanen"
@@ -255,13 +286,27 @@
         "id": "arbeid",
         "tekst": "Undersøk følgene for bygningsarbeiderne",
         "resultat": "I ditt spill vil murerne forklare hvordan bortfallet av arbeid rammer husstandene.",
-        "folge": "Åpner en senere sak fra arbeidere som står uten oppdrag."
+        "folge": "Åpner en senere sak fra arbeidere som står uten oppdrag.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 3,
+            "dagarbeidere": 3,
+            "kjopmenn": -2
+          }
+        }
       },
       {
         "id": "boliger",
         "tekst": "Kartlegg tomme boliger og husleie",
         "resultat": "I ditt spill undersøker kommunen hvilke gårder som står tomme og hvem som har råd til dem.",
-        "folge": "Åpner en senere sak om leiegårder som kan stå tomme mens boliger mangler."
+        "folge": "Åpner en senere sak om leiegårder som kan stå tomme mens boliger mangler.",
+        "effekt": {
+          "lojalitet": {
+            "kjopmenn": 3,
+            "handverkere": 2,
+            "dagarbeidere": -1
+          }
+        }
       }
     ],
     "tema": "okonomi"
@@ -358,13 +403,31 @@
         "id": "bredt",
         "tekst": "Send innkalling gjennom flere foreninger",
         "resultat": "I ditt spill får også arbeidsfolk og kvinner uten stemmerett høre om møtet.",
-        "folge": "Åpner en oppfølging om hvem som kommer til møtet."
+        "folge": "Åpner en oppfølging om hvem som kommer til møtet.",
+        "effekt": {
+          "lojalitet": {
+            "dagarbeidere": 3,
+            "arbeidere": 2,
+            "embetsmenn": -2
+          },
+          "bevissthet": {
+            "dagarbeidere": 4,
+            "arbeidere": 2
+          }
+        }
       },
       {
         "id": "manntall",
         "tekst": "Send innkalling til dem i manntallet",
         "resultat": "I ditt spill går invitasjonen til registrerte velgere. Andre ber om å slippe til.",
-        "folge": "Åpner en oppfølging om hvem som faller utenfor."
+        "folge": "Åpner en oppfølging om hvem som faller utenfor.",
+        "effekt": {
+          "lojalitet": {
+            "embetsmenn": 3,
+            "kjopmenn": 2,
+            "dagarbeidere": -3
+          }
+        }
       }
     ]
   },
@@ -479,13 +542,26 @@
         "id": "opplesning",
         "tekst": "Organiser opplesning i et bystrøk",
         "resultat": "I ditt spill samles folk om vedtaksteksten på Grønland. Spørsmålene deres kommer tilbake som en egen sak.",
-        "folge": "Åpner en lokal oppfølging med innbyggere som har spørsmål."
+        "folge": "Åpner en lokal oppfølging med innbyggere som har spørsmål.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 2,
+            "dagarbeidere": 2,
+            "handverkere": 1
+          }
+        }
       },
       {
         "id": "trykk",
         "tekst": "Send et oppslag til handelsfolkene",
         "resultat": "I ditt spill får handelsfolkene et skriftlig oppslag. De ber om en avklaring om trafikken over grensen.",
-        "folge": "Åpner en lokal oppfølging ved Østbanen."
+        "folge": "Åpner en lokal oppfølging ved Østbanen.",
+        "effekt": {
+          "lojalitet": {
+            "kjopmenn": 3,
+            "handverkere": 1
+          }
+        }
       }
     ],
     "kartsted": "stortinget",
@@ -567,13 +643,31 @@
         "id": "lister",
         "tekst": "Hjelp komiteen med flere steder å skrive under",
         "resultat": "I ditt spill hjelper kommunen med å gjøre de lokale listene lettere å nå.",
-        "folge": "Åpner en egen sak om hvordan innsamlingen gikk i bystrøket."
+        "folge": "Åpner en egen sak om hvordan innsamlingen gikk i bystrøket.",
+        "effekt": {
+          "kroner": -30,
+          "lojalitet": {
+            "handverkere": 2
+          },
+          "bevissthet": {
+            "arbeidere": 2,
+            "dagarbeidere": 2,
+            "handverkere": 2,
+            "kjopmenn": 2,
+            "embetsmenn": 2
+          }
+        }
       },
       {
         "id": "behold",
         "tekst": "La komiteen drive innsamlingen selv",
         "resultat": "I ditt spill ordner komiteen innsamlingen selv. Den nasjonale aksjonen finner sted.",
-        "folge": "Åpner en egen sak når komiteen vil levere inn listene."
+        "folge": "Åpner en egen sak når komiteen vil levere inn listene.",
+        "effekt": {
+          "lojalitet": {
+            "embetsmenn": 1
+          }
+        }
       }
     ],
     "vilkar": {
@@ -831,13 +925,25 @@
         "id": "utbedre",
         "tekst": "Sjekk om eksisterende gårder kan utbedres",
         "resultat": "Sunnhetsarbeidet undersøker gårder folk allerede bor i.",
-        "folge": "Åpner et forslag om vann og avløp på Tøyen."
+        "folge": "Åpner et forslag om vann og avløp på Tøyen.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 2,
+            "dagarbeidere": 2
+          }
+        }
       },
       {
         "id": "nybygg",
         "tekst": "Undersøk annen plass til nye boliger",
         "resultat": "Kommunen lager en oversikt over plass og arbeidsreiser.",
-        "folge": "Åpner en sammenlikning av å bygge nær arbeid eller nær ledige tomter."
+        "folge": "Åpner en sammenlikning av å bygge nær arbeid eller nær ledige tomter.",
+        "effekt": {
+          "lojalitet": {
+            "handverkere": 3,
+            "kjopmenn": 2
+          }
+        }
       }
     ],
     "tema": "okonomi"

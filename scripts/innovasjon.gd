@@ -128,14 +128,14 @@ static func virkninger(m: Bymodell, id: String) -> Array:
 		else:
 			ut.append("Gjør at du kan bygge %s." % str(valg["navn"]).to_lower())
 	for f in v.get("forhold", {}):
-		ut.append("%s %+d i hele byen." % [navn_paa[f], int(v["forhold"][f])])
+		ut.append("%s %+d i strøk der kommunen har bygget eller innført tiltak, mindre i de andre." % [navn_paa[f], int(v["forhold"][f])])
 	for t in v.get("tiltak", {}):
 		for f in v["tiltak"][t]:
 			ut.append("%s: %s %+d ekstra." % [m.tiltaksvalg(t)["navn"], str(navn_paa[f]).to_lower(), int(v["tiltak"][t][f])])
 	for type in v.get("plass", {}):
-		ut.append("Hver leiegård rommer %d flere." % int(v["plass"][type]))
+		ut.append("Hver leiegård rommer %d flere, også de som står fra før." % int(v["plass"][type]))
 	for type in v.get("boligstandard", {}):
-		ut.append("Standarden i leiegårdene %+d." % int(v["boligstandard"][type]))
+		ut.append("Standarden i alle leiegårdene %+d." % int(v["boligstandard"][type]))
 	if v.has("slum_toleranse"):
 		ut.append("Slum oppstår først ved større trangboddhet.")
 	if v.has("inntekt"):
@@ -151,5 +151,18 @@ static func virkninger(m: Bymodell, id: String) -> Array:
 	if v.has("ledighet"):
 		ut.append("Arbeidsledighet tærer %d prosent mindre på lojaliteten." % roundi((1.0 - float(v["ledighet"])) * 100.0))
 	if v.has("bevissthet"):
-		ut.append("Den politiske bevisstheten vokser raskere.")
+		ut.append("Den politiske bevisstheten vokser raskere hos alle grupper, og radikalismen kan vokse raskere med den.")
+	var lojalitet: Dictionary = v.get("lojalitet", {})
+	var bedre: Array = []
+	var verre: Array = []
+	for g in lojalitet:
+		var navn := "%s %+d" % [str(Samfunn.info(m, g)["kort"]).to_lower(), int(lojalitet[g])]
+		if float(lojalitet[g]) >= 0.0:
+			bedre.append(navn)
+		else:
+			verre.append(navn)
+	if not bedre.is_empty():
+		ut.append("Varig mer fornøyd: %s." % ", ".join(bedre))
+	if not verre.is_empty():
+		ut.append("Varig mindre fornøyd: %s." % ", ".join(verre))
 	return ut

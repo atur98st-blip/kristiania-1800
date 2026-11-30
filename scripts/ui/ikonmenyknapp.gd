@@ -48,10 +48,12 @@ func _ready() -> void:
 	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_picture)
-	_merke.position = Vector2(28, 0)
+	_merke.position = Vector2(27, -3)
 	_merke.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_merke.add_theme_color_override("font_color", Stil.ROD)
-	_merke.add_theme_font_size_override("font_size", 12)
+	_merke.add_theme_color_override("font_outline_color", Color(0.98, 0.96, 0.90))
+	_merke.add_theme_constant_override("outline_size", 5)
+	_merke.add_theme_font_size_override("font_size", 17)
 	_merke.add_theme_font_override("font", Stil.fet())
 	_merke.hide()
 	add_child(_merke)
