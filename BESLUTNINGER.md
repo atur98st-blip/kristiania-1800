@@ -213,6 +213,46 @@ Se `QA_BALANSE.md` for funn, alle tallendringer og målinger.
 - Sluttsiden har tre aviser og egne titler for spillestiler. Avisnavnene er VERIFISER.
 - Avvik fra spilldesignet: avsnitt 2 krever autolagring. Den er fortsatt ikke laget. Nettleseren advarer før fanen lukkes.
 
+## 30. november 2026: Hvem bor hvor, valg og politisk kapital
+
+**Ønsket av lærer**
+
+- Mer dybde. Lærer valgte to forslag fra boten: at gruppene bor i bestemte strøk og flytter, og valg med politisk kapital.
+- En kort visning av årstallet når en periode er over.
+
+**Hvem bor hvor** (`scripts/bosetting.gd`, `data/bosetting.json`)
+
+- Hvert strøk har et antall av hver gruppe. Startfordelingen er den gamle fordelingen per bydel i `samfunn.json`.
+- Husleien i strøket stiger med boligstandard, luft, grønt, transport og andelen rike naboer. Kommunale arbeiderboliger teller som lav standard i husleien.
+- Hver periode flytter 30 prosent av hver gruppe etter hvor de har det best og har råd til å bo. Summene holdes ved like, så ingen forsvinner. Tilflyttere er mest arbeidsfolk.
+- Følger: pynt med parker og sporvei i vest presser arbeidsfolk østover. Gruppenes livskvalitet, slum og arbeidsreiser regnes nå etter hvor de faktisk bor.
+- Synlig i spillet: husleie og endring i andel i lappen, kartlaget Husleie, andelen i gruppekartlagene og en setning i notisen når mange arbeidsfolk flytter ut.
+
+**Valg og politisk kapital** (`scripts/politikk.gd`, `data/valg.json`)
+
+- Tre partier: Høyre, Venstre og Arbeiderpartiet. Valg i 1895, 1903 og 1911. Bystyret har 84 mandater.
+- Gruppene stemmer etter fast støtte, men radikalisme flytter stemmer til Arbeiderpartiet. Valgdeltakelsen følger bevisstheten.
+- Stemmeretten utvides i 1901 og 1911. Lojaliteten til arbeiderne teller da mye mer i bystyrets tillit.
+- Politisk kapital: 8 ved start, 1 per periode og 0 til 14 etter valg, avhengig av tilliten. Taket er 30.
+- Ti vedtak er omstridt, blant dem byggeforskrifter, arbeiderboliger, forsamlingshus, åpne bystyremøter og politi. De koster kapital etter hvor stor del av bystyret som er imot. Mangler kapitalen, går vedtaket gjennom med fullmakt, og velgerne til partiene som var imot, blir mindre lojale.
+- Synlig i spillet: kapital i topplinjen med bystyret i verktøytipset, kostnad og fullmakt på knapper og ruter, valgresultat med mandatstripe i notisen, bystyret og fullmakter på sluttsiden, og en ny tittel, "Fullmaktsborgermesteren".
+
+**Årstall**
+
+- Når en periode er over, vises det nye året stort over kartet i under ett sekund. Deretter kommer notisen.
+
+**Avvik fra spilldesignet**
+
+- Avsnitt 14: partiene er ikke knyttet til rådgivere, fordi rådgiverne ikke er laget. Valgene er hvert åttende år, ikke hvert tredje.
+- Avsnitt 6: fullmakt gir ingen egen avisomtale ennå, bare lojalitetstap og en tittel på sluttsiden.
+
+**VERIFISER**
+
+- Alt i `valg.json`: mandater, partienes støtte, hvem som var imot hva, og årene og omfanget for stemmerettsendringene.
+- Alt i `bosetting.json`: betalingsevne, husleievekter og flyttetakt er spilltall.
+
+**Test:** `godot --headless --path . --script tools/bosetting_test.gd`
+
 ## Godlia, Oppsal og Lambertseter
 
 Tas ikke med. De var gårder og landområder i spillperioden. Boligutbyggingen kom senere: Godlia fra omkring første verdenskrig ([Lokalhistoriewiki](https://lokalhistoriewiki.no/wiki/Godlia_(str%C3%B8k))), Lambertseter som drabantby etter 1948 ([SNL](https://snl.no/Lambertseter)). For Oppsal er bare banen i 1926 funnet. Alt er lest som søkesammendrag.

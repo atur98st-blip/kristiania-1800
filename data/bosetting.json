@@ -1,0 +1,14 @@
+{
+  "verifisert": false,
+  "merk": "Spilltall satt av boten. Hvem som flytter, og hvor mye husleien betyr, er ikke hentet fra kilder. Startfordelingen er fordelingen per bydel i samfunn.json.",
+  "mobilitet": 0.3,
+  "om_mobilitet": "Andelen av hver gruppe i hvert strøk som flytter etter hvor de vil og har råd til å bo, hver periode.",
+  "betalingsevne": {"arbeidere": 0.42, "dagarbeidere": 0.34, "handverkere": 0.52, "kjopmenn": 0.95, "embetsmenn": 0.9},
+  "statusvekt": {"arbeidere": 0.0, "dagarbeidere": 0.0, "handverkere": 0.3, "kjopmenn": 1.4, "embetsmenn": 1.2},
+  "pris_skarphet": 7.0,
+  "livskvalitet_vekt": 2.0,
+  "tilflyttere": {"arbeidere": 0.42, "dagarbeidere": 0.4, "handverkere": 0.14, "kjopmenn": 0.02, "embetsmenn": 0.02},
+  "husleie": {"standard": 0.4, "luft": 0.12, "gront": 0.12, "transport": 0.14, "rike": 0.35},
+  "leiestandard": {"arbeiderbolig": 40, "slum": 8},
+  "fortrengt_melding": 300
+}

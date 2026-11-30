@@ -6,6 +6,12 @@ extends RefCounted
 static func beregn(m: Bymodell) -> Dictionary:
 	var regler: Dictionary = m.regler_folk["arbeid"]
 	var bydeler := _bydeler(m, regler)
+	var bor := {}
+	for s in m.strok:
+		if not bor.has(s["bydel"]):
+			bor[s["bydel"]] = {}
+		for gruppe in Samfunn.ider(m):
+			bor[s["bydel"]][gruppe] = float(bor[s["bydel"]].get(gruppe, 0.0)) + Samfunn.folk_i(m, s, gruppe)
 	var grupper := {}
 	var vekter := {}
 	var minst: Dictionary = regler["minst_reiser"]
@@ -14,7 +20,7 @@ static func beregn(m: Bymodell) -> Dictionary:
 			var id: String = "%s/%s" % [fra, gruppe]
 			grupper[id] = {"bydel": fra, "gruppe": gruppe, "minst": float(minst[gruppe]),
 					"lokalt": 0, "pendlere": 0, "reisemaal": {}}
-			vekter[id] = bydeler[fra]["folk"] * float(m.regler_samfunn["fordeling"][fra][gruppe])
+			vekter[id] = float(bor.get(fra, {}).get(gruppe, 0.0))
 
 	var antall := roundi(Befolkning.folk_totalt(m) * float(regler["andel_i_arbeid"]))
 	var sokere := Befolkning.fordel_helt(antall, vekter)

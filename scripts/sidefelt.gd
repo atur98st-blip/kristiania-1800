@@ -232,25 +232,31 @@ func _vis_ruter(s: Dictionary, modus: String) -> void:
 			priset["om"] += "\nBygde og reserverte tomter teller med i bydelens boligpris."
 		if priset["pris"] > valg["pris"]:
 			priset["om"] += "\nGrunnpris %d kr. Tillegg for utbygd bydel %d kr." % [valg["pris"], priset["pris"] - valg["pris"]]
-		_sett(priset, false, "Det er ingen ledige tomter i strøket." if ledige == 0 else "", false)
+		_sett(priset, false, "Det er ingen ledige tomter i strøket." if ledige == 0 else "", false, "bygg:" + str(valg["id"]))
 	var rydding: Dictionary = modell.oppsett["rydding"].duplicate()
 	rydding["id"] = "rydd"
 	_sett(rydding, modus == "rydd", "Det er ingen slum i strøket." if Befolkning.antall(s, "slum") == 0 else "", false)
 	for valg in modell.oppsett["tiltak"]:
-		_sett(valg, false, "", s["tiltak"].has(valg["id"]))
+		_sett(valg, false, "", s["tiltak"].has(valg["id"]), "tiltak:" + str(valg["id"]))
 
 
-func _sett(valg: Dictionary, valgt: bool, grunn: String, gjort: bool) -> void:
+func _sett(valg: Dictionary, valgt: bool, grunn: String, gjort: bool, nokkel := "") -> void:
 	var r: Byggerute = _ruter[valg["id"]]
 	var pris := int(valg["pris"])
+	var politikk := Politikk.forklaring(modell, nokkel) if nokkel != "" else ""
+	if politikk != "":
+		valg = valg.duplicate()
+		valg["om"] = str(valg["om"]) + "\n\n" + politikk
+	var merke := Politikk.merkelapp(modell, nokkel) if nokkel != "" else ""
+	var pristekst := "%d kr" % pris + (", " + merke if merke != "" else "")
 	if gjort:
 		r.oppdater("Utført", "gjort", valg["om"] + "\n\nDette er allerede gjort i strøket.")
 	elif not modell.er_laast_opp(valg):
 		var krav := Innovasjon.navn(modell, valg["krever"])
 		r.oppdater("Krever %s" % krav.to_lower(), "laast", "%s\n\nKrever innovasjonen %s. Klikk for å åpne den." % [valg["om"], krav])
 	elif grunn != "":
-		r.oppdater("%d kr" % pris, "av", valg["om"] + "\n\n" + grunn)
+		r.oppdater(pristekst, "av", valg["om"] + "\n\n" + grunn)
 	elif modell.kroner < pris:
-		r.oppdater("%d kr" % pris, "av", "%s\n\nDu mangler %d kr." % [valg["om"], pris - modell.kroner], true)
+		r.oppdater(pristekst, "av", "%s\n\nDu mangler %d kr." % [valg["om"], pris - modell.kroner], true)
 	else:
-		r.oppdater("%d kr" % pris, "valgt" if valgt else "klar", valg["om"])
+		r.oppdater(pristekst, "valgt" if valgt else "klar", valg["om"])

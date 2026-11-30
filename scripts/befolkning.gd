@@ -150,6 +150,7 @@ static func neste(m: Bymodell) -> Dictionary:
 				privat += 1
 	for s in m.strok:
 		s["folk"] += int(fordelt.get(s["id"], 0))
+		Bosetting.tilflytt(m, s, int(fordelt.get(s["id"], 0)))
 	var arbeid: Dictionary = m.regler_folk["arbeid"]
 	m.privat_arbeid += (folk_totalt(m) - for_totalt) * float(arbeid["andel_i_arbeid"]) * float(arbeid["privat_dekning_av_nye"])
 	if m.periode == int(arbeid["krakk_periode"]):

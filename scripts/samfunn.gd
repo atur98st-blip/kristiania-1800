@@ -18,7 +18,10 @@ static func info(m: Bymodell, id: String) -> Dictionary:
 	return ut
 
 
+## Gruppens andel av dem som bor i strøket. Endres når folk flytter, se Bosetting.
 static func andel_i(m: Bymodell, s: Dictionary, id: String) -> float:
+	if s.has("grupper") and float(s["folk"]) > 0.0:
+		return float(s["grupper"][id]) / float(s["folk"])
 	return float(m.regler_samfunn["fordeling"][s["bydel"]][id])
 
 
@@ -40,8 +43,8 @@ static func folkeandel(m: Bymodell, id: String) -> float:
 static func stemmeandel(m: Bymodell, id: String) -> float:
 	var sum := 0.0
 	for annen in ider(m):
-		sum += folk(m, annen) * float(m.regler_samfunn["grupper"][annen]["stemmerett"])
-	return folk(m, id) * float(m.regler_samfunn["grupper"][id]["stemmerett"]) / maxf(1.0, sum)
+		sum += folk(m, annen) * Politikk.stemmerett(m, annen)
+	return folk(m, id) * Politikk.stemmerett(m, id) / maxf(1.0, sum)
 
 
 ## Livskvaliteten til gruppen, veid etter hvor de bor.
@@ -163,6 +166,7 @@ static func lojalitetsmaal(m: Bymodell, id: String) -> Dictionary:
 		"Slum og smittefare i byen": -float(regler["slum_by"]) * _slum_i_byen(m),
 		"Innovasjoner de merker direkte": Innovasjon.sum_i(m, "lojalitet", id),
 		"Vedtakene dine i sakene": float(m.vedtaksminne.get(id, 0.0)),
+		"Vedtak du tok med fullmakt": float(m.fullmaktsminne.get(id, 0.0)),
 	}
 	var sum := 0.0
 	for d in deler.values():
@@ -197,6 +201,8 @@ static func oppdater(m: Bymodell) -> void:
 	var blekner := float(regler.get("vedtak_blekner", 0.6))
 	for id in m.vedtaksminne.keys():
 		m.vedtaksminne[id] = float(m.vedtaksminne[id]) * blekner
+	for id in m.fullmaktsminne.keys():
+		m.fullmaktsminne[id] = float(m.fullmaktsminne[id]) * blekner
 
 
 ## Det som skjer når tilstandene blir ille nok. Returnerer meldingene.

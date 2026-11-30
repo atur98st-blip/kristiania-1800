@@ -42,6 +42,7 @@ static func ta_i_bruk(m: Bymodell, id: String) -> bool:
 	if i.is_empty() or m.slutt != "" or status(m, id) != "mulig" or m.kroner < int(i["pris"]):
 		return false
 	m.kroner -= int(i["pris"])
+	Politikk.betal(m, "innovasjon:" + id)
 	if int(i["perioder"]) <= 0:
 		m.innovasjoner[id] = true
 		m.beregn()

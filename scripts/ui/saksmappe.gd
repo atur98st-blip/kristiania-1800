@@ -203,6 +203,16 @@ func _saksknapp(id: String, forelder: Control = null) -> void:
 	knapp.size_flags_horizontal = SIZE_EXPAND_FILL
 	knapp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	knapp.tooltip_text = "Historisk hendelse" if sak["historisk"] else "I ditt spill"
+	# Til behandling er svakt grønn, behandlet er svakt grå.
+	var bunn := Color.TRANSPARENT
+	if _register.ventende.has(id):
+		bunn = Color("dbe7c9")
+	elif _register.journal.has(id):
+		bunn = Color("dcd8d0")
+	if bunn != Color.TRANSPARENT:
+		for stil in ["normal", "hover", "pressed", "hover_pressed"]:
+			var farge := bunn if stil == "normal" else bunn.darkened(0.07)
+			knapp.add_theme_stylebox_override(stil, Stil.boks(farge, Color(Stil.SVAK, 0.5), 1, 7))
 
 
 func _vis_saker() -> void:

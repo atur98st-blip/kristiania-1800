@@ -19,6 +19,10 @@ var boble := Strokboble.new()
 
 var _aar: Label
 var _penger: Label
+var _kapital: Label
+## Det store årstallet som vises et øyeblikk når en periode er over.
+var _aarsmerke: Label
+var _aarsmerke_tween: Tween
 var _uro := Faremaaler.new()
 var _tillit := Faremaaler.new()
 var _kartknapper: Dictionary = {}
@@ -115,6 +119,9 @@ func _bygg_grensesnitt() -> void:
 	_penger = Stil.tekst(topp, "", 27, Color("e8c96e"))
 	_penger.mouse_filter = MOUSE_FILTER_STOP
 	_penger.custom_minimum_size.x = 110
+	_kapital = Stil.tekst(topp, "", 20, Color("c9b89a"))
+	_kapital.mouse_filter = MOUSE_FILTER_STOP
+	_kapital.size_flags_vertical = SIZE_SHRINK_CENTER
 	var luft := Control.new()
 	luft.size_flags_horizontal = SIZE_EXPAND_FILL
 	topp.add_child(luft)
@@ -150,6 +157,16 @@ func _bygg_grensesnitt() -> void:
 	slutten.sett_opp(modell)
 	slutten.hide()
 	add_child(slutten)
+	_aarsmerke = Stil.tekst(self, "", 120, Stil.PAPIR, true)
+	_aarsmerke.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_aarsmerke.offset_left = VENSTRE
+	_aarsmerke.offset_right = -SIDE
+	_aarsmerke.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aarsmerke.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_aarsmerke.add_theme_color_override("font_outline_color", Stil.BUNN)
+	_aarsmerke.add_theme_constant_override("outline_size", 18)
+	_aarsmerke.mouse_filter = MOUSE_FILTER_IGNORE
+	_aarsmerke.modulate.a = 0.0
 
 
 func _bygg_meny() -> void:
@@ -212,10 +229,10 @@ func _bygg_kartknapper() -> void:
 	var tittel := Stil.tekst(knapper, "Kartlag", 15, Stil.PAPIR)
 	tittel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var gruppe := ButtonGroup.new()
-	var lag: Array[String] = [""]
+	var lag: Array[String] = ["", "leie"]
 	lag.append_array(Samfunn.ider(modell))
 	for id in lag:
-		var navn: String = "Vanlig" if id == "" else Samfunn.info(modell, id)["kort"]
+		var navn: String = "Vanlig" if id == "" else ("Husleie" if id == "leie" else Samfunn.info(modell, id)["kort"])
 		var knapp := _knapp(knapper, navn, _sett_kartlag.bind(id))
 		knapp.toggle_mode = true
 		knapp.button_group = gruppe
@@ -225,7 +242,7 @@ func _bygg_kartknapper() -> void:
 		knapp.add_theme_stylebox_override("normal", Stil.boks(Stil.TRE, Color(Stil.MESSING, 0.4), 1, 5))
 		knapp.add_theme_stylebox_override("pressed", Stil.boks(Color("4d3929"), Stil.MESSING, 2, 5))
 		knapp.add_theme_stylebox_override("focus", Stil.boks(Color.TRANSPARENT, Stil.PAPIR, 2, 4))
-		knapp.tooltip_text = "Vis vanlig kart" if id == "" else "Vis livskvalitet for " + navn.to_lower()
+		knapp.tooltip_text = "Vis vanlig kart" if id == "" else ("Vis husleien i strøkene" if id == "leie" else "Vis livskvalitet for %s, og hvor stor del av strøket de er" % navn.to_lower())
 		_kartknapper[id] = knapp
 	_sett_kartlag("")
 
@@ -327,6 +344,18 @@ func _vis_notis() -> void:
 	if not r["klare"].is_empty():
 		tekst += " Klart til bruk: %s." % ", ".join(r["klare"])
 	_brodtekst(tekst)
+	var fortrengt: Array = r.get("fortrengt", [])
+	if not fortrengt.is_empty():
+		var f: Dictionary = fortrengt[0]
+		var setning := "Husleien i %s er %s, og rundt %s arbeidere og dagarbeidere har flyttet ut de siste to årene." % [f["strok"], f["leie"], Bymodell.tusen(f["antall"])] \
+				if f["leie"] == "høy" or f["leie"] == "svært høy" else \
+				"Rundt %s arbeidere og dagarbeidere har flyttet ut av %s til strøk der de har det bedre." % [Bymodell.tusen(f["antall"]), f["strok"]]
+		if fortrengt.size() > 1:
+			setning += " Det samme skjer i %s." % " og ".join(fortrengt.slice(1, 3).map(func(x): return x["strok"]))
+		_brodtekst(setning)
+	var valg: Dictionary = r.get("valg", {})
+	if not valg.is_empty():
+		_vis_valg(valg)
 	# Varslene først, så det som har skjedd.
 	var meldinger: Array = r["meldinger"].duplicate()
 	meldinger.sort_custom(func(a, b): return a.get("varsel", false) and not b.get("varsel", false))
@@ -339,6 +368,30 @@ func _vis_notis() -> void:
 	# Teksten må få bredden sin før høyden kan regnes ut.
 	await get_tree().process_frame
 	_notis.reset_size()
+
+
+func _vis_valg(valg: Dictionary) -> void:
+	Stil.tekst(_notisinnhold, "Valg til bystyret, %d" % valg["aar"], 19, Stil.BLEKK, true)
+	_notisinnhold.add_child(Valgstolpe.new(modell, valg))
+	var tekst := "%d av 100 innbyggere hadde stemmerett." % roundi(float(valg["med_stemmerett"]) * 100.0)
+	var forrige: Dictionary = valg.get("for", {})
+	var mest := ""
+	var endring := 0
+	for p in valg["mandater"]:
+		var for_ := roundi(float(forrige.get(p, 0.0)) * int(modell.regler_valg["mandater"]))
+		var diff := int(valg["mandater"][p]) - for_
+		if absi(diff) > absi(endring):
+			mest = p
+			endring = diff
+	if mest != "" and absi(endring) >= 2:
+		tekst += " %s %s %d mandater." % [Politikk.parti(modell, mest)["navn"], "vant" if endring > 0 else "tapte", absi(endring)]
+	var flertall: String = Politikk.sortert(modell, valg["andeler"])[0]
+	if float(valg["andeler"][flertall]) > 0.5:
+		tekst += " %s har flertall alene." % Politikk.parti(modell, flertall)["navn"]
+	else:
+		tekst += " Ingen har flertall alene."
+	tekst += " Tilliten etter valget gir deg %d politisk kapital." % int(valg["kapital"])
+	_brodtekst(tekst)
 
 
 func _brodtekst(tekst: String) -> void:
@@ -505,11 +558,27 @@ func _neste_periode() -> void:
 	hendelser.oppdater(modell)
 	_oppdater()
 	kart.bykart.oppdater()
+	await _vis_aarsmerke()
 	if modell.slutt != "":
 		_notis.visible = false
 		slutten.vis()
 	else:
 		_vis_notis()
+
+
+## Årstallet glir fram over kartet og forsvinner igjen. Klikk og taster går
+## gjennom, og notisen kommer mens det tones ut.
+func _vis_aarsmerke() -> void:
+	if _aarsmerke_tween != null:
+		_aarsmerke_tween.kill()
+	_aarsmerke.text = str(modell.aar())
+	_aarsmerke.modulate.a = 0.0
+	_aarsmerke.scale = Vector2.ONE
+	_aarsmerke_tween = create_tween()
+	_aarsmerke_tween.tween_property(_aarsmerke, "modulate:a", 1.0, 0.18)
+	_aarsmerke_tween.tween_interval(0.5)
+	_aarsmerke_tween.tween_property(_aarsmerke, "modulate:a", 0.0, 0.45)
+	await get_tree().create_timer(0.75).timeout
 
 
 func _oppdater() -> void:
@@ -520,6 +589,8 @@ func _oppdater() -> void:
 		tips += "\n%s: %d kr" % [del[0], del[1]]
 	tips += "\nTil sammen: %d kr" % modell.inntekt()
 	_penger.tooltip_text = tips
+	_kapital.text = "%d kapital" % modell.kapital
+	_kapital.tooltip_text = Politikk.tips(modell)
 	_neste.text = "Se slutten" if modell.slutt != "" else "Neste periode"
 	_neste.tooltip_text = "Viser sluttsiden igjen." if modell.slutt != "" else "Går to år frem. Du får %d kr." % modell.inntekt()
 	_uro.queue_redraw()
@@ -573,7 +644,8 @@ func _process(_delta: float) -> void:
 ## Brukes til å ta skjermbilder og måle under utvikling:
 ## godot -- --bilde=sti.png --periode=4 --strok=toyen --bygg=leiegard --vent=3
 ## --bygg=rydd rydder slum, --kart=arbeidere viser livskvalitet, --notis=1 viser
-## notisen, --samfunn=arbeidere åpner oversikten, --maaling=1 måler flyten.
+## notisen, --samfunn=arbeidere åpner oversikten, --maaling=1 måler flyten,
+## --aarsmerke=1 viser årstallet (bruk --vent=0.4 for å fange det).
 func _kommandolinje() -> void:
 	var valg := {}
 	for a in OS.get_cmdline_user_args():
@@ -638,6 +710,8 @@ func _kommandolinje() -> void:
 				_invester(id)
 			elif not kart.levende.ledige.is_empty():
 				_tomt_klikket(kart.levende.ledige[0])
+	if valg.has("aarsmerke"):
+		_vis_aarsmerke()
 	await get_tree().create_timer(float(valg.get("vent", "2"))).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(valg["bilde"])

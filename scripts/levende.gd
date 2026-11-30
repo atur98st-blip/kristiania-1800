@@ -8,6 +8,8 @@ const MAKS_PIPER := 60
 ## Fast skriftstørrelse. Skrift som skifter størrelse mens det zoomes, hakker.
 const NAVN := 22
 const SMAA_NAVN := 17
+## Husleien vises med fargene til livskvalitetsskalaen.
+const LEIEFARGE := {"lav": 70, "middels": 55, "høy": 35, "svært høy": 20}
 
 var kart: Kartvisning
 var royk := true
@@ -15,7 +17,7 @@ var over: Dictionary = {}
 var valgt: Dictionary = {}
 ## Tom tekst betyr at spilleren ikke holder på med noe. "rydd" eller en byggtype.
 var byggtype := ""
-## Gruppen kartet fargelegges etter. Tom tekst gir vanlig kart.
+## Gruppen kartet fargelegges etter. Tom tekst gir vanlig kart, "leie" husleien.
 var kartgruppe := ""
 var ledige: Array = []
 var over_tomt: Dictionary = {}
@@ -98,23 +100,36 @@ static func farge_for(verdi: float) -> Color:
 	return Color("6c9446")
 
 
+## Fargen et strøk får i kartlaget som er valgt.
+func _lagverdi(s: Dictionary) -> float:
+	if kartgruppe == "leie":
+		# Høy husleie er rødt og lav er grønt, med fargene fra livskvaliteten.
+		return float(LEIEFARGE[Bosetting.leieord(Bosetting.husleie(kart.modell, s))])
+	return Livskvalitet.samlet(kart.modell, s["forhold"], kart.modell.gruppe(kartgruppe))
+
+
 func _livskvalitetskart() -> void:
-	var gruppe := kart.modell.gruppe(kartgruppe)
 	for s in kart.modell.strok:
 		var ring := kart.flate(s["omriss"])
-		draw_colored_polygon(ring, Color(farge_for(Livskvalitet.samlet(kart.modell, s["forhold"], gruppe)), 0.7))
+		draw_colored_polygon(ring, Color(farge_for(_lagverdi(s)), 0.7))
 		ring.append(ring[0])
 		draw_polyline(ring, Color("2b2118", 0.7), 1.5, true)
 
 
 func _tegnforklaring() -> void:
 	var skrift := get_theme_default_font()
-	var navn: String = Samfunn.info(kart.modell, kartgruppe)["navn"]
 	var topp := Vector2(16, size.y - 92)
 	draw_rect(Rect2(topp, Vector2(452, 76)), Color("eadfc2"))
 	draw_rect(Rect2(topp, Vector2(452, 76)), Color("2b2118"), false, 2.0)
-	draw_string(skrift, topp + Vector2(14, 28), "Livskvalitet for %s" % navn.to_lower(), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("2b2118"))
 	var trinn := [["under 30", 20.0], ["30 til 39", 35.0], ["40 til 49", 45.0], ["50 til 59", 55.0], ["60 og opp", 70.0]]
+	if kartgruppe == "leie":
+		draw_string(skrift, topp + Vector2(14, 28), "Husleie", HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("2b2118"))
+		trinn = []
+		for ord in ["svært høy", "høy", "middels", "lav"]:
+			trinn.append([ord, float(LEIEFARGE[ord])])
+	else:
+		var navn: String = Samfunn.info(kart.modell, kartgruppe)["kort"]
+		draw_string(skrift, topp + Vector2(14, 28), "Livskvalitet for %s, og andel av strøket" % navn.to_lower(), HORIZONTAL_ALIGNMENT_LEFT, -1, 19, Color("2b2118"))
 	for i in trinn.size():
 		var p := topp + Vector2(14 + i * 87, 42)
 		draw_rect(Rect2(p, Vector2(78, 8)), farge_for(trinn[i][1]))
@@ -176,9 +191,11 @@ func _alle_navn() -> void:
 		for s in kart.modell.strok:
 			var midt := kart.skjerm(Bymodell.punkt(s["etikett"]), 9.0)
 			_navn(skrift, midt, s["navn"], NAVN, Color("21180f"))
-			if kartgruppe != "":
+			if kartgruppe == "leie":
+				_navn(skrift, midt + Vector2(0, NAVN + 8), Bosetting.leieord(Bosetting.husleie(kart.modell, s)), NAVN, Color("21180f"))
+			elif kartgruppe != "":
 				var verdi := Livskvalitet.samlet(kart.modell, s["forhold"], kart.modell.gruppe(kartgruppe))
-				_navn(skrift, midt + Vector2(0, NAVN + 8), str(roundi(verdi)), NAVN + 4, Color("21180f"))
+				_navn(skrift, midt + Vector2(0, NAVN + 8), "%d, %d %%" % [roundi(verdi), roundi(Samfunn.andel_i(kart.modell, s, kartgruppe) * 100.0)], NAVN + 2, Color("21180f"))
 		for v in kart.modell.data["vann_navn"]:
 			_navn(skrift, kart.skjerm(Bymodell.punkt(v["pos"])), v["navn"], SMAA_NAVN + 1, Color("24454c"))
 	var merker := smoothstep(3.8, 4.8, kart.skala)

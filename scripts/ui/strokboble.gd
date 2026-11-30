@@ -132,6 +132,8 @@ func _bygg(s: Dictionary, sak: Dictionary) -> void:
 	_rad("Ledige tomter", str(Befolkning.antall(s, "lokke")))
 	var slum := Befolkning.antall(s, "slum")
 	_rad("Slumkvartaler", str(slum), "Slum må ryddes før det kan bygges noe nytt i kvartalet.", slum > 0)
+	var leie := Bosetting.husleie(modell, s)
+	_rad("Husleie", Bosetting.leieord(leie), _leietips(s, leie))
 
 	var arbeid: Dictionary = modell.arbeidsreiser["bydeler"][s["bydel"]]
 	var i_arbeid := int(arbeid["lokalt"]) + int(arbeid["pendlere"])
@@ -142,8 +144,14 @@ func _bygg(s: Dictionary, sak: Dictionary) -> void:
 	for g in modell.regler_lk["grupper"]:
 		var verdi := Livskvalitet.samlet(modell, s["forhold"], g)
 		var andel := roundi(Samfunn.andel_i(modell, s, g["id"]) * 100.0)
-		_innhold.add_child(Minibar.new("%s, %d %%" % [Samfunn.info(modell, g["id"])["kort"], andel], verdi,
-				Levende.farge_for(verdi), _gruppetips(s, g, verdi)))
+		var for_ := _andel_for(s, g["id"])
+		var pil := ""
+		if for_ >= 0 and andel != for_:
+			pil = " %+d" % (andel - for_)
+		var bar := Minibar.new("%s %d %%%s" % [Samfunn.info(modell, g["id"])["kort"], andel, pil], verdi,
+				Levende.farge_for(verdi), _gruppetips(s, g, verdi))
+		bar.navnedel = 0.58
+		_innhold.add_child(bar)
 	_overskrift("Forholdene")
 	for v in modell.regler_lk["variabler"]:
 		var verdi: float = s["forhold"][v["id"]]
@@ -215,5 +223,28 @@ func _gruppetips(s: Dictionary, g: Dictionary, verdi: float) -> String:
 		tekst += "\n%s %d, vekt %d prosent, trekker ned %d" % [v["navn"], roundi(s["forhold"][id]),
 				roundi(float(g["vekter"][id]) * 100.0), roundi(tap[id])]
 	tekst += "\n\nHvert tall deles på 100 og opphøyes i vekten sin.\nSå ganges alt sammen og med 100.\nDerfor drar ett lavt tall hele resultatet ned."
-	tekst += "\n\nProsenten ved navnet er hvor stor del av strøket gruppen utgjør."
+	tekst += "\n\nProsenten ved navnet er hvor stor del av strøket gruppen utgjør. Tallet etter er endringen de siste to årene."
+	return tekst
+
+
+## Gruppens andel av strøket for to år siden, i hele prosent. -1 når det ikke finnes.
+func _andel_for(s: Dictionary, id: String) -> int:
+	var for_: Dictionary = s.get("grupper_for", {})
+	var sum := 0.0
+	for v in for_.values():
+		sum += float(v)
+	if sum <= 0.0 or modell.periode == 0:
+		return -1
+	return roundi(float(for_.get(id, 0.0)) / sum * 100.0)
+
+
+func _leietips(s: Dictionary, leie: float) -> String:
+	var tekst := "Husleien i %s: %d av 100\n" % [s["navn"], roundi(leie * 100.0)]
+	var deler := Bosetting.husleie_deler(modell, s)
+	for navn in deler:
+		tekst += "\n%s: %d" % [navn, roundi(float(deler[navn]) * 100.0)]
+	tekst += "\n\nHvem som har råd (av 100):"
+	for id in Samfunn.ider(modell):
+		tekst += "\n%s: %d" % [Samfunn.info(modell, id)["kort"], roundi(float(modell.regler_bosetting["betalingsevne"][id]) * 100.0)]
+	tekst += "\n\nNår husleien er høyere enn det en gruppe har råd til, flytter de ut over tid.\nParker, sporvei og god standard gjør strøket dyrere. Kommunale arbeiderboliger holder leien nede."
 	return tekst

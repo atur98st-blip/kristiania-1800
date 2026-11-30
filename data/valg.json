@@ -1,0 +1,44 @@
+{
+  "verifisert": false,
+  "merk": "Alt her er satt av boten for spillets skyld og MÅ kontrolleres. VERIFISER: antall mandater, valgår (spillet holder valg i 1895, 1903 og 1911, historisk var det valg hvert tredje år), partilandskapet, hvem som støttet hva, og årene og omfanget for stemmerettsendringene.",
+  "mandater": 84,
+  "valgperioder": [4, 8, 12],
+  "partier": [
+    {"id": "hoyre", "navn": "Høyre", "farge": "3d5a80",
+     "om": "Orden, eiendom og sparsomhet med skattepengene.",
+     "stotte": {"arbeidere": 0.2, "dagarbeidere": 0.3, "handverkere": 0.4, "kjopmenn": 0.75, "embetsmenn": 0.6}},
+    {"id": "venstre", "navn": "Venstre", "farge": "4f7a3a",
+     "om": "Reformer, folkeopplysning og et mer åpent styre.",
+     "stotte": {"arbeidere": 0.4, "dagarbeidere": 0.4, "handverkere": 0.48, "kjopmenn": 0.22, "embetsmenn": 0.37}},
+    {"id": "arbeiderpartiet", "navn": "Arbeiderpartiet", "farge": "a33a2a",
+     "om": "Arbeidernes kår, kortere arbeidsdag og kommunale boliger.",
+     "stotte": {"arbeidere": 0.15, "dagarbeidere": 0.1, "handverkere": 0.05, "kjopmenn": 0.01, "embetsmenn": 0.01}}
+  ],
+  "radikalt_parti": "arbeiderpartiet",
+  "radikal_vekt": 0.9,
+  "om_radikal_vekt": "Hvor mye radikalismen i en gruppe flytter stemmer til det radikale partiet. Ved radikalisme 100 går så stor del av resten over.",
+  "oppmote": {"grunn": 0.45, "per_bevissthet": 0.45},
+  "stemmerett": [
+    {"periode": 7, "tittel": "Flere får stemme ved kommunevalg",
+     "tekst": "Stortinget har senket kravene for å stemme ved kommunevalg, og kvinner med egen inntekt får stemme. Mange arbeidere kan nå stemme ved neste valg. Lojaliteten deres teller i bystyret fra nå av.",
+     "grupper": {"arbeidere": 0.4, "dagarbeidere": 0.15, "handverkere": 0.55, "kjopmenn": 0.9, "embetsmenn": 0.92}},
+    {"periode": 12, "tittel": "Alminnelig stemmerett ved kommunevalg",
+     "tekst": "Alle menn og kvinner over 25 år kan nå stemme ved kommunevalg. Bystyret som velges nå, speiler hele byen for første gang.",
+     "grupper": {"arbeidere": 0.85, "dagarbeidere": 0.75, "handverkere": 0.9, "kjopmenn": 0.95, "embetsmenn": 0.95}}
+  ],
+  "kapital": {"start": 8, "per_periode": 1, "tak": 30,
+              "fra_valg": {"grunn": 4, "per_tillit_over_40": 0.5, "maks": 14}},
+  "fullmakt": {"lojalitet_per_kapital": 1.2},
+  "standpunkt": {
+    "innovasjon:byggeforskrifter": {"kapital": 4, "mot": ["hoyre"], "hvorfor": "Huseierne vil ikke ha krav som gjør det dyrere å bygge."},
+    "innovasjon:arbeiderboliger": {"kapital": 6, "mot": ["hoyre"], "hvorfor": "Kommunen skal ikke konkurrere med private gårdeiere."},
+    "innovasjon:tuberkulose": {"kapital": 3, "mot": ["hoyre"], "hvorfor": "Tilsyn med boligene er inngrep i eiendomsretten."},
+    "innovasjon:motelokaler": {"kapital": 4, "mot": ["hoyre"], "hvorfor": "Forsamlingshus blir verksteder for streik og agitasjon."},
+    "innovasjon:arbeidsformidling": {"kapital": 3, "mot": ["hoyre"], "hvorfor": "Arbeidsmarkedet er ikke kommunens sak."},
+    "innovasjon:elektrisitetsverk": {"kapital": 3, "mot": ["hoyre"], "hvorfor": "Strømmen bør selges av private selskaper."},
+    "innovasjon:bystyremoter": {"kapital": 6, "mot": ["hoyre"], "hvorfor": "Bystyret skal ikke styres fra tilhørerbenkene."},
+    "innovasjon:politi": {"kapital": 5, "mot": ["arbeiderpartiet", "venstre"], "hvorfor": "Flere konstabler er et våpen mot arbeiderne."},
+    "bygg:arbeiderbolig": {"kapital": 2, "mot": ["hoyre"], "hvorfor": "Kommunen skal ikke være gårdeier."},
+    "tiltak:lokale": {"kapital": 2, "mot": ["hoyre"], "hvorfor": "Forsamlingshus blir verksteder for streik og agitasjon."}
+  }
+}

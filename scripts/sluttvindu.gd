@@ -108,6 +108,15 @@ func vis() -> void:
 			int(modell.oppsett["start_aar"]), int(modell.oppsett["start_aar"]) + modell.siste_periode * int(modell.oppsett["aar_per_periode"]))
 	graf.custom_minimum_size.y = 110
 
+	var siste: Dictionary = modell.valg[-1]
+	var partier: Array = []
+	for p in Politikk.sortert(modell, siste["andeler"]):
+		partier.append("%s %d" % [Politikk.parti(modell, p)["navn"], int(siste["mandater"][p])])
+	var bystyret := "Bystyret etter valget i %d: %s. %d av 100 innbyggere hadde stemmerett." % [siste["aar"], ", ".join(partier), roundi(float(siste["med_stemmerett"]) * 100.0)]
+	if modell.fullmakter > 0:
+		bystyret += " Du gikk forbi bystyret med fullmakt %d ganger." % modell.fullmakter
+	Stil.tekst(alt, bystyret, 15, Stil.BLEKK, false, true)
+
 	var viktige: Array = []
 	for h in modell.historie:
 		if not h["hendelser"].is_empty():
@@ -152,6 +161,8 @@ func _skjebne() -> Array:
 			trygg = false
 	if bygg == 0 and modell.innovasjoner.is_empty():
 		return ["Borgermesteren som ventet", "Du lot byen gå sin gang. Byen gikk."]
+	if modell.fullmakter >= 6:
+		return ["Fullmaktsborgermesteren", "Du gikk forbi bystyret %d ganger. Byen fikk det du ville, men bystyret glemmer ikke." % modell.fullmakter]
 	if modell.kroner > 3000:
 		return ["Gnieren i rådhuset", "Kommunekassa har %s kr som aldri ble brukt." % Bymodell.tusen(modell.kroner)]
 	if bygg == 0:

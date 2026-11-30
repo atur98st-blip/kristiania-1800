@@ -38,6 +38,17 @@ var under_arbeid: Dictionary = {}
 var vedtaksminne: Dictionary = {}
 ## Sant når byen var i fare ved siste periodeskifte, men tiden likevel var ute.
 var paa_randen := false
+var regler_bosetting: Dictionary = {}
+var regler_valg: Dictionary = {}
+## Politisk kapital, se Politikk.
+var kapital := 0
+## Andel av mandatene per parti i bystyret.
+var bystyre: Dictionary = {}
+## Ett oppslag per valg: år, stemmer, mandater og kapitalen det ga.
+var valg: Array = []
+## Lojalitet gruppene har mistet når vedtak er tatt med fullmakt. Blekner.
+var fullmaktsminne: Dictionary = {}
+var fullmakter := 0
 ## Bare for testboten: tall som skal erstatte det som står i datafilene, med
 ## filnavnet uten .json som første nøkkel. Lister med "id" flettes etter id.
 static var overstyring: Dictionary = {}
@@ -50,13 +61,16 @@ func last() -> bool:
 	regler_lk = _les("res://data/livskvalitet.json")
 	regler_samfunn = _les("res://data/samfunn.json")
 	regler_inno = _les("res://data/innovasjoner.json")
+	regler_bosetting = _les("res://data/bosetting.json")
+	regler_valg = _les("res://data/valg.json")
 	if not overstyring.is_empty():
 		var filer := {"kart": data, "oppsett": oppsett, "befolkning": regler_folk,
-				"livskvalitet": regler_lk, "samfunn": regler_samfunn, "innovasjoner": regler_inno}
+				"livskvalitet": regler_lk, "samfunn": regler_samfunn, "innovasjoner": regler_inno,
+				"bosetting": regler_bosetting, "valg": regler_valg}
 		for navn in overstyring:
 			if filer.has(navn):
 				_flett(filer[navn], overstyring[navn])
-	for regler in [data, oppsett, regler_folk, regler_lk, regler_samfunn, regler_inno]:
+	for regler in [data, oppsett, regler_folk, regler_lk, regler_samfunn, regler_inno, regler_bosetting, regler_valg]:
 		if regler.is_empty():
 			return false
 	siste_periode = int(oppsett["antall_perioder"])
@@ -75,14 +89,18 @@ func last() -> bool:
 		nytt["midt"] = midt / nytt["tomter"].size() if not nytt["tomter"].is_empty() else punkt(s["kjerne"])
 		strok.append(nytt)
 	Befolkning.start(self)
+	Bosetting.start(self)
 	beregn()
 	Befolkning.planlegg(self)
 	beregn()
+	Bosetting.kalibrer(self)
 	Samfunn.start(self)
+	Politikk.start(self)
 	return true
 
 
 func beregn() -> void:
+	Bosetting.synk(self)
 	arbeidsreiser = Arbeidsreiser.beregn(self)
 	Livskvalitet.beregn_alle(self)
 
@@ -302,6 +320,7 @@ func bygg(s: Dictionary, tomt: Dictionary, id: String) -> bool:
 	if tomt["bygg"] != "lokke" or not s["tomter"].has(tomt):
 		return false
 	kroner -= pris
+	Politikk.betal(self, "bygg:" + id)
 	tomt["bygg"] = id
 	tomt["spiller"] = true
 	tomt["under_bygging"] = true
@@ -328,6 +347,7 @@ func innfor_tiltak(s: Dictionary, id: String) -> bool:
 	if slutt != "" or valg.is_empty() or not er_laast_opp(valg) or s["tiltak"].has(id) or kroner < int(valg["pris"]):
 		return false
 	kroner -= int(valg["pris"])
+	Politikk.betal(self, "tiltak:" + id)
 	s["tiltak"][id] = true
 	beregn()
 	return true
@@ -376,10 +396,18 @@ func neste_periode() -> bool:
 	periode += 1
 	var klare := Innovasjon.fullfor(self)
 	beregn()
+	for s in strok:
+		s["grupper_for"] = s["grupper"].duplicate()
 	rapport = Befolkning.neste(self)
+	beregn()
+	rapport["fortrengt"] = Bosetting.flytt(self)
 	beregn()
 	rapport["klare"] = klare
 	rapport["meldinger"] = Samfunn.periodeskifte(self)
+	var politikk := Politikk.periodeskifte(self)
+	rapport["valg"] = politikk["valg"]
+	rapport["kapital"] = politikk["kapital"]
+	rapport["meldinger"] = politikk["meldinger"] + rapport["meldinger"]
 	kroner += inn
 	rapport["inntekt"] = inn
 	return true

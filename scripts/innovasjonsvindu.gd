@@ -187,8 +187,12 @@ func _vis_knapp(i: Dictionary) -> void:
 		_knappeplass.add_child(les)
 		return
 	var pris := int(i["pris"])
+	var nokkel := "innovasjon:" + valgt
+	var kost := Politikk.kostnad(modell, nokkel)
 	var k := Button.new()
 	k.text = "Ta i bruk, %d kr" % pris
+	if kost > 0:
+		k.text = "Ta i bruk med fullmakt, %d kr" % pris if modell.kapital < kost else "Ta i bruk, %d kr og %d kapital" % [pris, kost]
 	k.focus_mode = FOCUS_NONE
 	k.custom_minimum_size.y = 46
 	k.add_theme_font_override("font", Stil.fet())
@@ -205,6 +209,9 @@ func _vis_knapp(i: Dictionary) -> void:
 	_knappeplass.add_child(k)
 	var om := grunn if grunn != "" else ("Virker med det samme." if int(i["perioder"]) == 0 else "Virker fra neste periode.")
 	Stil.tekst(_knappeplass, om, 14, Stil.ROD if grunn != "" else Stil.SVAK, false, true)
+	var politikk := Politikk.forklaring(modell, nokkel)
+	if politikk != "":
+		Stil.tekst(_knappeplass, politikk, 14, Stil.ROD if modell.kapital < kost else Stil.BLEKK, false, true)
 	k.pressed.connect(func():
 		if Innovasjon.ta_i_bruk(modell, valgt):
 			vis()
