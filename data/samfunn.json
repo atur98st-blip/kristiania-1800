@@ -41,11 +41,13 @@
     "forventning_tilpasses": 0.25,
     "bevissthet_per_periode": 1.5,
     "bevissthet_slum": 20,
-    "radikal_vekst": 0.55,
-    "radikal_fall": 0.3
+    "radikal_vekst": 0.40,
+    "radikal_fall": 0.6,
+    "vedtak_blekner": 0.6
   },
   "uro": {"skala": 2.6, "usikkerhet": 6},
-  "tap": {"uro_grense": 45, "tillit_grense": 34},
+  "tap": {"uro_grense": 45, "tillit_grense": 37},
+  "forvarsel": {"uro": 35, "tillit": 39},
   "hendelser": {
     "streik": {"radikalisme": 34, "lojalitet": 42},
     "brann": {"tidligst": 2, "perioder_mellom": 4, "minste_antall": 12, "kvartaler": 3, "lojalitetstap": 6},

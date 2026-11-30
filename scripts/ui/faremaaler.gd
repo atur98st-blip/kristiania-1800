@@ -50,7 +50,7 @@ func _draw() -> void:
 		tekst = "Tillit %d" % roundi(verdi)
 		fare = varslet or verdi < grense + 5.0
 	if varslet:
-		tekst += ", varsel!"
+		tekst += ", varslet"
 	draw_string(skrift, Vector2(0, 21), tekst, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("ff9a7a") if fare else Stil.PAPIR)
 	draw_rect(spor, Color("16110d"))
 	if uro:

@@ -162,6 +162,7 @@ static func lojalitetsmaal(m: Bymodell, id: String) -> Dictionary:
 		"Folk i gruppen som bor i slum": -float(regler["slum"]) * slumandel(m, id),
 		"Slum og smittefare i byen": -float(regler["slum_by"]) * _slum_i_byen(m),
 		"Innovasjoner de merker direkte": Innovasjon.sum_i(m, "lojalitet", id),
+		"Vedtakene dine i sakene": float(m.vedtaksminne.get(id, 0.0)),
 	}
 	var sum := 0.0
 	for d in deler.values():
@@ -193,6 +194,9 @@ static func oppdater(m: Bymodell) -> void:
 		else:
 			st["radikalisme"] -= float(regler["radikal_fall"]) * (st["lojalitet"] - 50.0) + 2.0
 		st["radikalisme"] = clampf(st["radikalisme"], 0.0, 100.0)
+	var blekner := float(regler.get("vedtak_blekner", 0.6))
+	for id in m.vedtaksminne.keys():
+		m.vedtaksminne[id] = float(m.vedtaksminne[id]) * blekner
 
 
 ## Det som skjer når tilstandene blir ille nok. Returnerer meldingene.
@@ -296,21 +300,78 @@ static func sjekk_tap(m: Bymodell) -> Array:
 		"mistillit": tillit(m) < float(regler["tillit_grense"]),
 	}
 	var tekster := {
-		"opprør": ["Byen er på randen av opprør", "Får ikke uroen under grensen innen neste periode, er tiden din over."],
-		"mistillit": ["Bystyret truer med mistillit", "Får ikke tilliten opp over grensen innen neste periode, er tiden din over."],
+		"opprør": ["Byen er på randen av opprør",
+			"Får du ikke uroen under %d innen neste periode, er tiden din over. Uroen kommer fra grupper som er både sinte og radikale, nå mest %s. Boliger, arbeid og rydding av slum demper den. Politi demper uroen, men gjør arbeiderne sintere." % [
+				int(regler["uro_grense"]), _mest_motstand(m)]],
+		"mistillit": ["Bystyret truer med mistillit",
+			"Får du ikke tilliten over %d innen neste periode, er tiden din over. Tilliten er lojaliteten til dem som har stemmerett. Minst fornøyd er %s. Under Se gruppene står det hva de klager på." % [
+				int(regler["tillit_grense"]), _minst_fornoyd_velgere(m)]],
 	}
+	# Den som har holdt ut til 1911, mister ikke stolen på siste dag. Sluttsiden
+	# sier i stedet at byen var på randen.
+	if m.periode >= m.siste_periode:
+		m.paa_randen = farer.values().has(true)
+		m.slutt = "fullført"
+		return []
+	# Ett felles varsel: er byen i fare to periodeskifter på rad, er det slutt,
+	# også om faren har byttet fra mistillit til opprør eller omvendt.
+	var varslet := not m.varsler.is_empty()
+	var i_fare := false
 	for fare in farer:
 		if not farer[fare]:
-			m.varsler.erase(fare)
-		elif m.varsler.has(fare):
+			continue
+		i_fare = true
+		if varslet:
 			if m.slutt == "":
 				m.slutt = fare
 		else:
 			m.varsler[fare] = m.periode
 			ut.append({"id": "varsel_" + fare, "tittel": tekster[fare][0], "tekst": tekster[fare][1], "varsel": true})
-	if m.slutt == "" and m.periode >= m.siste_periode:
-		m.slutt = "fullført"
+	if not i_fare:
+		m.varsler.clear()
+		# Forvarsel: gir eleven en periode ekstra til å snu før det blir alvor.
+		var u := uro(m)
+		var t := tillit(m)
+		var forvarsel: Dictionary = m.regler_samfunn.get("forvarsel", {"uro": 35, "tillit": 39})
+		if u >= float(forvarsel["uro"]):
+			ut.append({"id": "forvarsel_uro", "tittel": "Uroen vokser",
+					"tekst": "Uroen nærmer seg det byen tåler (%d). Mest misnøye er det blant %s. Se gruppene for å finne ut hva de mangler." % [int(regler["uro_grense"]), _mest_motstand(m)]})
+		if t < float(forvarsel["tillit"]):
+			ut.append({"id": "forvarsel_tillit", "tittel": "Bystyret blir utålmodig",
+					"tekst": "Tilliten nærmer seg grensen (%d). Minst fornøyd av dem som har stemmerett er %s." % [int(regler["tillit_grense"]), _minst_fornoyd_velgere(m)]})
+	if m.slutt != "":
+		# Nye varsler hører ikke hjemme på sluttsiden.
+		return []
 	return ut
+
+
+static func _navn_smaa(m: Bymodell, id: String) -> String:
+	return str(info(m, id)["kort"]).to_lower()
+
+
+## Gruppen som bidrar mest til uroen.
+static func _mest_motstand(m: Bymodell) -> String:
+	var best := ""
+	var mest := -1.0
+	for id in ider(m):
+		var bidrag := folkeandel(m, id) * motstand(m.stemning[id])
+		if bidrag > mest:
+			mest = bidrag
+			best = id
+	return _navn_smaa(m, best)
+
+
+## Den av de store velgergruppene som er minst lojal.
+static func _minst_fornoyd_velgere(m: Bymodell) -> String:
+	var best := ""
+	var minst := INF
+	for id in ider(m):
+		if stemmeandel(m, id) < 0.15:
+			continue
+		if float(m.stemning[id]["lojalitet"]) < minst:
+			minst = float(m.stemning[id]["lojalitet"])
+			best = id
+	return _navn_smaa(m, best)
 
 
 static func periodeskifte(m: Bymodell) -> Array:

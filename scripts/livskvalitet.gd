@@ -74,11 +74,27 @@ static func _beregn(m: Bymodell, s: Dictionary, fabrikker: Array[Vector2]) -> vo
 		"transport": transport,
 		"gront": 12.0 + 60.0 * ledige / n + 12.0 * minf(parker, 4.0) + (20.0 if bypark else 0.0),
 	}
+	var rekkevidde := innovasjonsrekkevidde(m, s)
 	for id in verdier:
-		verdier[id] = clampf(verdier[id] + Innovasjon.sum_i(m, "forhold", id), float(regler["laveste_verdi"]), 95.0)
+		verdier[id] = clampf(verdier[id] + Innovasjon.sum_i(m, "forhold", id) * rekkevidde, float(regler["laveste_verdi"]), 95.0)
 	s["forhold"] = verdier
 	s["detaljer"] = {"standard": standard, "utnyttelse": utnyttelse, "fabrikker": nær,
-			"sysselsetting": sysselsetting, "parker": parker, "ledige": ledige, "bypark": bypark}
+			"sysselsetting": sysselsetting, "parker": parker, "ledige": ledige, "bypark": bypark,
+			"rekkevidde": rekkevidde}
+
+
+## Hvor mye av innovasjonene som når fram i strøket. Det kommunen bygger og
+## innfører i et strøk, er det som bringer de nye ordningene ut til folk.
+static func innovasjonsrekkevidde(m: Bymodell, s: Dictionary) -> float:
+	var r: Dictionary = m.regler_lk.get("innovasjonsrekkevidde", {})
+	var grunn := float(r.get("grunn", 1.0))
+	if grunn >= 1.0:
+		return 1.0
+	var innsats := float(s["tiltak"].size()) * float(r.get("per_tiltak", 1.0))
+	for t in s["tomter"]:
+		if t["spiller"]:
+			innsats += 1.0
+	return grunn + (1.0 - grunn) * clampf(innsats / maxf(1.0, float(r.get("full_ved", 3.0))), 0.0, 1.0)
 
 
 ## Livskvaliteten en gruppe ville hatt med disse forholdene.

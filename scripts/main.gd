@@ -74,6 +74,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 	kart.vis_hele()
 	_velg_strok({})
+	if OS.get_cmdline_user_args().is_empty():
+		_vis_innforing()
 	_kommandolinje()
 
 
@@ -162,10 +164,10 @@ func _bygg_meny() -> void:
 	meny.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(meny)
 	var valg := [
-		["by", "Byoversikt", _til_byen],
-		["saker", "Saker", _aapne_mappe.bind("saker")],
-		["samfunn", "Samfunn", _vis_samfunn],
-		["tiltak", "Innovasjoner", _vis_innovasjoner.bind("")],
+		["by", "Byoversikt (Esc)", _til_byen],
+		["saker", "Saker (H)", _aapne_mappe.bind("saker")],
+		["samfunn", "Samfunn (S)", _vis_samfunn],
+		["tiltak", "Innovasjoner (I)", _vis_innovasjoner.bind("")],
 		["vedtak", "Vedtak", _aapne_mappe.bind("vedtak")],
 		["kilder", "Kilder", _aapne_mappe.bind("kilder")],
 	]
@@ -276,12 +278,43 @@ func _bygg_notis() -> void:
 	_knapp(knapper, "Lukk", func(): _notis.visible = false)
 
 
-func _vis_notis() -> void:
-	var r := modell.rapport
+func _tom_notis() -> void:
 	for barn in _notisinnhold.get_children():
 		_notisinnhold.remove_child(barn)
 		barn.queue_free()
+
+
+## Brevet eleven får før første periode.
+func _vis_innforing() -> void:
+	_tom_notis()
+	Stil.tekst(_notisinnhold, "Kristiania, 1887", 25, Stil.BLEKK, true)
+	_brodtekst("Bystyret har gitt deg ansvaret for en by som vokser raskere enn den rekker å bygge. %s nye innbyggere kommer de neste to årene." % Bymodell.tusen(Befolkning.tilflytting_neste(modell)))
+	_brodtekst("Klikk på et strøk på kartet for å bygge boliger, fabrikker eller parker der. Innovasjoner, saker og samfunnsgruppene finner du i menyen til venstre.")
+	_brodtekst("Når du er ferdig, trykker du Neste periode øverst til høyre. Da går det to år, og kommunekassa får ny inntekt.")
+	_brodtekst("Følg med på uro og tillit øverst. Blir uroen for høy eller tilliten for lav, må du gå. Holder du ut til 1911, har du klart det.")
+	_notissaker.visible = not hendelser.ventende.is_empty()
+	_notissaker.text = "Saker til behandling (%d)" % hendelser.ventende.size()
+	_notis.visible = true
+	await get_tree().process_frame
+	_notis.reset_size()
+
+
+func _vis_notis() -> void:
+	var r := modell.rapport
+	_tom_notis()
 	Stil.tekst(_notisinnhold, "Kristiania, %d" % modell.aar(), 25, Stil.BLEKK, true)
+	if modell.historie.size() >= 2:
+		var for_: Dictionary = modell.historie[-2]
+		var naa: Dictionary = modell.historie[-1]
+		var grense := float(modell.regler_samfunn["tap"]["tillit_grense"])
+		var meldt := Samfunn.meldt_uro(modell)
+		var linje := Stil.tekst(_notisinnhold, "Tilliten i bystyret gikk fra %d til %d. Uroen er meldt til mellom %d og %d." % [
+				roundi(for_["tillit"]), roundi(naa["tillit"]), roundi(meldt.x), roundi(meldt.y)], 17,
+				Stil.ROD if naa["tillit"] < grense + 5.0 or naa["tillit"] < for_["tillit"] - 3.0 else Stil.BLEKK, true, true)
+		linje.custom_minimum_size.x = 540
+		var i_fare: bool = naa["tillit"] < grense + 5.0 or meldt.y >= float(modell.regler_samfunn["tap"]["uro_grense"]) - 10.0
+		if modell.kroner > 1500 and i_fare:
+			_brodtekst("Kommunekassa har %s kr som ikke er brukt. Penger i kassa gjør ingen fornøyd." % Bymodell.tusen(modell.kroner))
 	var tekst := "%s tilflyttere har kommet. Private har reist %d nye kvartaler." % [Bymodell.tusen(r["tilflyttere"]), r["privat"]]
 	var slum: Dictionary = r["slum"]
 	if not slum.is_empty():
@@ -454,7 +487,17 @@ func _tomt_klikket(tomt: Dictionary) -> void:
 	_oppdater()
 
 
+var _sist_neste := -10000
+
+
 func _neste_periode() -> void:
+	if modell.slutt != "":
+		slutten.vis()
+		return
+	# Et dobbeltklikk skal ikke hoppe over en periode og notisen med den.
+	if Time.get_ticks_msec() - _sist_neste < 900:
+		return
+	_sist_neste = Time.get_ticks_msec()
 	_slutt_modus()
 	kart.bykart.fullfor_alle()
 	if not modell.neste_periode():
@@ -477,8 +520,8 @@ func _oppdater() -> void:
 		tips += "\n%s: %d kr" % [del[0], del[1]]
 	tips += "\nTil sammen: %d kr" % modell.inntekt()
 	_penger.tooltip_text = tips
-	_neste.disabled = modell.slutt != ""
-	_neste.tooltip_text = "Går to år frem. Du får %d kr." % modell.inntekt()
+	_neste.text = "Se slutten" if modell.slutt != "" else "Neste periode"
+	_neste.tooltip_text = "Viser sluttsiden igjen." if modell.slutt != "" else "Går to år frem. Du får %d kr." % modell.inntekt()
 	_uro.queue_redraw()
 	_tillit.queue_redraw()
 	var id: String = kart.levende.valgt.get("id", "")

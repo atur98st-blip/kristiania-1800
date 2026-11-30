@@ -170,12 +170,24 @@
         "tekst": "Bevilg et fast møtelokale",
         "resultat": "Strøket får et sted der arbeidsfolk i ditt spill kan møtes og organisere seg.",
         "signeres": true,
-        "tiltak": "lokale"
+        "tiltak": "lokale",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 3,
+            "kjopmenn": -2
+          }
+        }
       },
       {
         "id": "kontakt",
         "tekst": "Samle kontaktpersonene i et register",
-        "resultat": "Foreningene får en oversikt over hvem de kan kontakte for å arrangere møter."
+        "resultat": "Foreningene får en oversikt over hvem de kan kontakte for å arrangere møter.",
+        "effekt": {
+          "kroner": -20,
+          "lojalitet": {
+            "arbeidere": 1
+          }
+        }
       }
     ]
   },
@@ -306,12 +318,24 @@
         "tekst": "Utbedre vann og avløp i strøket",
         "resultat": "Vann og avløp bedres på Grünerløkka i ditt spill. Husleiene fastsettes fortsatt av gårdeierne.",
         "signeres": true,
-        "tiltak": "vann"
+        "tiltak": "vann",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": 2
+          }
+        }
       },
       {
         "id": "leie",
         "tekst": "Legg tallene fram for gårdeierne",
-        "resultat": "Gårdeierne får oversikten. Kommunen vedtar ingen utbedring gjennom denne saken."
+        "resultat": "Gårdeierne får oversikten. Kommunen vedtar ingen utbedring gjennom denne saken.",
+        "effekt": {
+          "lojalitet": {
+            "kjopmenn": 3,
+            "arbeidere": -3,
+            "dagarbeidere": -2
+          }
+        }
       }
     ],
     "tema": "okonomi"
@@ -462,12 +486,25 @@
         "id": "befaring",
         "tekst": "Bestill en befaring",
         "resultat": "Befaringen gjør at kommunen kan ta stilling til en bevilgning.",
-        "signeres": true
+        "signeres": true,
+        "effekt": {
+          "kroner": -30,
+          "lojalitet": {
+            "arbeidere": 2,
+            "dagarbeidere": 2
+          }
+        }
       },
       {
         "id": "avslutt",
         "tekst": "Avslutt saken",
-        "resultat": "Kommunen avslutter klagesaken. Avløpet er som før."
+        "resultat": "Kommunen avslutter klagesaken. Avløpet er som før.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": -3,
+            "dagarbeidere": -4
+          }
+        }
       }
     ],
     "fra_periode": 1,
@@ -557,12 +594,24 @@
         "tekst": "Bevilg vann og avløp nå",
         "resultat": "Kommunen bedrer vannforholdene på Grønland i ditt spill.",
         "signeres": true,
-        "tiltak": "vann"
+        "tiltak": "vann",
+        "effekt": {
+          "lojalitet": {
+            "dagarbeidere": 3
+          }
+        }
       },
       {
         "id": "avslag",
         "tekst": "Be gårdeierne følge opp klagene",
-        "resultat": "Kommunen bruker ikke penger fra sitt budsjett gjennom denne saken."
+        "resultat": "Kommunen bruker ikke penger fra sitt budsjett gjennom denne saken.",
+        "effekt": {
+          "lojalitet": {
+            "arbeidere": -4,
+            "dagarbeidere": -5,
+            "kjopmenn": 1
+          }
+        }
       }
     ]
   }

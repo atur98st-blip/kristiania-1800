@@ -13,13 +13,13 @@
     {"id": "leiegard", "navn": "Leiegård", "pris": 200, "om": "Murgård i fire etasjer. Mye plass og bedre standard."},
     {"id": "fabrikk", "navn": "Fabrikk", "pris": 300, "om": "Gir arbeid og inntekt. Røyken går ut over strøkene rundt."},
     {"id": "park", "navn": "Park", "pris": 100, "om": "Bedre luft og mer grøntareal."},
-    {"id": "arbeiderbolig", "navn": "Arbeiderbolig", "pris": 180, "krever": "arbeiderboliger", "om": "Kommunale leiligheter. Mye plass og god standard til en rimelig pris."},
-    {"id": "hageby", "navn": "Hageby", "pris": 260, "krever": "hageby", "om": "Småhus med hage. Svært god standard og grønt, men færre får plass."}
+    {"id": "arbeiderbolig", "navn": "Arbeiderbolig", "pris": 230, "krever": "arbeiderboliger", "om": "Kommunale leiligheter. Mye plass og god standard til en rimelig pris."},
+    {"id": "hageby", "navn": "Hageby", "pris": 200, "krever": "hageby", "om": "Småhus med hage. Svært god standard og grønt, men færre får plass."}
   ],
   "rydding": {"navn": "Rydd slum", "pris": 60, "om": "River ett slumkvartal så tomta kan bygges på igjen. Folkene blir boende i strøket, så de må få et annet sted å bo."},
   "tiltak": [
-    {"id": "vann", "navn": "Vann og kloakk", "pris": 250, "krever": "vann_avlop", "effekt": {"vann": 30}, "om": "Vannposter og kloakk i hele strøket."},
-    {"id": "sporvei", "navn": "Sporvei", "pris": 200, "krever": "hestesporvei", "effekt": {"transport": 25}, "om": "Sporvei fra sentrum til strøket."},
-    {"id": "lokale", "navn": "Møtelokale", "pris": 120, "krever": "motelokaler", "effekt": {"forhold": 20}, "om": "Et forsamlingslokale der arbeidsfolk kan møtes og organisere seg."}
+    {"id": "vann", "navn": "Vann og kloakk", "pris": 175, "krever": "vann_avlop", "effekt": {"vann": 40}, "om": "Vannposter og kloakk i hele strøket."},
+    {"id": "sporvei", "navn": "Sporvei", "pris": 140, "krever": "hestesporvei", "effekt": {"transport": 30}, "om": "Sporvei fra sentrum til strøket."},
+    {"id": "lokale", "navn": "Møtelokale", "pris": 90, "krever": "motelokaler", "effekt": {"forhold": 25}, "om": "Et forsamlingslokale der arbeidsfolk kan møtes og organisere seg."}
   ]
 }

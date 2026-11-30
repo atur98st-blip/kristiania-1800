@@ -2,6 +2,7 @@
   "verifisert": false,
   "merk": "Vektene er verdivalg gjort for spillet, ikke historiske fakta. Startverdiene for vann og transport og sporveienes løp er satt på skjønn.",
   "laveste_verdi": 5,
+  "innovasjonsrekkevidde": {"grunn": 0.4, "full_ved": 3, "per_tiltak": 1.0, "merk": "Andel av innovasjonenes byomfattende forhold som når et strøk der kommunen ikke har bygget eller innført tiltak. Full virkning ved full_ved bygg eller tiltak."},
   "variabler": [
     {"id": "bolig", "navn": "Bolig"},
     {"id": "vann", "navn": "Vann og avløp"},

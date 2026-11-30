@@ -52,7 +52,8 @@ func oppdater(m: Bymodell) -> void:
 			continue
 		var sak: Dictionary = saker[id]
 		if sak["historisk"]:
-			if m.aar() >= int(sak["aar"]) and _forlop_klart(m, sak):
+			# En periode er to år. Saken kommer i perioden året hører til.
+			if m.aar() + int(m.oppsett["aar_per_periode"]) - 1 >= int(sak["aar"]) and _forlop_klart(m, sak):
 				ventende.append(id)
 		elif m.slutt.is_empty() and _utlost(m, sak):
 			ventende.append(id)
@@ -96,7 +97,7 @@ static func dato(sak: Dictionary) -> String:
 	var deler := str(sak.get("dato", "")).split("-")
 	if deler.size() == 3 and int(deler[1]) >= 1 and int(deler[1]) <= 12:
 		return "%d. %s %s" % [int(deler[2]), MAANEDER[int(deler[1]) - 1], deler[0]]
-	return str(sak.get("aar", ""))
+	return str(int(sak["aar"])) if sak.has("aar") else ""
 
 
 func kartmarkorer(m: Bymodell) -> Array[Dictionary]:
@@ -114,7 +115,7 @@ func kartmarkorer(m: Bymodell) -> Array[Dictionary]:
 		markorer.append({
 			"id": id, "sted": sted,
 			"pos": steder.get(sted, strok.get("midt", Vector2.ZERO)),
-			"tittel": sak["tittel"] if dato_tekst.is_empty() else "%s  ·  %s" % [sak["tittel"], dato_tekst],
+			"tittel": sak["tittel"] if dato_tekst.is_empty() else "%s, %s" % [sak["tittel"], dato_tekst],
 			"type": sak.get("markor", "melding"),
 		})
 	return markorer
@@ -128,15 +129,48 @@ func i_strok(id: String) -> String:
 
 
 func pris(m: Bymodell, alternativ: Dictionary) -> int:
-	return int(m.tiltaksvalg(alternativ.get("tiltak", "")).get("pris", 0))
+	return int(m.tiltaksvalg(alternativ.get("tiltak", "")).get("pris", 0)) + ekstrapris(alternativ)
+
+
+## Det valget koster i tillegg til et tiltak. "kroner" i effekt er negativt for en utgift.
+static func ekstrapris(alternativ: Dictionary) -> int:
+	return maxi(0, -int(alternativ.get("effekt", {}).get("kroner", 0)))
+
+
+## Gruppene som får det bedre og verre av valget, med ord.
+static func folger_for_grupper(m: Bymodell, alternativ: Dictionary) -> String:
+	var lojalitet: Dictionary = alternativ.get("effekt", {}).get("lojalitet", {})
+	var bedre: Array = []
+	var verre: Array = []
+	for id in lojalitet:
+		var navn := str(Samfunn.info(m, id)["kort"]).to_lower()
+		if float(lojalitet[id]) > 0.0:
+			bedre.append(navn)
+		elif float(lojalitet[id]) < 0.0:
+			verre.append(navn)
+	var deler: Array = []
+	if not bedre.is_empty():
+		deler.append("Blir mer fornøyd: %s." % _liste(bedre))
+	if not verre.is_empty():
+		deler.append("Blir mindre fornøyd: %s." % _liste(verre))
+	return " ".join(deler)
+
+
+static func _liste(navn: Array) -> String:
+	if navn.size() == 1:
+		return str(navn[0])
+	return ", ".join(navn.slice(0, -1)) + " og " + str(navn[-1])
 
 
 func hindring(m: Bymodell, id: String, alternativ: Dictionary) -> String:
 	var tiltak: String = alternativ.get("tiltak", "")
 	if alternativ.get("signeres", false) and m.slutt != "":
 		return "Spillet er avsluttet."
+	var ekstra := ekstrapris(alternativ)
 	if tiltak.is_empty():
-		return ""
+		if m.slutt != "" and ekstra > 0:
+			return "Spillet er avsluttet."
+		return "" if m.kroner >= ekstra else "Kommunen mangler %s kr." % Bymodell.tusen(ekstra - m.kroner)
 	var strok := m.strok_med_id(saker[id].get("strok", ""))
 	var plan := m.tiltaksvalg(tiltak)
 	if strok.is_empty() or plan.is_empty():
@@ -145,8 +179,8 @@ func hindring(m: Bymodell, id: String, alternativ: Dictionary) -> String:
 		return "Tiltaket er allerede gjennomført i strøket."
 	if not m.er_laast_opp(plan):
 		return "Krever %s." % Innovasjon.navn(m, plan["krever"])
-	if m.kroner < int(plan["pris"]):
-		return "Kommunen mangler %s kr." % Bymodell.tusen(int(plan["pris"]) - m.kroner)
+	if m.kroner < int(plan["pris"]) + ekstra:
+		return "Kommunen mangler %s kr." % Bymodell.tusen(int(plan["pris"]) + ekstra - m.kroner)
 	return ""
 
 
@@ -159,6 +193,7 @@ func velg(m: Bymodell, id: String, nr: int) -> bool:
 	var tiltak: String = alternativ.get("tiltak", "")
 	if tiltak != "" and not m.innfor_tiltak(m.strok_med_id(saker[id]["strok"]), tiltak):
 		return false
+	_virk(m, alternativ.get("effekt", {}))
 	journal[id] = {
 		"sak": saker[id].duplicate(true),
 		"valg": alternativ.duplicate(true),
@@ -168,3 +203,16 @@ func velg(m: Bymodell, id: String, nr: int) -> bool:
 	}
 	ventende.erase(id)
 	return true
+
+
+## Valgets følger for kassa og gruppene. Lojaliteten går via vedtaksminnet i
+## Samfunn.lojalitetsmaal og blekner med årene. Bevisstheten blir.
+static func _virk(m: Bymodell, effekt: Dictionary) -> void:
+	m.kroner -= ekstrapris({"effekt": effekt})
+	var lojalitet: Dictionary = effekt.get("lojalitet", {})
+	for gruppe in lojalitet:
+		m.vedtaksminne[gruppe] = float(m.vedtaksminne.get(gruppe, 0.0)) + float(lojalitet[gruppe])
+	var bevissthet: Dictionary = effekt.get("bevissthet", {})
+	for gruppe in bevissthet:
+		if m.stemning.has(gruppe):
+			m.stemning[gruppe]["bevissthet"] = clampf(float(m.stemning[gruppe]["bevissthet"]) + float(bevissthet[gruppe]), 0.0, 100.0)

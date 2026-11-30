@@ -8,7 +8,8 @@ extends SceneTree
 ## --detalj=1 tar med tilstanden for hver periode.
 
 const FASTE := ["ingenting", "bare_innovasjoner", "fabrikker", "boliger", "trehus", "vest",
-		"vann", "politi", "hamstre", "blandet", "sparsom", "fabrikk_og_bolig", "rydder"]
+		"vann", "politi", "hamstre", "blandet", "sparsom", "fabrikk_og_bolig", "rydder",
+		"billig_inno", "samfunn_kjede", "reaktiv_inno"]
 const TILFELDIGE := ["tilfeldig", "tilfeldig_forsiktig", "tilfeldig_ivrig", "tilfeldig_bygger", "vektet"]
 
 var args := {}
@@ -61,6 +62,7 @@ func _init() -> void:
 
 var _brukt := {}
 var _handlinger := 0
+var _dybde := 0
 
 
 func spill(strategi: String, fro: int) -> Dictionary:
@@ -232,6 +234,12 @@ func _saker(m: Bymodell, reg: Hendelsesregister, rng: RandomNumberGenerator, p: 
 				_brukt["saker"] += for_ - m.kroner
 				_handlinger += 1
 				break
+	# Som i saksmappa: et svar kan åpne neste sak i kjeden med en gang.
+	reg.oppdater(m)
+	if not reg.ventende.is_empty() and p.get("saker", "forste") != "ignorer" and _dybde < 20:
+		_dybde += 1
+		_saker(m, reg, rng, p)
+	_dybde = 0
 
 
 # ---------------------------------------------------------------- strategier
@@ -319,6 +327,15 @@ func _trekk(m: Bymodell, strategi: String, rng: RandomNumberGenerator, p: Dictio
 			_boliger(m, 0, false)
 		"vektet":
 			_vektet(m, rng, p)
+		"billig_inno":
+			# Funnet av exploit-agenten: 350 kr i 1887 og ellers bare saker.
+			_forsk(m, ["byggeforskrifter", "folkeskole"], 0)
+		"samfunn_kjede":
+			_forsk(m, ["byggeforskrifter", "folkeskole", "motelokaler", "arbeidsformidling", "bystyremoter"], 0)
+		"reaktiv_inno":
+			# Gjør ingenting før det kommer et varsel, og kjøper da innovasjoner.
+			if not m.varsler.is_empty():
+				_trekk(m, "bare_innovasjoner", rng, p)
 		_:
 			if strategi.begins_with("tilfeldig"):
 				_tilfeldig(m, rng, p)
