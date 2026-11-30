@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="kant" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0.62" stop-color="#eadfc2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#eadfc2" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="lys" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7e3a0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#f7e3a0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="320" fill="#eadfc2"/>
+  <rect x="14" y="14" width="452" height="292" fill="#8f8a6c"/>
+  <g stroke="#827d60" stroke-width="3"><path d="M40 14V306M70 14V306M280 14V306M310 14V306"/></g>
+  <!-- vinduet med universitetet -->
+  <rect x="150" y="30" width="150" height="150" fill="#d5dccf"/>
+  <path d="M158 96 L225 66 L292 96 Z" fill="#d9cba4"/>
+  <rect x="158" y="96" width="134" height="12" fill="#e6dab6"/>
+  <g fill="#efe5c6"><path d="M166 108h9v52h-9zM186 108h9v52h-9zM206 108h9v52h-9zM235 108h9v52h-9zM255 108h9v52h-9zM275 108h9v52h-9z"/></g>
+  <g fill="#8d8267"><path d="M175 112h11v48h-11zM195 112h11v48h-11zM215 112h20v48h-20zM244 112h11v48h-11zM264 112h11v48h-11z"/></g>
+  <rect x="154" y="160" width="142" height="20" fill="#b3a784"/>
+  <path d="M150 30h150v150H150z M225 30V180 M150 105H156 M294 105H300" fill="none" stroke="#4a3322" stroke-width="7"/>
+  <path d="M150 30 C176 60 170 120 150 180 L132 190 V24 Z M300 30 C274 60 280 120 300 180 L318 190 V24 Z" fill="#5a3430"/>
+  <!-- bokhylla -->
+  <rect x="338" y="30" width="116" height="200" fill="#4c3524"/>
+  <g fill="#7c2f28"><path d="M346 42h11v42h-11zM400 46h10v38h-10zM354 100h10v40h-10zM432 156h12v42h-12z"/></g>
+  <g fill="#2f4d45"><path d="M359 46h12v38h-12zM412 40h13v44h-13zM394 96h12v44h-12zM346 160h14v38h-14z"/></g>
+  <g fill="#b08a48"><path d="M374 40h10v44h-10zM428 50h14v34h-14zM368 104h14v36h-14zM408 100h16v40h-16zM364 154h10v44h-10z"/></g>
+  <g fill="#d8cba6"><path d="M386 50h10v34h-10zM384 98h8v42h-8zM428 96h12v44h-12zM378 158h13v40h-13zM396 154h11v44h-11zM412 164h15v34h-15z"/></g>
+  <g stroke="#2e1f14" stroke-width="5"><path d="M338 86h116M338 142h116M338 200h116"/></g>
+  <!-- lampa -->
+  <circle cx="106" cy="170" r="72" fill="url(#lys)"/>
+  <path d="M90 156 C92 132 120 132 122 156 Z" fill="#35574f"/><path d="M86 156h40v6H86z" fill="#c9a45a"/>
+  <path d="M102 162h8v54h-8z M88 216h36v10H88z" fill="#b08a48"/>
+  <rect width="480" height="320" fill="url(#kant)"/>
+
+  <!-- embetsmannen -->
+  <g>
+    <path d="M178 290 C182 240 192 204 214 188 C228 176 242 172 254 172 C268 172 282 178 294 188 C316 206 326 242 330 290 Z" fill="#2c2f3a"/>
+    <path d="M236 178 L254 222 L272 178 L264 171 L244 171 Z" fill="#f2ecdc"/>
+    <path d="M244 174 L254 182 L264 174 L262 188 L254 182 L246 188 Z" fill="#1b1d24"/>
+    <path d="M236 178 L222 206 L236 210 L230 222 L254 276 L246 202 Z M272 178 L286 206 L272 210 L278 222 L254 276 L262 202 Z" fill="#3b3f4d"/>
+    <rect x="243" y="152" width="22" height="22" fill="#c28866"/>
+    <ellipse cx="254" cy="134" rx="23" ry="28" fill="#dcaa84"/>
+    <path d="M232 132 C224 100 254 94 268 100 C282 106 280 122 276 134 C272 114 262 112 252 112 C242 112 236 120 232 132 Z" fill="#6c6258"/>
+    <path d="M234 146 C236 176 248 186 254 186 C262 186 274 176 274 146 C268 162 262 160 254 158 C246 160 240 162 234 146 Z" fill="#8a8074"/>
+    <g fill="none" stroke="#3a2c20" stroke-width="2"><circle cx="244" cy="132" r="8"/><circle cx="266" cy="132" r="8"/><path d="M252 131 h6 M236 131 l-5 -3 M274 131 l4 -3"/></g>
+    <g stroke="#33231a" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M241 133 h6 M263 133 h6"/><path d="M255 138 l-3 11 h6"/><path d="M247 164 q7 3 14 0"/></g>
+    <path d="M214 192 C196 210 188 236 196 254 L236 266 L242 248 L214 236 C214 224 220 214 230 206 Z" fill="#23262f"/>
+    <path d="M294 192 C314 210 322 236 312 254 L272 268 L266 250 L292 236 C292 224 286 214 276 206 Z" fill="#23262f"/>
+    <!-- dokumentet -->
+    <path d="M224 232 L286 238 L280 288 L218 280 Z" fill="#f4eedc"/>
+    <g stroke="#7a6a52" stroke-width="1.2"><path d="M230 242l48 5M229 250l46 5M228 258l48 5M227 266l40 4M226 273l30 3"/></g>
+    <circle cx="268" cy="278" r="6" fill="#8a2f26"/>
+    <ellipse cx="226" cy="258" rx="10" ry="9" fill="#d29c76"/><ellipse cx="284" cy="260" rx="10" ry="9" fill="#d29c76"/>
+  </g>
+  <!-- skrivebordet -->
+  <path d="M40 284 H442 V298 H40 Z" fill="#6e4a2c"/><path d="M50 298 H432 V320 H50 Z" fill="#533620"/>
+  <path d="M342 256 h72 v12 h-72 Z" fill="#7c2f28"/><path d="M350 268 h74 v16 h-74 Z" fill="#2f4d45"/><path d="M346 272h74M338 261h72" stroke="#d9c58e" stroke-width="2"/>
+  <path d="M152 262 h24 l4 22 h-32 Z" fill="#22201f"/><circle cx="164" cy="260" r="6" fill="#c9a45a"/>
+  <path d="M168 258 C182 232 196 218 214 208 C204 228 190 244 174 260 Z" fill="#f2ecdc"/>
+</svg>

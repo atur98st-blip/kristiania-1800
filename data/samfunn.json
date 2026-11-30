@@ -1,0 +1,56 @@
+{
+  "verifisert": false,
+  "merk": "Andelene og stemmerettsandelene er plassholdere laget ut fra ordene stor, middels og liten i spilldesignet avsnitt 10. De er IKKE historiske tall og må erstattes med tall fra folketellingene. Alle grenser og satser er satt for balansens skyld.",
+  "grupper": {
+    "arbeidere": {
+      "kort": "Arbeidere", "stemmerett": 0.08, "bevissthet": 42, "terskel": 42, "arbeidsutsatt": 1.0,
+      "om": "De har fast arbeid i fabrikker og verksteder. Arbeidet, boligen og forholdene på jobben betyr mest."
+    },
+    "dagarbeidere": {
+      "kort": "Dagarbeidere", "stemmerett": 0.02, "bevissthet": 24, "terskel": 40, "arbeidsutsatt": 1.3,
+      "om": "De tar det arbeidet som finnes, på brygga, i gårdene og i andres hjem. Uten arbeid står de uten noe."
+    },
+    "handverkere": {
+      "kort": "Håndverkere", "stemmerett": 0.38, "bevissthet": 46, "terskel": 44, "arbeidsutsatt": 0.6,
+      "om": "Mestere, svenner og folk med egen liten butikk. De trenger kunder, tørre lokaler og vei inn til byen."
+    },
+    "kjopmenn": {
+      "kort": "Kjøpmenn", "stemmerett": 0.8, "bevissthet": 68, "terskel": 50, "arbeidsutsatt": 0.0,
+      "om": "Eiere av handelshus og fabrikker. De betaler mye av skatten og kan flytte pengene sine ut av byen."
+    },
+    "embetsmenn": {
+      "kort": "Embetsmenn", "stemmerett": 0.82, "bevissthet": 75, "terskel": 50, "arbeidsutsatt": 0.0,
+      "om": "Embetsfolk, leger, lærere ved universitetet og andre med høy utdanning. Ren luft, godt vann og orden teller."
+    }
+  },
+  "fordeling": {
+    "vest": {"arbeidere": 0.05, "dagarbeidere": 0.20, "handverkere": 0.18, "kjopmenn": 0.27, "embetsmenn": 0.30},
+    "sentrum": {"arbeidere": 0.18, "dagarbeidere": 0.25, "handverkere": 0.32, "kjopmenn": 0.15, "embetsmenn": 0.10},
+    "akerselva": {"arbeidere": 0.52, "dagarbeidere": 0.24, "handverkere": 0.19, "kjopmenn": 0.03, "embetsmenn": 0.02},
+    "indre_ost": {"arbeidere": 0.34, "dagarbeidere": 0.44, "handverkere": 0.18, "kjopmenn": 0.03, "embetsmenn": 0.01},
+    "ost": {"arbeidere": 0.40, "dagarbeidere": 0.39, "handverkere": 0.18, "kjopmenn": 0.02, "embetsmenn": 0.01}
+  },
+  "stemning": {
+    "start_lojalitet": 55,
+    "utslag": 2.0,
+    "niva": 0.9,
+    "arbeidsledighet": 140,
+    "slum": 110,
+    "slum_by": 45,
+    "tempo": 0.5,
+    "forventning_tilpasses": 0.25,
+    "bevissthet_per_periode": 1.5,
+    "bevissthet_slum": 20,
+    "radikal_vekst": 0.55,
+    "radikal_fall": 0.3
+  },
+  "uro": {"skala": 2.6, "usikkerhet": 6},
+  "tap": {"uro_grense": 45, "tillit_grense": 34},
+  "hendelser": {
+    "streik": {"radikalisme": 34, "lojalitet": 42},
+    "brann": {"tidligst": 2, "perioder_mellom": 4, "minste_antall": 12, "kvartaler": 3, "lojalitetstap": 6},
+    "sykdom": {"vann": 22, "andel_dode": 0.04, "lojalitetstap": 8, "perioder_mellom": 3},
+    "skatteflukt": {"lojalitet": 36, "skattetap": 0.2},
+    "utreise": {"lojalitet": 36, "sysselsetting": 0.9, "andel": 0.025}
+  }
+}

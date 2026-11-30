@@ -99,6 +99,110 @@ Slik testes den lokalt: eksporter forhåndsinnstillingen "Web", kjør `powershel
 
 **Kjent svakhet:** I mange strøk skiller det bare noen få poeng mellom gruppene.
 
+## 29. november 2026: Flyt, konsekvenser og samfunnsoversikt
+
+**Ønsket av lærer**
+
+- Jevn zoom og flytting av kartet.
+- Spillet skal ha konsekvenser, og det skal gå an å tape.
+- En oversikt over samfunnsgruppene med god brukervennlighet, mye visualisering og bilder.
+
+**Kartet**
+
+- Byen tegnes nå som ferdige trekantnett delt i belter. Zoom og flytting endrer bare kameraet.
+- Målt på utviklingsmaskinen (RX 7800 XT): 0,5 ms per bilde i snitt og 4,6 ms på det tregeste under zoom og flytting. Periodeskifte bygger om på 22 til 24 ms, mot 170 til 310 ms per ny tegning før. Flyten i nettleser og på svakere maskiner er ikke målt.
+- Mål selv med `godot -- --maaling=1`.
+
+**Konsekvenser** (tall i `data/samfunn.json`)
+
+- Hver gruppe har lojalitet, politisk bevissthet og radikalisme for hele byen. Dette erstatter stemningen per strøk.
+- Hendelser: streik, sykdom, formuer som flytter og utreise til Amerika.
+- Tap: uro minst 45 eller bystyrets tillit under 34 to periodeskifter på rad. Første gang gis et varsel.
+- Uroen vises som et intervall (spilldesignet avsnitt 17).
+
+**Avvik fra spilldesignet**
+
+- Avsnitt 4 sier at valg skal få konsekvenser, ikke "game over". Lærer har bedt om at det skal gå an å tape. Tapet vises som en egen side med forløpet, men spillet avsluttes.
+- Valgene i avsnitt 14 er ikke bygget. Mistillit kommer fra tilliten, ikke fra et valg.
+- Avsnitt 10: andelene og stemmerettsandelene er plassholdere laget ut fra ordene stor, middels og liten. De MÅ erstattes.
+- Avsnitt 18: tekstene på sluttsiden er foreløpige og skal skrives av lærer. De tre avisene er ikke laget.
+
+**Bilder**
+
+- Fem egne tegninger i `art/grupper/`. De er ikke kontrollert mot kilder om klesdrakt.
+- Bildene fra 1814-spillet er ikke brukt, siden de viser 1807. Ledetekster for 1890 ligger i `art/grupper/LES_MEG.md`.
+
+**Testboten** (`tools/selvtest.gd`)
+
+| Spiller | Utfall |
+|---|---|
+| Gjør ingenting | Opprør 1903 |
+| Bygger bare boliger | Opprør 1905 |
+| Pynter bare i vest | Opprør 1903 |
+| Bygger bare fabrikker | Klarer seg til 1911, men med mange slumkvartaler |
+| Blander tiltak | Klarer seg til 1911 |
+
+## 29. november 2026: Innovasjonstreet
+
+**Ønsket av lærer**
+
+- Et tre som i Høvdingen med Bygg, Transport, Infrastruktur og to kategorier til, med krav på tvers.
+- Hver innovasjon har et ekte bilde fra nett.
+- Det som krever en innovasjon, kan ikke bygges før den er tatt i bruk.
+
+**Valg tatt av boten** (alt ligger i `data/innovasjoner.json`)
+
+- De to andre kategoriene er Helse og Skole og samfunn. Fem kategorier med fire trinn hver.
+- Prisen er bare kroner. Trinn 1 virker straks, resten fra neste periode.
+- Krav på tvers: forstadsbane krever elektrisk sporvei og arbeiderboliger. Moderne leiegårder krever vann og avløp. Hagebyer krever elektrisk sporvei. Elektrisk sporvei krever elektrisitetsverk. Badeanstalter krever vann og avløp. Kamp mot tuberkulose krever byggeforskrifter. Sykehus krever elektrisitetsverk.
+- Låst fra start: vann og kloakk, sporvei, møtelokale, arbeiderbolig og hageby.
+- Ny hendelse: bybrann i tette trehusstrøk så lenge byen ikke har brannvesen.
+- Utbygd politivesen demper uroen, men senker lojaliteten hos arbeidere og dagarbeidere.
+
+**Bildene**
+
+- Hentet fra Wikimedia Commons med fri lisens. Opphav og lisens står i `art/innovasjoner/KREDITERING.md` og under bildet i spillet.
+- Flere er nyere fotografier av gamle bygninger, to er malerier av Christian Krohg, og noen bilder er fra etter spillperioden. Bildetekstene sier dette.
+
+**Avvik fra spilldesignet**
+
+- Avsnitt 13: politisk kapital og arbeidskraft brukes ikke. Kostnaden er bare kroner.
+
+**VERIFISER**
+
+- Alle tekster, priser, virkninger og krav. Rekkefølgen er ikke historisk.
+- At bildene viser det bildeteksten sier. Opplysningene er hentet fra Commons.
+
+**Testboten:** gjør ingenting gir opprør 1903, bare pynt i vest 1905, bare boliger 1909. Bare fabrikker og en blandet spiller klarer seg til 1911.
+
+## 30. november 2026: Faktavindu, byggepanel, lapp på kartet og Codex-arbeidet
+
+**Ønsket av lærer**
+
+- Når en innovasjon tas i bruk, åpnes et vindu med overskrift, bilde og tekst om hva, hvorfor, hvordan og når.
+- Byggepanelet fyller høyre side med ruter: bilde, navn og pris.
+- Opplysningene om strøket står i en lapp festet til strøket på kartet.
+- Det som er relevant fra Codex (`codex-isolert`) flettes inn.
+
+**Faktatekstene** (`data/innovasjonsfakta.json`)
+
+- Skrevet av boten ut fra SNL, Store medisinske leksikon, Wikipedia, Lokalhistoriewiki og Oslo byleksikon, uten direkte sitater. Kildene står nederst i teksten. VERIFISER alle.
+- Svakest belagt: brolegging, brannvesen, leger i strøkene og arbeidsformidling.
+- Flere ting fantes før 1887 (hestesporvei fra 1875, brannvesen fra 1861, vannverk og bygningslov). Tekstene sier det. I spillet står innovasjonen for en utbygging.
+
+**Realisme og balanse**
+
+- Teknikk som ikke fantes ennå, har et tidligste år: elektrisitetsverk 1891 (Norges første vannkraftverk) og hagebyer 1899 (Howards bok 1898). Elektrisk sporvei og forstadsbane følger av kravene.
+- Fabrikker ga for mye: testspilleren som bare bygde fabrikker, klarte seg til 1911 med 36 slumkvartaler. Endret: inntekt per fabrikk 40 til 25, arbeidsforholdene blir dårligere med mange fabrikker i nærheten, slum teller mer for dem som bor der (65 til 110), og all slum i byen gir nå et trekk for alle grupper (smittefare).
+- Testboten etter endringen: gjør ingenting gir opprør 1903, bare boliger opprør 1905, bare pynt i vest opprør 1903, bare fabrikker mistillit 1911, blandet spiller klarer seg.
+
+**Fra Codex**
+
+- Tatt inn: ikonmenyen til venstre, kartlagsknappene under kartet, saksregisteret med saker, vedtak og kilder, signaturen ved vedtak og de to hendelseslistene.
+- Codex sitt sidefelt er erstattet av byggepanelet og lappen. Saken i strøket vises nå i lappen.
+- Menyvalget Codex kalte Tiltak heter Innovasjoner.
+- Mappa `codex-isolert` er ikke slettet. Godot hopper over den.
+
 ## Godlia, Oppsal og Lambertseter
 
 Tas ikke med. De var gårder og landområder i spillperioden. Boligutbyggingen kom senere: Godlia fra omkring første verdenskrig ([Lokalhistoriewiki](https://lokalhistoriewiki.no/wiki/Godlia_(str%C3%B8k))), Lambertseter som drabantby etter 1948 ([SNL](https://snl.no/Lambertseter)). For Oppsal er bare banen i 1926 funnet. Alt er lest som søkesammendrag.

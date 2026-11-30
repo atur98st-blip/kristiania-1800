@@ -1,26 +1,32 @@
 extends Control
-## Setter sammen skjermen: topplinje, kart, sidefelt og notisen etter hvert
-## periodeskifte, og sender spillerens valg videre til bymodellen.
+## Setter sammen skjermen: topplinje, kart, sidefelt, notisen etter hvert
+## periodeskifte og vinduene, og sender spillerens valg videre til bymodellen.
 
-const C_BUNN := Color("221b16")
-const C_MESSING := Color("9a7a44")
-const C_PAPIR := Color("eadfc2")
-const C_BLEKK := Color("2b2118")
 const TOPP := 68.0
 const SIDE := 400.0
+const VENSTRE := 74.0
+const KARTKNAPPER := 51.0
 
 var modell := Bymodell.new()
 var kart := Kartvisning.new()
 var side := Sidefelt.new()
+var samfunn := Samfunnsvindu.new()
+var innovasjoner := Innovasjonsvindu.new()
+var slutten := Sluttvindu.new()
+var hendelser := Hendelsesregister.new()
+var saksmappe := Saksmappe.new()
+var boble := Strokboble.new()
 
 var _aar: Label
 var _penger: Label
-var _kartvalg: OptionButton
+var _uro := Faremaaler.new()
+var _tillit := Faremaaler.new()
+var _kartknapper: Dictionary = {}
+var _menyknapper: Dictionary = {}
 var _neste: Button
-var _royk: Button
 var _notis: PanelContainer
-var _notistittel: Label
-var _notistekst: Label
+var _notisinnhold: VBoxContainer
+var _notissaker: Button
 var _maling: Label
 var _melding := ""
 
@@ -28,18 +34,43 @@ var _melding := ""
 func _ready() -> void:
 	if not modell.last():
 		return
+	hendelser.last()
+	hendelser.oppdater(modell)
 	_bygg_grensesnitt()
 	kart.strok_valgt.connect(_velg_strok)
 	kart.tomt_valgt.connect(_tomt_klikket)
-	kart.slum_i_veien.connect(_slum_i_veien)
-	kart.avbrutt.connect(_slutt)
-	side.strok_klikket.connect(func(s):
-		_velg_strok(s)
-		kart.vis_strok(s))
-	side.bygg_valgt.connect(_velg_modus)
-	side.rydd_valgt.connect(_velg_modus.bind("rydd"))
+	kart.sak_valgt.connect(_aapne_sak)
+	kart.avbrutt.connect(_slutt_modus)
+	side.strok_klikket.connect(_gaa_til)
+	side.bygg_valgt.connect(_invester)
+	side.rydd_valgt.connect(_velg_rydding)
 	side.tiltak_valgt.connect(_velg_tiltak)
-	side.ferdig.connect(_slutt)
+	side.ferdig.connect(_slutt_modus)
+	side.sak_valgt.connect(_aapne_sak)
+	side.samfunn_valgt.connect(_vis_samfunn)
+	boble.sak_valgt.connect(_aapne_sak)
+	boble.samfunn_valgt.connect(_vis_samfunn)
+	for vindu in [samfunn, innovasjoner, saksmappe, slutten]:
+		vindu.visibility_changed.connect(_oppdater_meny)
+	saksmappe.utfort.connect(func():
+		_oppdater()
+		kart.bykart.oppdater())
+	side.laast_valgt.connect(_vis_innovasjoner)
+	innovasjoner.lukk.connect(innovasjoner.hide)
+	innovasjoner.tatt_i_bruk.connect(func():
+		_oppdater()
+		kart.bykart.oppdater())
+	samfunn.lukk.connect(samfunn.hide)
+	samfunn.register = hendelser
+	samfunn.aapne_sak.connect(func(id):
+		samfunn.hide()
+		_aapne_sak(id))
+	samfunn.aapne_innovasjon.connect(_vis_innovasjoner)
+	samfunn.gaa_til.connect(func(s):
+		samfunn.hide()
+		_gaa_til(s))
+	slutten.se_byen.connect(slutten.hide)
+	slutten.paa_nytt.connect(func(): get_tree().reload_current_scene())
 	await get_tree().process_frame
 	kart.vis_hele()
 	_velg_strok({})
@@ -51,56 +82,47 @@ func _bygg_grensesnitt() -> void:
 	theme = _lag_tema()
 
 	var bunn := ColorRect.new()
-	bunn.color = C_BUNN
+	bunn.color = Stil.BUNN
 	bunn.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(bunn)
 
-	kart.start(modell)
 	kart.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	kart.offset_top = TOPP
 	kart.offset_right = -SIDE
+	kart.offset_left = VENSTRE
+	kart.offset_bottom = -KARTKNAPPER
+	kart.start(modell)
 	add_child(kart)
+	kart.add_child(boble)
+	boble.sett_opp(kart)
 
 	var linje := ColorRect.new()
-	linje.color = C_BUNN
+	linje.color = Stil.BUNN
 	linje.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
 	linje.offset_bottom = TOPP
 	add_child(linje)
 	var topp := HBoxContainer.new()
 	topp.set_anchors_and_offsets_preset(PRESET_TOP_WIDE)
-	topp.offset_left = 20
-	topp.offset_right = -20
+	topp.offset_left = 18
+	topp.offset_right = -18
 	topp.offset_top = 9
 	topp.offset_bottom = TOPP - 9
 	topp.add_theme_constant_override("separation", 14)
 	add_child(topp)
-	_aar = Label.new()
-	_aar.add_theme_font_size_override("font_size", 30)
-	topp.add_child(_aar)
-	var luft := Control.new()
-	luft.custom_minimum_size.x = 40
-	topp.add_child(luft)
-	_penger = Label.new()
-	_penger.add_theme_font_size_override("font_size", 28)
-	_penger.add_theme_color_override("font_color", Color("e8c96e"))
+	_aar = Stil.tekst(topp, "", 27, Stil.PAPIR, true)
+	_penger = Stil.tekst(topp, "", 27, Color("e8c96e"))
 	_penger.mouse_filter = MOUSE_FILTER_STOP
-	_penger.size_flags_horizontal = SIZE_EXPAND_FILL
-	topp.add_child(_penger)
-	_kartvalg = OptionButton.new()
-	_kartvalg.focus_mode = FOCUS_NONE
-	_kartvalg.add_item("Vanlig kart")
-	for g in modell.regler_lk["grupper"]:
-		_kartvalg.add_item("Livskvalitet: %s" % g["navn"])
-	_kartvalg.item_selected.connect(func(i):
-		kart.levende.kartgruppe = "" if i == 0 else modell.regler_lk["grupper"][i - 1]["id"])
-	topp.add_child(_kartvalg)
-	_knapp(topp, "Byoversikt", func():
-		_slutt()
-		_velg_strok({})
-		kart.vis_hele())
-	_royk = _knapp(topp, "Røyk av", func():
-		kart.levende.royk = not kart.levende.royk
-		_royk.text = "Røyk av" if kart.levende.royk else "Røyk på")
+	_penger.custom_minimum_size.x = 110
+	var luft := Control.new()
+	luft.size_flags_horizontal = SIZE_EXPAND_FILL
+	topp.add_child(luft)
+	for m in [[_uro, "uro"], [_tillit, "tillit"]]:
+		var maaler: Faremaaler = m[0]
+		maaler.modell = modell
+		maaler.slag = m[1]
+		maaler.size_flags_vertical = SIZE_SHRINK_CENTER
+		maaler.trykket.connect(_vis_samfunn)
+		topp.add_child(maaler)
 	_neste = _knapp(topp, "Neste periode", _neste_periode)
 
 	side.sett_opp(modell)
@@ -109,62 +131,186 @@ func _bygg_grensesnitt() -> void:
 	side.offset_top = TOPP
 	add_child(side)
 
+	_bygg_meny()
+	_bygg_kartknapper()
 	_bygg_notis()
-	_maling = Label.new()
-	_maling.position = Vector2(14, TOPP + 8)
-	_maling.add_theme_color_override("font_color", C_BLEKK)
+	_maling = Stil.tekst(self, "", 16)
+	_maling.position = Vector2(VENSTRE + 14, TOPP + 8)
 	_maling.visible = false
-	add_child(_maling)
+	samfunn.sett_opp(modell)
+	samfunn.hide()
+	add_child(samfunn)
+	innovasjoner.sett_opp(modell)
+	innovasjoner.hide()
+	add_child(innovasjoner)
+	saksmappe.sett_opp(modell, hendelser)
+	add_child(saksmappe)
+	slutten.sett_opp(modell)
+	slutten.hide()
+	add_child(slutten)
+
+
+func _bygg_meny() -> void:
+	var bunn := ColorRect.new()
+	bunn.color = Stil.TRE
+	bunn.set_anchors_and_offsets_preset(PRESET_LEFT_WIDE)
+	bunn.offset_top = TOPP
+	bunn.offset_right = VENSTRE
+	add_child(bunn)
+	var meny := Control.new()
+	meny.position = Vector2(14, TOPP + 12)
+	meny.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(meny)
+	var valg := [
+		["by", "Byoversikt", _til_byen],
+		["saker", "Saker", _aapne_mappe.bind("saker")],
+		["samfunn", "Samfunn", _vis_samfunn],
+		["tiltak", "Innovasjoner", _vis_innovasjoner.bind("")],
+		["vedtak", "Vedtak", _aapne_mappe.bind("vedtak")],
+		["kilder", "Kilder", _aapne_mappe.bind("kilder")],
+	]
+	for i in valg.size():
+		var element: Array = valg[i]
+		var knapp := Ikonmenyknapp.new()
+		knapp.caption = element[1]
+		knapp.symbol = load("res://art/meny/%s.svg" % element[0])
+		knapp.position = Vector2(0, i * 55)
+		knapp.pressed.connect(element[2])
+		meny.add_child(knapp)
+		_menyknapper[element[0]] = knapp
+
+
+func _oppdater_meny() -> void:
+	var aktiv := "by"
+	if samfunn.visible:
+		aktiv = "samfunn"
+	elif innovasjoner.visible:
+		aktiv = "tiltak"
+	elif saksmappe.visible:
+		aktiv = saksmappe.kategori()
+	for id in _menyknapper:
+		_menyknapper[id].set_pressed_no_signal(id == aktiv)
+
+
+func _bygg_kartknapper() -> void:
+	var stripe := PanelContainer.new()
+	stripe.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
+	stripe.offset_left = VENSTRE
+	stripe.offset_right = -SIDE
+	stripe.offset_top = -KARTKNAPPER
+	stripe.add_theme_stylebox_override("panel", Stil.boks(Stil.TRE, Stil.MESSING, 1, 5))
+	add_child(stripe)
+	var rulle := ScrollContainer.new()
+	rulle.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rulle.follow_focus = true
+	stripe.add_child(rulle)
+	var knapper := HBoxContainer.new()
+	knapper.add_theme_constant_override("separation", 5)
+	rulle.add_child(knapper)
+	var tittel := Stil.tekst(knapper, "Kartlag", 15, Stil.PAPIR)
+	tittel.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var gruppe := ButtonGroup.new()
+	var lag: Array[String] = [""]
+	lag.append_array(Samfunn.ider(modell))
+	for id in lag:
+		var navn: String = "Vanlig" if id == "" else Samfunn.info(modell, id)["kort"]
+		var knapp := _knapp(knapper, navn, _sett_kartlag.bind(id))
+		knapp.toggle_mode = true
+		knapp.button_group = gruppe
+		knapp.focus_mode = FOCUS_ALL
+		knapp.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+		knapp.add_theme_font_size_override("font_size", 15)
+		knapp.add_theme_stylebox_override("normal", Stil.boks(Stil.TRE, Color(Stil.MESSING, 0.4), 1, 5))
+		knapp.add_theme_stylebox_override("pressed", Stil.boks(Color("4d3929"), Stil.MESSING, 2, 5))
+		knapp.add_theme_stylebox_override("focus", Stil.boks(Color.TRANSPARENT, Stil.PAPIR, 2, 4))
+		knapp.tooltip_text = "Vis vanlig kart" if id == "" else "Vis livskvalitet for " + navn.to_lower()
+		_kartknapper[id] = knapp
+	_sett_kartlag("")
+
+
+func _sett_kartlag(id: String) -> void:
+	if not _kartknapper.has(id):
+		return
+	kart.levende.kartgruppe = id
+	for lag in _kartknapper:
+		_kartknapper[lag].set_pressed_no_signal(lag == id)
+	kart.levende.queue_redraw()
+
+
+func _aapne_mappe(visning: String) -> void:
+	_slutt_modus()
+	_notis.hide()
+	samfunn.hide()
+	innovasjoner.hide()
+	saksmappe.aapne(visning)
+	_oppdater_meny()
+
+
+func _aapne_sak(id: String) -> void:
+	_aapne_mappe("saker")
+	saksmappe.aapne("sak", id)
 
 
 func _bygg_notis() -> void:
 	_notis = PanelContainer.new()
-	var papir := StyleBoxFlat.new()
-	papir.bg_color = C_PAPIR
-	papir.border_color = C_BLEKK
-	papir.set_border_width_all(2)
-	papir.set_content_margin_all(18)
+	var papir := Stil.boks(Stil.PAPIR, Stil.BLEKK, 2, 18)
 	papir.shadow_color = Color(0, 0, 0, 0.35)
 	papir.shadow_size = 8
 	_notis.add_theme_stylebox_override("panel", papir)
-	_notis.position = Vector2(18, TOPP + 18)
+	_notis.position = Vector2(VENSTRE + 18, TOPP + 18)
 	_notis.visible = false
 	add_child(_notis)
-	var kolonne := VBoxContainer.new()
-	kolonne.custom_minimum_size.x = 400
-	kolonne.add_theme_constant_override("separation", 10)
-	_notis.add_child(kolonne)
-	_notistittel = Label.new()
-	_notistittel.add_theme_font_size_override("font_size", 25)
-	_notistittel.add_theme_color_override("font_color", C_BLEKK)
-	kolonne.add_child(_notistittel)
-	_notistekst = Label.new()
-	_notistekst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_notistekst.custom_minimum_size.x = 400
-	_notistekst.add_theme_font_size_override("font_size", 19)
-	_notistekst.add_theme_color_override("font_color", C_BLEKK)
-	kolonne.add_child(_notistekst)
-	var lukk := _knapp(kolonne, "Lukk", func(): _notis.visible = false)
-	lukk.size_flags_horizontal = SIZE_SHRINK_END
+	var alt := VBoxContainer.new()
+	alt.add_theme_constant_override("separation", 10)
+	_notis.add_child(alt)
+	_notisinnhold = VBoxContainer.new()
+	_notisinnhold.custom_minimum_size.x = 540
+	_notisinnhold.add_theme_constant_override("separation", 3)
+	alt.add_child(_notisinnhold)
+	var knapper := HBoxContainer.new()
+	knapper.alignment = BoxContainer.ALIGNMENT_END
+	knapper.add_theme_constant_override("separation", 10)
+	alt.add_child(knapper)
+	_notissaker = _knapp(knapper, "Saker", _aapne_mappe.bind("saker"))
+	_knapp(knapper, "Se gruppene", _vis_samfunn)
+	_knapp(knapper, "Lukk", func(): _notis.visible = false)
 
 
 func _vis_notis() -> void:
 	var r := modell.rapport
-	_notistittel.text = "Kristiania, %d" % modell.aar()
-	var tekst := "%s tilflyttere har kommet til byen. Private har reist %d nye kvartaler." % [Bymodell.tusen(r["tilflyttere"]), r["privat"]]
+	for barn in _notisinnhold.get_children():
+		_notisinnhold.remove_child(barn)
+		barn.queue_free()
+	Stil.tekst(_notisinnhold, "Kristiania, %d" % modell.aar(), 25, Stil.BLEKK, true)
+	var tekst := "%s tilflyttere har kommet. Private har reist %d nye kvartaler." % [Bymodell.tusen(r["tilflyttere"]), r["privat"]]
 	var slum: Dictionary = r["slum"]
 	if not slum.is_empty():
 		var steder: Array = []
 		for navn in slum:
 			steder.append("%s (%d)" % [navn, slum[navn]])
 		var liste := str(steder[0]) if steder.size() == 1 else ", ".join(steder.slice(0, -1)) + " og " + str(steder[-1])
-		tekst += "\n\nDet har vokst fram slum i %s." % liste
-	tekst += "\n\nKommunekassa fikk %d kr." % r["inntekt"]
-	if modell.periode >= modell.siste_periode:
-		tekst += "\n\nPerioden din som borgermester er over."
-	_notistekst.text = tekst
+		tekst += " Det har vokst fram slum i %s." % liste
+	tekst += " Kommunekassa fikk %d kr." % r["inntekt"]
+	if not r["klare"].is_empty():
+		tekst += " Klart til bruk: %s." % ", ".join(r["klare"])
+	_brodtekst(tekst)
+	# Varslene først, så det som har skjedd.
+	var meldinger: Array = r["meldinger"].duplicate()
+	meldinger.sort_custom(func(a, b): return a.get("varsel", false) and not b.get("varsel", false))
+	for m in meldinger:
+		Stil.tekst(_notisinnhold, m["tittel"], 19, Stil.ROD if m.get("varsel", false) else Stil.BLEKK, true)
+		_brodtekst(m["tekst"])
+	_notissaker.visible = not hendelser.ventende.is_empty()
+	_notissaker.text = "Saker til behandling (%d)" % hendelser.ventende.size()
 	_notis.visible = true
+	# Teksten må få bredden sin før høyden kan regnes ut.
+	await get_tree().process_frame
 	_notis.reset_size()
+
+
+func _brodtekst(tekst: String) -> void:
+	var e := Stil.tekst(_notisinnhold, tekst, 16, Stil.BLEKK, false, true)
+	e.custom_minimum_size.x = 540
 
 
 func _lag_tema() -> Theme:
@@ -172,11 +318,7 @@ func _lag_tema() -> Theme:
 	tema.default_font_size = 20
 	var farger := {"normal": Color("4a3a2a"), "hover": Color("604b34"), "pressed": Color("33281d"), "disabled": Color("33291f")}
 	for tilstand in farger:
-		var boks := StyleBoxFlat.new()
-		boks.bg_color = farger[tilstand]
-		boks.border_color = C_MESSING if tilstand != "disabled" else Color("57483a")
-		boks.set_border_width_all(2)
-		boks.set_content_margin_all(5)
+		var boks := Stil.boks(farger[tilstand], Stil.MESSING if tilstand != "disabled" else Color("57483a"), 2, 5)
 		boks.content_margin_left = 10
 		boks.content_margin_right = 10
 		tema.set_stylebox(tilstand, "Button", boks)
@@ -184,24 +326,17 @@ func _lag_tema() -> Theme:
 	for type in ["Button", "OptionButton"]:
 		tema.set_stylebox("focus", type, StyleBoxEmpty.new())
 		for navn in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
-			tema.set_color(navn, type, C_PAPIR)
+			tema.set_color(navn, type, Stil.PAPIR)
 		tema.set_color("font_disabled_color", type, Color("8d7f6a"))
-	tema.set_color("font_color", "Label", C_PAPIR)
-	var tips := StyleBoxFlat.new()
-	tips.bg_color = C_PAPIR
-	tips.border_color = C_MESSING
-	tips.set_border_width_all(2)
-	tips.set_content_margin_all(10)
+	tema.set_color("font_color", "Label", Stil.PAPIR)
+	var tips := Stil.boks(Stil.PAPIR, Stil.MESSING, 2, 10)
 	tema.set_stylebox("panel", "TooltipPanel", tips)
-	tema.set_color("font_color", "TooltipLabel", C_BLEKK)
+	tema.set_color("font_color", "TooltipLabel", Stil.BLEKK)
 	tema.set_font_size("font_size", "TooltipLabel", 17)
-	var meny := tips.duplicate()
-	tema.set_stylebox("panel", "PopupMenu", meny)
-	tema.set_color("font_color", "PopupMenu", C_BLEKK)
-	tema.set_color("font_hover_color", "PopupMenu", C_PAPIR)
-	var valgt := StyleBoxFlat.new()
-	valgt.bg_color = Color("604b34")
-	tema.set_stylebox("hover", "PopupMenu", valgt)
+	tema.set_stylebox("panel", "PopupMenu", tips.duplicate())
+	tema.set_color("font_color", "PopupMenu", Stil.BLEKK)
+	tema.set_color("font_hover_color", "PopupMenu", Stil.PAPIR)
+	tema.set_stylebox("hover", "PopupMenu", Stil.boks(Color("604b34")))
 	return tema
 
 
@@ -214,41 +349,93 @@ func _knapp(forelder: Control, tekst: String, gjor: Callable) -> Button:
 	return k
 
 
+func _vis_samfunn() -> void:
+	_slutt_modus()
+	_notis.visible = false
+	innovasjoner.hide()
+	saksmappe.hide()
+	samfunn.vis()
+
+
+func _vis_innovasjoner(id: String) -> void:
+	_slutt_modus()
+	_notis.visible = false
+	samfunn.hide()
+	saksmappe.hide()
+	innovasjoner.vis(id)
+
+
+func _til_byen() -> void:
+	samfunn.hide()
+	innovasjoner.hide()
+	saksmappe.hide()
+	_slutt_modus()
+	_velg_strok({})
+	kart.vis_hele()
+
+
+func _gaa_til(s: Dictionary) -> void:
+	_slutt_modus()
+	_velg_strok(s)
+	_vis_strok_med_lapp(s)
+
+
+## Strøket legges til venstre, så lappen med opplysningene får plass til høyre.
+func _vis_strok_med_lapp(s: Dictionary) -> void:
+	kart.hoyre_marg = Strokboble.BREDDE + 110.0 if boble.visible else 0.0
+	kart.vis_strok(s)
+
+
 func _velg_strok(s: Dictionary) -> void:
+	if s.is_empty():
+		kart.hoyre_marg = 0.0
 	kart.levende.valgt = s
 	_melding = ""
 	_notis.visible = false
 	_oppdater()
 
 
-## Modus er det spilleren holder på med: en byggtype, "rydd" eller ingenting.
-func _velg_modus(modus: String) -> void:
+func _invester(id: String) -> void:
 	var s: Dictionary = kart.levende.valgt
-	if s.is_empty():
+	if s.is_empty() or modell.slutt != "":
 		return
-	kart.levende.byggtype = modus
-	kart.levende.over = {}
-	_notis.visible = false
-	_finn_maal()
-	kart.vis_strok(s)
-	_melding = "Velg et slumkvartal som skal ryddes." if modus == "rydd" else "Velg en av de lyse tomtene i %s." % s["navn"]
+	var pris := modell.byggepris(s, id)
+	var tomt := modell.invester(s, id)
+	if tomt.is_empty():
+		return
+	_slutt_modus()
+	_notis.hide()
+	kart.bykart.start_bygging(tomt)
+	_melding = "%s bygges i %s for %s kr." % [modell.byggvalg(id)["navn"], s["navn"], Bymodell.tusen(pris)]
 	_oppdater()
 
 
-func _finn_maal() -> void:
+func _velg_rydding() -> void:
 	var s: Dictionary = kart.levende.valgt
-	kart.levende.ledige = modell.slumtomter(s) if kart.levende.byggtype == "rydd" else modell.ledige_tomter(s)
+	if s.is_empty() or modell.slutt != "":
+		return
+	kart.levende.byggtype = "rydd"
+	kart.levende.over = {}
+	_notis.hide()
+	_finn_ryddetomter()
+	_vis_strok_med_lapp(s)
+	_melding = "Velg et slumkvartal som skal ryddes."
+	_oppdater()
+
+
+func _finn_ryddetomter() -> void:
+	kart.levende.ledige = modell.slumtomter(kart.levende.valgt)
 	kart.levende.over_tomt = {}
 
 
 func _velg_tiltak(id: String) -> void:
-	_slutt()
-	if modell.innfor_tiltak(kart.levende.valgt, id):
+	_slutt_modus()
+	if modell.slutt == "" and modell.innfor_tiltak(kart.levende.valgt, id):
 		_oppdater()
-		kart.tegn_paa_nytt()
+		kart.bykart.oppdater()
 
 
-func _slutt() -> void:
+func _slutt_modus() -> void:
 	kart.levende.byggtype = ""
 	kart.levende.ledige = []
 	kart.levende.over_tomt = {}
@@ -257,34 +444,29 @@ func _slutt() -> void:
 
 
 func _tomt_klikket(tomt: Dictionary) -> void:
-	var s: Dictionary = kart.levende.valgt
-	var modus: String = kart.levende.byggtype
-	var rydder := modus == "rydd"
-	if not (modell.rydd(s, tomt) if rydder else modell.bygg(s, tomt, modus)):
+	if modell.slutt != "" or kart.levende.byggtype != "rydd" or not modell.rydd(kart.levende.valgt, tomt):
 		return
-	kart.byggelag.start(tomt)
-	_finn_maal()
-	var pris := modell.ryddepris() if rydder else int(modell.byggvalg(modus)["pris"])
-	if kart.levende.ledige.is_empty() or modell.kroner < pris:
-		_slutt()
-		if rydder:
-			_melding = "Tomta er ryddet. Du kan bygge på den nå."
-	_oppdater()
-	kart.tegn_paa_nytt()
-
-
-func _slum_i_veien(_tomt: Dictionary) -> void:
-	_melding = "Her står det slum. Kvartalet må ryddes først, det koster %d kr." % modell.ryddepris()
+	kart.bykart.start_bygging(tomt)
+	_finn_ryddetomter()
+	if kart.levende.ledige.is_empty() or modell.kroner < modell.ryddepris():
+		_slutt_modus()
+	_melding = "Tomta er ryddet. Du kan investere i nybygg i strøket."
 	_oppdater()
 
 
 func _neste_periode() -> void:
-	_slutt()
-	kart.byggelag.fullfor_alle()
-	if modell.neste_periode():
-		_oppdater()
+	_slutt_modus()
+	kart.bykart.fullfor_alle()
+	if not modell.neste_periode():
+		return
+	hendelser.oppdater(modell)
+	_oppdater()
+	kart.bykart.oppdater()
+	if modell.slutt != "":
+		_notis.visible = false
+		slutten.vis()
+	else:
 		_vis_notis()
-		kart.tegn_paa_nytt()
 
 
 func _oppdater() -> void:
@@ -295,68 +477,159 @@ func _oppdater() -> void:
 		tips += "\n%s: %d kr" % [del[0], del[1]]
 	tips += "\nTil sammen: %d kr" % modell.inntekt()
 	_penger.tooltip_text = tips
-	_neste.disabled = modell.periode >= modell.siste_periode
+	_neste.disabled = modell.slutt != ""
 	_neste.tooltip_text = "Går to år frem. Du får %d kr." % modell.inntekt()
-	side.vis(kart.levende.valgt, kart.levende.byggtype, _melding)
+	_uro.queue_redraw()
+	_tillit.queue_redraw()
+	var id: String = kart.levende.valgt.get("id", "")
+	var sak: Dictionary = hendelser.saker.get(hendelser.i_strok(id), {})
+	side.vis(kart.levende.valgt, kart.levende.byggtype, _melding, sak)
+	boble.vis(kart.levende.valgt, sak)
+	kart.sett_hendelser(hendelser.kartmarkorer(modell))
+	var antall := hendelser.ventende.size()
+	_menyknapper["saker"].sett_merke(antall)
+	_oppdater_meny()
 
 
 func _unhandled_key_input(e: InputEvent) -> void:
-	if not e.is_pressed():
+	if not e.is_pressed() or slutten.visible or saksmappe.visible:
 		return
 	if e.is_action("ui_cancel"):
 		if _notis.visible:
 			_notis.visible = false
 		elif kart.levende.byggtype != "":
-			_slutt()
+			_slutt_modus()
 		else:
 			_velg_strok({})
 			kart.vis_hele()
-	elif e is InputEventKey and e.keycode == KEY_F3:
-		_maling.visible = not _maling.visible
+	elif e is InputEventKey:
+		match e.keycode:
+			KEY_S:
+				if samfunn.visible:
+					samfunn.hide()
+				else:
+					_vis_samfunn()
+			KEY_I:
+				if innovasjoner.visible:
+					innovasjoner.hide()
+				else:
+					_vis_innovasjoner("")
+			KEY_H:
+				_aapne_mappe("saker")
+			KEY_R:
+				kart.levende.royk = not kart.levende.royk
+			KEY_F3:
+				_maling.visible = not _maling.visible
 
 
 func _process(_delta: float) -> void:
 	if _maling != null and _maling.visible:
-		_maling.text = "Bilder i sekundet: %d\nTegning av byen sist: %d ms" % [Engine.get_frames_per_second(), roundi(kart.tegnetid)]
+		_maling.text = "Bilder i sekundet: %d\nOmbygging av kartet sist: %d ms" % [Engine.get_frames_per_second(), roundi(kart.bykart.byggtid)]
 
 
-## Brukes til å ta skjermbilder under utvikling:
+## Brukes til å ta skjermbilder og måle under utvikling:
 ## godot -- --bilde=sti.png --periode=4 --strok=toyen --bygg=leiegard --vent=3
-## --bygg=rydd rydder slum, --kart=arbeidere viser livskvalitet, --notis=1 viser notisen.
+## --bygg=rydd rydder slum, --kart=arbeidere viser livskvalitet, --notis=1 viser
+## notisen, --samfunn=arbeidere åpner oversikten, --maaling=1 måler flyten.
 func _kommandolinje() -> void:
 	var valg := {}
 	for a in OS.get_cmdline_user_args():
 		var deler := a.trim_prefix("--").split("=")
 		if deler.size() == 2:
 			valg[deler[0]] = deler[1]
+	if valg.has("maaling"):
+		await _maal_flyt()
+		return
 	if not valg.has("bilde"):
 		return
 	for i in int(valg.get("periode", "0")):
 		modell.neste_periode()
+		hendelser.oppdater(modell)
+	kart.bykart.oppdater()
 	await get_tree().create_timer(0.4).timeout
 	var s := modell.strok_med_id(valg.get("strok", ""))
 	if not s.is_empty():
-		_velg_strok(s)
-		kart.vis_strok(s)
+		_gaa_til(s)
 	else:
-		kart.tegn_paa_nytt()
 		_oppdater()
 	if valg.has("kart"):
-		kart.levende.kartgruppe = valg["kart"]
+		_sett_kartlag(valg["kart"])
 	if valg.has("notis") and not modell.rapport.is_empty():
 		_vis_notis()
 	if valg.has("tiltak") and not s.is_empty():
 		for id in str(valg["tiltak"]).split(","):
 			_velg_tiltak(id)
+	if valg.has("samfunn"):
+		samfunn.vis(valg["samfunn"])
+		if valg.has("beregning"):
+			samfunn._beregning = true
+			samfunn.vis()
+	if valg.has("ta"):
+		modell.kroner += 5000
+		for id in str(valg["ta"]).split(","):
+			Innovasjon.ta_i_bruk(modell, id)
+			for k in modell.under_arbeid:
+				modell.under_arbeid[k] = modell.periode
+			Innovasjon.fullfor(modell)
+		modell.beregn()
+		_oppdater()
+		kart.bykart.oppdater()
+	if valg.has("saker"):
+		_aapne_mappe(valg["saker"])
+	if valg.has("sak") and hendelser.ventende.has(valg["sak"]):
+		_aapne_sak(valg["sak"])
+	if valg.has("inno"):
+		_vis_innovasjoner(valg["inno"])
+	if valg.has("fakta"):
+		_vis_innovasjoner(valg["fakta"])
+		innovasjoner._fakta.vis(modell, valg["fakta"])
+	if modell.slutt != "":
+		slutten.vis()
 	await get_tree().create_timer(0.8).timeout
 	if valg.has("bygg") and not s.is_empty():
-		_velg_modus(valg["bygg"])
-		await get_tree().create_timer(0.8).timeout
+		var id: String = valg["bygg"]
+		if id == "rydd":
+			_velg_rydding()
 		for i in int(valg.get("antall", "2")):
-			if not kart.levende.ledige.is_empty():
+			if id != "rydd":
+				_invester(id)
+			elif not kart.levende.ledige.is_empty():
 				_tomt_klikket(kart.levende.ledige[0])
 	await get_tree().create_timer(float(valg.get("vent", "2"))).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(valg["bilde"])
-	print("Tegnetid %.0f ms, fps %d, kroner %d" % [kart.tegnetid, Engine.get_frames_per_second(), modell.kroner])
+	print("Ombygging %.0f ms, fps %d, kroner %d, slutt %s" % [kart.bykart.byggtid, Engine.get_frames_per_second(), modell.kroner, modell.slutt])
+	get_tree().quit()
+
+
+## Zoomer og drar kartet i noen sekunder uten bildesynkronisering og skriver ut
+## hvor lang tid bildene tar.
+func _maal_flyt() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	print("Første bygging %.0f ms" % kart.bykart.byggtid)
+	await get_tree().create_timer(1.5).timeout
+	var tider: Array[float] = []
+	var start := Time.get_ticks_usec()
+	var forrige := start
+	while Time.get_ticks_usec() - start < 8_000_000:
+		await get_tree().process_frame
+		var naa := Time.get_ticks_usec()
+		tider.append((naa - forrige) / 1000.0)
+		forrige = naa
+		var t := (naa - start) / 1_000_000.0
+		if int(t * 3.0) % 5 == 0:
+			kart.zoom(1.03 if int(t) % 4 < 2 else 0.97, kart.size * Vector2(0.4, 0.5))
+		else:
+			kart._dra(Vector2(sin(t * 2.1), cos(t * 1.7)) * 6.0)
+	tider.sort()
+	var sum := 0.0
+	for v in tider:
+		sum += v
+	print("Zoom og flytting: %d bilder, snitt %.1f ms, 99 av 100 under %.1f ms, tregeste %.1f ms" % [
+			tider.size(), sum / tider.size(), tider[int(tider.size() * 0.99)], tider[-1]])
+	for i in 6:
+		_neste_periode()
+		await get_tree().process_frame
+		print("Periodeskifte til %d: ombygging %.0f ms" % [modell.aar(), kart.bykart.byggtid])
+		await get_tree().create_timer(0.2).timeout
 	get_tree().quit()

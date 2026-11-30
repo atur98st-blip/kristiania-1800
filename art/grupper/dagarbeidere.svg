@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 480 320">
+  <defs>
+    <radialGradient id="kant" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0.62" stop-color="#eadfc2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#eadfc2" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="320" fill="#eadfc2"/>
+  <rect x="14" y="14" width="452" height="292" fill="#d6d6c6"/>
+  <path d="M14 138 C90 116 180 134 260 120 C340 108 400 126 466 112 L466 180 L14 180 Z" fill="#aab2a0"/>
+  <!-- fjorden -->
+  <rect x="14" y="164" width="452" height="80" fill="#8aa7ac"/>
+  <g stroke="#e3e8dc" stroke-width="1.6" opacity="0.8"><path d="M40 186h44M120 198h30M300 184h52M386 204h42M214 214h36"/></g>
+  <!-- skuter -->
+  <g stroke="#3a2c20" stroke-width="3" fill="none"><path d="M296 168 V50 M338 172 V70 M392 166 V94"/></g>
+  <g stroke="#3a2c20" stroke-width="0.9" fill="none"><path d="M296 52 L262 164 M296 52 L338 164 M338 72 L306 168 M338 72 L376 166 M392 96 L420 162 M270 84 H322 M314 100 H362"/></g>
+  <path d="M296 62 L324 84 L296 106 Z M338 82 L366 104 L338 128 Z" fill="#e8dfc4"/>
+  <path d="M250 162 L402 162 L382 186 L268 186 Z" fill="#4c3828"/>
+  <!-- sjøboder -->
+  <rect x="22" y="104" width="76" height="116" fill="#9c5a42"/><path d="M18 108 L60 74 L102 108 Z" fill="#5a3a30"/>
+  <rect x="98" y="132" width="68" height="88" fill="#c2a56e"/><path d="M94 136 L132 108 L170 136 Z" fill="#6c4b38"/>
+  <g fill="#3b2a22"><path d="M52 116h14v18H52zM36 148h13v17H36zM68 148h13v17H68zM36 180h13v17H36zM68 180h13v17H68zM112 148h13v16h-13zM140 148h13v16h-13zM120 188h22v32h-22z"/></g>
+  <path d="M60 96 v18 M52 112 h16" stroke="#3b2a22" stroke-width="2" fill="none"/>
+  <!-- brygga -->
+  <path d="M14 232 H466 V306 H14 Z" fill="#a28a66"/>
+  <g stroke="#6f5a40" stroke-width="1.4"><path d="M14 246H466M14 264H466M14 286H466M70 232v14M160 246v18M250 232v14M330 264v22M420 246v18M110 286v20M290 286v20"/></g>
+  <g fill="#7c5a3a"><path d="M402 214 h36 c6 14 6 30 0 44 h-36 c-6 -14 -6 -30 0 -44 Z"/></g>
+  <path d="M399 224h42M399 248h42" stroke="#3e2e20" stroke-width="3"/>
+  <rect width="480" height="320" fill="url(#kant)"/>
+
+  <!-- tjenestejenta -->
+  <g>
+    <path d="M282 320 C286 266 292 224 308 206 C318 196 332 190 342 190 C354 190 368 196 378 206 C394 226 400 268 404 320 Z" fill="#5a4a52"/>
+    <path d="M316 226 L368 226 L384 320 L300 320 Z" fill="#e9e2cd"/>
+    <path d="M320 226 L328 196 L334 195 L328 226 Z M364 226 L356 196 L350 195 L356 226 Z" fill="#e9e2cd"/>
+    <path d="M326 192 L342 210 L358 192 L350 188 L334 188 Z" fill="#f1ead8"/>
+    <path d="M326 240 l-12 74 M342 240 v76 M358 240 l12 74" stroke="#bfb59c" stroke-width="1.2" fill="none"/>
+    <path d="M306 214 C290 236 284 258 288 280 L304 280 C304 258 310 240 320 226 Z" fill="#4d3f47"/>
+    <path d="M380 214 C398 232 410 252 406 272 L390 272 C390 254 380 240 368 228 Z" fill="#4d3f47"/>
+    <ellipse cx="296" cy="285" rx="9" ry="8" fill="#d6a07a"/>
+    <!-- vannbøtta -->
+    <path d="M272 292 L320 292 L314 320 L278 320 Z" fill="#8a6a44"/>
+    <path d="M274 298 H318 M277 312 H315" stroke="#4a3724" stroke-width="2.4"/>
+    <path d="M274 292 C280 268 312 268 318 292" stroke="#4a3724" stroke-width="2.4" fill="none"/>
+    <rect x="334" y="174" width="17" height="20" fill="#c88f6c"/>
+    <ellipse cx="342" cy="156" rx="21" ry="25" fill="#deac86"/>
+    <path d="M321 158 C316 130 332 128 344 130 C360 130 368 144 363 164 C360 146 352 142 340 143 C330 144 324 148 321 158 Z" fill="#8a5a34"/>
+    <circle cx="366" cy="150" r="10" fill="#8a5a34"/>
+    <path d="M318 138 C320 118 362 116 368 138 C356 130 332 130 318 138 Z" fill="#f4eedd"/>
+    <path d="M318 138 q6 6 12 0 q6 6 12 0 q6 6 12 0 q7 6 14 0" stroke="#cfc6ad" stroke-width="1.4" fill="none"/>
+    <g stroke="#3b281c" stroke-width="1.8" fill="none" stroke-linecap="round">
+      <path d="M330 155 h7 M347 155 h7"/><path d="M342 158 l-2 10 h4"/><path d="M336 173 q6 3 12 0"/>
+    </g>
+  </g>
+  <!-- sjaueren -->
+  <g>
+    <path d="M128 320 C130 262 138 218 160 200 C174 188 188 184 200 184 C214 184 228 190 240 200 C262 220 268 262 272 320 Z" fill="#6b6a55"/>
+    <path d="M180 190 L200 214 L220 190 L212 185 L188 185 Z" fill="#c9bd9e"/>
+    <path d="M200 214 V320" stroke="#4b4a3a" stroke-width="2"/>
+    <g fill="#33301f"><circle cx="207" cy="234" r="2.6"/><circle cx="207" cy="258" r="2.6"/><circle cx="207" cy="282" r="2.6"/></g>
+    <path d="M148 286 H252" stroke="#3f3222" stroke-width="7"/>
+    <rect x="189" y="164" width="22" height="24" fill="#bb835f"/>
+    <ellipse cx="200" cy="146" rx="23" ry="28" fill="#d29b74"/>
+    <path d="M178 132 C180 110 222 108 224 134 C210 126 192 126 178 132 Z" fill="#4a3a2a"/>
+    <path d="M176 134 C186 122 218 122 228 136 C214 130 190 130 176 134 Z" fill="#30251a"/>
+    <path d="M178 154 C182 182 218 182 222 154 C214 166 208 164 200 163 C192 164 186 166 178 154 Z" fill="#4b3322"/>
+    <g stroke="#33231a" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M186 142 h9 M205 142 h9"/><path d="M201 145 l-3 12 h6"/>
+    </g>
+    <!-- sekken paa skulderen -->
+    <path d="M62 156 C74 118 120 104 156 120 C190 134 192 182 168 204 C140 224 92 218 74 202 C58 188 56 172 62 156 Z" fill="#c3a872"/>
+    <path d="M74 160 C96 138 130 132 160 144 M72 182 C100 170 140 168 176 176" stroke="#96804f" stroke-width="1.6" fill="none"/>
+    <path d="M62 156 L46 140 L68 138 Z" fill="#a98f5c"/>
+    <g stroke="#96804f" stroke-width="1" fill="none"><path d="M90 196 l8 -14 M104 200 l8 -14 M118 202 l8 -14 M132 200 l8 -14"/></g>
+    <path d="M160 204 C140 196 112 190 100 170 L118 162 C130 178 150 184 170 188 Z" fill="#5f5e4b"/>
+    <ellipse cx="108" cy="164" rx="11" ry="9" fill="#d29b74" transform="rotate(-30 108 164)"/>
+    <path d="M240 204 C262 224 272 252 268 282 L248 280 C250 258 242 236 228 222 Z" fill="#5f5e4b"/>
+    <ellipse cx="258" cy="289" rx="10" ry="9" fill="#c88f6c"/>
+  </g>
+</svg>

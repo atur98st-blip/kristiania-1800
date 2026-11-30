@@ -23,8 +23,7 @@
     {"id": "embetsmenn", "navn": "Embetsmenn og akademikere",
      "vekter": {"bolig": 0.20, "vann": 0.22, "luft": 0.20, "arbeid": 0.04, "forhold": 0.02, "transport": 0.14, "gront": 0.18}}
   ],
-  "boligstandard": {"villa": 90, "mur": 75, "leiegard": 62, "trehus": 45, "slum": 8},
-  "stemning": {"forventning_tilpasses": 0.25, "utslag": 2.0, "tempo": 0.5},
+  "boligstandard": {"villa": 90, "mur": 75, "leiegard": 62, "trehus": 45, "slum": 8, "arbeiderbolig": 76, "hageby": 92},
   "strok": {
     "majorstuen": {"vann": 55, "transport": 35, "spor": [[372,315],[330,316],[318,292],[300,270],[275,255],[252,241]]},
     "fagerborg": {"vann": 60, "transport": 40, "spor": [[372,315],[330,316],[318,292],[300,270],[290,250]]},

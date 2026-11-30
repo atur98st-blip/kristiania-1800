@@ -10,13 +10,33 @@ var data: Dictionary = {}
 var oppsett: Dictionary = {}
 var regler_folk: Dictionary = {}
 var regler_lk: Dictionary = {}
+var regler_samfunn: Dictionary = {}
 var strok: Array = []
 var periode := 0
 var siste_periode := 12
 var kroner := 0
 var privat_arbeid := 0.0
+var arbeidsreiser: Dictionary = {}
 ## Det som skjedde ved forrige periodeskifte.
 var rapport: Dictionary = {}
+## Gruppenes tilstand, se Samfunn.
+var stemning: Dictionary = {}
+## Én oppføring per periode, til diagrammene og sluttsiden.
+var historie: Array = []
+var varsler: Dictionary = {}
+## Tom tekst mens spillet går. Ellers "opprør", "mistillit" eller "fullført".
+var slutt := ""
+var streik := false
+var skatteflukt := false
+var sist_utbrudd := -10
+var sist_brann := -1
+var regler_inno: Dictionary = {}
+## Innovasjonene som virker, og dem som er betalt, med perioden de blir klare.
+var innovasjoner: Dictionary = {}
+var under_arbeid: Dictionary = {}
+## Bare for testboten: tall som skal erstatte det som står i datafilene, med
+## filnavnet uten .json som første nøkkel. Lister med "id" flettes etter id.
+static var overstyring: Dictionary = {}
 
 
 func last() -> bool:
@@ -24,8 +44,17 @@ func last() -> bool:
 	oppsett = _les("res://data/oppsett.json")
 	regler_folk = _les("res://data/befolkning.json")
 	regler_lk = _les("res://data/livskvalitet.json")
-	if data.is_empty() or oppsett.is_empty() or regler_folk.is_empty() or regler_lk.is_empty():
-		return false
+	regler_samfunn = _les("res://data/samfunn.json")
+	regler_inno = _les("res://data/innovasjoner.json")
+	if not overstyring.is_empty():
+		var filer := {"kart": data, "oppsett": oppsett, "befolkning": regler_folk,
+				"livskvalitet": regler_lk, "samfunn": regler_samfunn, "innovasjoner": regler_inno}
+		for navn in overstyring:
+			if filer.has(navn):
+				_flett(filer[navn], overstyring[navn])
+	for regler in [data, oppsett, regler_folk, regler_lk, regler_samfunn, regler_inno]:
+		if regler.is_empty():
+			return false
 	siste_periode = int(oppsett["antall_perioder"])
 	kroner = int(oppsett["start_kroner"])
 	var rng := RandomNumberGenerator.new()
@@ -45,12 +74,26 @@ func last() -> bool:
 	beregn()
 	Befolkning.planlegg(self)
 	beregn()
-	Livskvalitet.start_stemning(self)
+	Samfunn.start(self)
 	return true
 
 
 func beregn() -> void:
+	arbeidsreiser = Arbeidsreiser.beregn(self)
 	Livskvalitet.beregn_alle(self)
+
+
+static func _flett(mal, endring) -> void:
+	for nokkel in endring:
+		var ny = endring[nokkel]
+		if mal is Dictionary and mal.has(nokkel) and mal[nokkel] is Array and ny is Dictionary:
+			for element in mal[nokkel]:
+				if element is Dictionary and ny.has(element.get("id", "")):
+					_flett(element, ny[element["id"]])
+		elif mal is Dictionary and mal.has(nokkel) and mal[nokkel] is Dictionary and ny is Dictionary:
+			_flett(mal[nokkel], ny)
+		elif mal is Dictionary:
+			mal[nokkel] = ny
 
 
 func _les(sti: String) -> Dictionary:
@@ -198,21 +241,59 @@ func tiltakseffekt(s: Dictionary, forhold: String) -> float:
 	var sum := 0.0
 	for id in s["tiltak"]:
 		sum += float(tiltaksvalg(id)["effekt"].get(forhold, 0.0))
+		sum += Innovasjon.tiltakstillegg(self, id, forhold)
 	return sum
+
+
+## Noen bygg og tiltak krever først en innovasjon.
+func er_laast_opp(valg: Dictionary) -> bool:
+	return not valg.has("krever") or innovasjoner.has(valg["krever"])
 
 
 func ryddepris() -> int:
 	return int(oppsett["rydding"]["pris"])
 
 
-## Trekker prisen og setter tomta i arbeid. Gir false hvis det ikke går.
+## Andel av alle tomter i bydelen som er brukt eller reservert til utbygging.
+func bydel_utbygd(id: String) -> float:
+	var tomter := 0
+	var ledige := 0
+	for s in strok:
+		if s["bydel"] == id:
+			tomter += s["tomter"].size()
+			ledige += Befolkning.antall(s, "lokke")
+	return float(tomter - ledige) / maxf(1.0, tomter)
+
+
+func byggepris(s: Dictionary, id: String) -> int:
+	var grunnpris := int(byggvalg(id).get("pris", 0))
+	if grunnpris == 0 or Befolkning.plass(self, id) <= 0:
+		return grunnpris
+	var reglene: Dictionary = oppsett.get("boligpris", {})
+	var fra := float(reglene.get("vekst_fra", 0.60))
+	var press := clampf((bydel_utbygd(s["bydel"]) - fra) / maxf(0.001, 1.0 - fra), 0.0, 1.0)
+	return roundi(grunnpris * pow(float(reglene.get("maks_faktor", 3.0)), press * press))
+
+
+## Tomtene ligger sortert fra strøkets kjerne og utover.
+func invester(s: Dictionary, id: String) -> Dictionary:
+	if s.is_empty():
+		return {}
+	for t in s["tomter"]:
+		if t["bygg"] == "lokke":
+			return t if bygg(s, t, id) else {}
+	return {}
+
+
+## Trekker gjeldende pris og setter tomta i arbeid. Gir false hvis det ikke går.
 func bygg(s: Dictionary, tomt: Dictionary, id: String) -> bool:
 	var valg := byggvalg(id)
-	if valg.is_empty() or kroner < int(valg["pris"]):
+	var pris := byggepris(s, id)
+	if slutt != "" or valg.is_empty() or not er_laast_opp(valg) or kroner < pris:
 		return false
 	if tomt["bygg"] != "lokke" or not s["tomter"].has(tomt):
 		return false
-	kroner -= int(valg["pris"])
+	kroner -= pris
 	tomt["bygg"] = id
 	tomt["spiller"] = true
 	tomt["under_bygging"] = true
@@ -236,7 +317,7 @@ func rydd(s: Dictionary, tomt: Dictionary) -> bool:
 
 func innfor_tiltak(s: Dictionary, id: String) -> bool:
 	var valg := tiltaksvalg(id)
-	if valg.is_empty() or s["tiltak"].has(id) or kroner < int(valg["pris"]):
+	if valg.is_empty() or not er_laast_opp(valg) or s["tiltak"].has(id) or kroner < int(valg["pris"]):
 		return false
 	kroner -= int(valg["pris"])
 	s["tiltak"][id] = true
@@ -260,10 +341,17 @@ func inntekt_deler() -> Array:
 	for s in strok:
 		skattytere += int(s["folk"]) - Befolkning.folk_i_slum(self, s)
 	var fabrikker := antall_spillerbygg("fabrikk")
-	return [
-		["Skatt fra %s innbyggere utenfor slummen" % tusen(skattytere), int(skattytere / float(i["innbyggere_per_krone"]))],
-		["Fabrikker du har bygget (%d)" % fabrikker, fabrikker * int(i["per_fabrikk_du_har_bygget"])],
-	]
+	var skatt := int(skattytere / float(i["innbyggere_per_krone"]))
+	var deler := [["Skatt fra %s innbyggere utenfor slummen" % tusen(skattytere), skatt]]
+	if skatteflukt:
+		deler.append(["Formuene som har flyttet", -int(skatt * float(regler_samfunn["hendelser"]["skatteflukt"]["skattetap"]))])
+	if streik:
+		deler.append(["Streik, fabrikkene dine står", 0])
+	else:
+		deler.append(["Fabrikker du har bygget (%d)" % fabrikker, fabrikker * int(i["per_fabrikk_du_har_bygget"])])
+	if Innovasjon.sum(self, "inntekt") > 0.0:
+		deler.append(["Innovasjoner som gir inntekt", int(Innovasjon.sum(self, "inntekt"))])
+	return deler
 
 
 func inntekt() -> int:
@@ -274,13 +362,16 @@ func inntekt() -> int:
 
 
 func neste_periode() -> bool:
-	if periode >= siste_periode:
+	if slutt != "" or periode >= siste_periode:
 		return false
 	var inn := inntekt()
 	periode += 1
+	var klare := Innovasjon.fullfor(self)
+	beregn()
 	rapport = Befolkning.neste(self)
 	beregn()
-	Livskvalitet.oppdater_stemning(self)
+	rapport["klare"] = klare
+	rapport["meldinger"] = Samfunn.periodeskifte(self)
 	kroner += inn
 	rapport["inntekt"] = inn
 	return true

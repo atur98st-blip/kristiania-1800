@@ -1,0 +1,569 @@
+[
+  {
+    "id": "juni_opplesning",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "strok": "gronland",
+    "markor": "møte",
+    "bilde": "res://art/innovasjoner/motelokaler.jpg",
+    "tittel": "Etter opplesningen på Grønland",
+    "tekst": "En arbeider spør om han fortsatt kan reise til familie på svensk side. En kjøpmann spør om varer som allerede er på vei. En lærer vil ha en kopi av Stortingets vedtak til elevene. Kommunen har bare sikre opplysninger om selve vedtaket. Det er vanskelig å fortelle folk hva som skjer videre når ingenting er avtalt.",
+    "vilkar": {
+      "etter": "sjuende_juni_1905",
+      "valg": "opplesning"
+    },
+    "valg": [
+      {
+        "id": "begge",
+        "tekst": "Heng opp vedtaket og svenske svar",
+        "resultat": "Oppslaget i ditt spill samler to samtidige syn på bruddet."
+      },
+      {
+        "id": "vedtak",
+        "tekst": "Heng opp bare Stortingets vedtak",
+        "resultat": "Oppslaget gir folk selve ordlyden. Spørsmål om reaksjonen i Sverige må de følge i avisene."
+      }
+    ]
+  },
+  {
+    "id": "juni_handelsfolk",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "strok": "kvadraturen",
+    "markor": "handel",
+    "bilde": "res://art/innovasjoner/brolegging.jpg",
+    "tittel": "Bestillingene venter ved Østbanen",
+    "tekst": "En grossist vil ha en kommunal garanti for varer som skal over grensen. Jernbanen er viktig for bedriftene på begge sider. Statsmyndighetene må avklare eventuelle endringer i grense- og handelsvilkår. Kommunen kan likevel hjelpe bedriftene med å skille sikre beskjeder fra rykter og samordne spørsmålene de vil sende videre.",
+    "vilkar": {
+      "etter": "sjuende_juni_1905",
+      "valg": "trykk"
+    },
+    "valg": [
+      {
+        "id": "kontakt",
+        "tekst": "Samle spørsmålene til statlige myndigheter",
+        "resultat": "Handelsfolkene i ditt spill får ett sted å henvende seg. Selve handelsvilkårene avgjøres av statene."
+      },
+      {
+        "id": "vente",
+        "tekst": "Be bedriftene vente på statlige meldinger",
+        "resultat": "Kommunen lover ingen nye ordninger. Kjøpmennene må organisere informasjonen selv."
+      }
+    ],
+    "kartsted": "ostbanen"
+  },
+  {
+    "id": "valg_mote_bredt",
+    "fortelling": "Hvem får bestemme?",
+    "strok": "hammersborg",
+    "markor": "møte",
+    "bilde": "res://art/innovasjoner/motelokaler.jpg",
+    "tittel": "Et møte med flere enn velgerne",
+    "tekst": "Vaskekoner, lærere og handelsfolk møter opp. Flere spør om skoleutgifter og hvem som betaler når fortau og gater skal utbedres. Mange av deltakerne kan gi innspill, men har ingen stemme ved valget. Deltakerne ber kommunen sørge for at flere får et sted å organisere seg før neste møte.",
+    "vilkar": {
+      "etter": "kommunevalg_1901",
+      "valg": "bredt"
+    },
+    "valg": [
+      {
+        "id": "rom",
+        "tekst": "Støtt et møtelokale i strøket",
+        "resultat": "Strøket får et møtelokale der flere grupper kan organisere seg.",
+        "signeres": true,
+        "tiltak": "lokale"
+      },
+      {
+        "id": "referat",
+        "tekst": "Be om et åpent møtereferat",
+        "resultat": "De frammøtte får et offentlig referat og beholder ansvaret for å finne lokaler."
+      }
+    ]
+  },
+  {
+    "id": "valg_mote_snevert",
+    "fortelling": "Hvem får bestemme?",
+    "strok": "hammersborg",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/arbeidsformidling.jpg",
+    "tittel": "De sto utenfor møtet",
+    "tekst": "En gruppe leieboere legger igjen et brev. De var opptatt av sakene, men ingen i husstanden sto oppført på invitasjonslisten. De har forslag om renhold, skolevei og bruk av byens penger. Kommunen må avgjøre hvordan brevet behandles, selv om den lokale valgordningen ligger fast.",
+    "vilkar": {
+      "etter": "kommunevalg_1901",
+      "valg": "manntall"
+    },
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Ta brevet inn i saksdokumentene",
+        "resultat": "Leieboernes innspill blir tilgjengelige for dem som behandler kommunale saker."
+      },
+      {
+        "id": "vente",
+        "tekst": "Vis til neste offentlige høring",
+        "resultat": "Foreningen må vente på en ny mulighet til å bli hørt."
+      }
+    ]
+  },
+  {
+    "id": "lister_i_butikker",
+    "fortelling": "Hvem får bestemme?",
+    "strok": "gronland",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/qvam.jpg",
+    "tittel": "Underskriftslister mellom arbeidsskiftene",
+    "tekst": "Komiteen får gjerne låne en butikkdisk. Arbeidere med lange skift ser kanskje aldri listen i åpningstiden. På et møtested kan flere skrive under etter arbeid, men bare hvis de får høre om innsamlingen. De lokale listene skal ende i den samme bunken som brev fra tettsteder, bygder og andre deler av byen.",
+    "vilkar": {
+      "etter": "underskrifter_1905",
+      "valg": "lister"
+    },
+    "valg": [
+      {
+        "id": "kveld",
+        "tekst": "Be foreningene holde åpent om kvelden",
+        "resultat": "I ditt spill kan flere oppsøke listene uten å forlate arbeidsskiftet."
+      },
+      {
+        "id": "butikk",
+        "tekst": "La butikkene stå for innsamlingen",
+        "resultat": "I ditt spill når listene først og fremst sine vanlige kunder."
+      }
+    ]
+  },
+  {
+    "id": "lister_leveres",
+    "fortelling": "Hvem får bestemme?",
+    "strok": "hammersborg",
+    "markor": "melding",
+    "bilde": "res://art/hendelseskort/historiske/qvam.jpg",
+    "tittel": "Komiteen leverer sine lister",
+    "tekst": "I ditt spill har bokhandlere og frivillige holdt orden på navnene. Nå ber de om at kommunen tar vare på et eksemplar. Flere av underskriverne spør om listen bare viser at de støtter unionsbruddet, eller om den også forteller at de vil delta politisk. Det er mulig å se begge deler i den samme underskriften.",
+    "vilkar": {
+      "etter": "underskrifter_1905",
+      "valg": "behold"
+    },
+    "valg": [
+      {
+        "id": "arkiv",
+        "tekst": "Bevar listen sammen med brev fra komiteen",
+        "resultat": "Kommunens arkiv bevarer både navn og en forklaring på hvorfor listen ble samlet inn."
+      },
+      {
+        "id": "kopi",
+        "tekst": "Bevar bare oversikten over antall",
+        "resultat": "Antallet blir dokumentert. Detaljene om hvem som deltok ligger hos komiteen."
+      }
+    ]
+  },
+  {
+    "id": "streik_stottemote",
+    "fortelling": "Arbeidernes by",
+    "strok": "gronland",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/fyrstikkstreik.jpg",
+    "tittel": "Hva kan et støttemøte gi?",
+    "tekst": "På møtet forteller kvinnene hva en tapt dagslønn betyr når husleien snart forfaller. Støtte utenfra kan gjøre det mulig å holde ut lenger. Den kan også gjøre saken kjent for folk som har innflytelse i byen. En gruppe ber om et sted der de kan fortsette å møtes etter at oppmerksomheten rundt streiken har lagt seg.",
+    "vilkar": {
+      "etter": "fyrstikkstreiken_1889",
+      "valg": "arbeidere"
+    },
+    "valg": [
+      {
+        "id": "lokale",
+        "tekst": "Bevilg et fast møtelokale",
+        "resultat": "Strøket får et sted der arbeidsfolk i ditt spill kan møtes og organisere seg.",
+        "signeres": true,
+        "tiltak": "lokale"
+      },
+      {
+        "id": "kontakt",
+        "tekst": "Samle kontaktpersonene i et register",
+        "resultat": "Foreningene får en oversikt over hvem de kan kontakte for å arrangere møter."
+      }
+    ]
+  },
+  {
+    "id": "streik_opplysninger",
+    "fortelling": "Arbeidernes by",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/hendelseskort/historiske/fyrstikkstreik.jpg",
+    "tittel": "To beskrivelser av streiken",
+    "tekst": "Arbeiderne forteller om lønn og trekk. En representant for fabrikken forteller om kostnader og produksjonstap. Begge vil forme beskrivelsen som går videre til politikerne. Du kan be om at faktiske lønnsutbetalinger og bøter legges ved. Hvem har tilgang til opplysningene, og hvem kan risikere noe ved å stå fram med navn?",
+    "vilkar": {
+      "etter": "fyrstikkstreiken_1889",
+      "valg": "rapporter"
+    },
+    "valg": [
+      {
+        "id": "dokumenter",
+        "tekst": "Be om regnskap og begge forklaringer",
+        "resultat": "Kommunens sakspapirer gir senere lesere flere holdepunkter for å vurdere konflikten."
+      },
+      {
+        "id": "kort",
+        "tekst": "Før et kort referat fra høringen",
+        "resultat": "Begge parter blir nevnt. Detaljene om lønn og bøter blir liggende utenfor journalen."
+      }
+    ]
+  },
+  {
+    "id": "sporvei_vest",
+    "fortelling": "Byen som knutepunkt",
+    "strok": "majorstuen",
+    "markor": "handel",
+    "bilde": "res://art/innovasjoner/forstadsbane.jpg",
+    "tittel": "En forbindelse som gir nye boligtomter",
+    "tekst": "Ved Majorstuen ser grunneiere for seg flere boliger med en bedre forbindelse inn til byen. En billett hver vei kan likevel bli en fast utgift mange ikke har råd til. Kommunen må vurdere en investering sammen med hvilke boliger folk faktisk kan leie. Plassen på kartet løser bare én del av regnestykket.",
+    "vilkar": {
+      "etter": "blaatrikken_1894",
+      "valg": "vest"
+    },
+    "valg": [
+      {
+        "id": "spor",
+        "tekst": "Bevilg sporvei ved Majorstuen",
+        "resultat": "Transporten bedres ved Majorstuen i ditt spill.",
+        "signeres": true,
+        "tiltak": "sporvei"
+      },
+      {
+        "id": "arkiv",
+        "tekst": "Arkiver planen uten bevilgning",
+        "resultat": "Forbindelsen blir stående som et forslag."
+      }
+    ]
+  },
+  {
+    "id": "sporvei_ost",
+    "fortelling": "Byen som knutepunkt",
+    "strok": "gronland",
+    "markor": "handel",
+    "bilde": "res://art/innovasjoner/hestesporvei.jpg",
+    "tittel": "En forbindelse for arbeidsreiser",
+    "tekst": "På Grønland vil flere innbyggere ha kortere vei til jobb. Mange går til arbeidet, og en billett må lønne seg både i tid og penger. Et forslag om sporvei kan knytte strøket bedre til resten av byen. Sjekk hvor mange som arbeider i eget strøk, og hvor andre i strøket reiser på jobb, før du avgjør saken.",
+    "vilkar": {
+      "etter": "blaatrikken_1894",
+      "valg": "ost"
+    },
+    "valg": [
+      {
+        "id": "spor",
+        "tekst": "Bevilg sporvei på Grønland",
+        "resultat": "Transporten bedres på Grønland i ditt spill.",
+        "signeres": true,
+        "tiltak": "sporvei"
+      },
+      {
+        "id": "arkiv",
+        "tekst": "Utsett investeringen",
+        "resultat": "Penger og transporttilbud blir som før. Saken legges i journalen."
+      }
+    ]
+  },
+  {
+    "id": "krakk_arbeid",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "strok": "sagene",
+    "markor": "uro",
+    "bilde": "res://art/innovasjoner/arbeidsformidling.jpg",
+    "tittel": "Ingen nye oppdrag for murerne",
+    "tekst": "To år etter at du ba om en undersøkelse, melder bygningsarbeidere at de fortsatt sliter med å få nok oppdrag. Vikararbeid gir inntekt noen dager av gangen. For en husstand med fast husleie er det vanskelig å planlegge. Noen mister arbeidskontaktene når de flytter. De ber om en fast plass der foreningene kan samle opplysninger om arbeid som faktisk er å få.",
+    "vilkar": {
+      "etter": "krakket_1899",
+      "valg": "arbeid",
+      "vent_perioder": 1
+    },
+    "valg": [
+      {
+        "id": "kontor",
+        "tekst": "Åpne et møtelokale på Sagene",
+        "resultat": "Strøket får et møtelokale som arbeiderne kan bruke til å dele informasjon.",
+        "signeres": true,
+        "tiltak": "lokale"
+      },
+      {
+        "id": "oppslag",
+        "tekst": "Samle opplysninger på et oppslag",
+        "resultat": "Arbeiderne får en oversikt over oppdrag som er meldt inn. Det opprettes ikke et møtelokale."
+      }
+    ],
+    "tema": "okonomi"
+  },
+  {
+    "id": "krakk_garder",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "strok": "grunerlokka",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/leiegarder.jpg",
+    "tittel": "Tomme boliger høyt over budsjettet",
+    "tekst": "Undersøkelsen du bestilte viser at noen leiligheter står tomme, mens familier med usikker inntekt deler små rom. Tomrom på kartet eller i en gård er bare nyttig for en familie som kan betale for det. Kommunen kan gjøre noe med vann og avløp i de mest utsatte gatene, eller sende oversikten videre til gårdeierne og be dem vurdere leiene.",
+    "vilkar": {
+      "etter": "krakket_1899",
+      "valg": "boliger",
+      "vent_perioder": 1
+    },
+    "valg": [
+      {
+        "id": "vann",
+        "tekst": "Utbedre vann og avløp i strøket",
+        "resultat": "Vann og avløp bedres på Grünerløkka i ditt spill. Husleiene fastsettes fortsatt av gårdeierne.",
+        "signeres": true,
+        "tiltak": "vann"
+      },
+      {
+        "id": "leie",
+        "tekst": "Legg tallene fram for gårdeierne",
+        "resultat": "Gårdeierne får oversikten. Kommunen vedtar ingen utbedring gjennom denne saken."
+      }
+    ],
+    "tema": "okonomi"
+  },
+  {
+    "id": "press_garder",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "strok": "toyen",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/byggeforskrifter.jpg",
+    "tittel": "Kan de bli boende i gården?",
+    "tekst": "En familie med barn vil bli boende nær skolen. De ber om en vannpost som betjener flere gårder og bedre avløp i bakgården. Hvis kommunen bruker penger i et strøk som allerede er tett, bedres forholdene for dem som bor der. Det skaffer fortsatt ingen nye rom. Spørsmålet er hva som haster mest i dette strøket.",
+    "vilkar": {
+      "etter": "boligpress_1909",
+      "valg": "utbedre"
+    },
+    "valg": [
+      {
+        "id": "vann",
+        "tekst": "Bevilg vann og avløp på Tøyen",
+        "resultat": "Forholdene i de eksisterende gårdene bedres i ditt spill.",
+        "signeres": true,
+        "tiltak": "vann"
+      },
+      {
+        "id": "vente",
+        "tekst": "Legg forslaget fram med andre boligtiltak",
+        "resultat": "Tiltaket får stå som ufinansiert. Familien må vente på en eventuell utbedring."
+      }
+    ]
+  },
+  {
+    "id": "press_tomter",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "strok": "kampen",
+    "markor": "melding",
+    "bilde": "res://art/hendelseskort/historiske/kart_1887.jpg",
+    "tittel": "Billigere tomter, lengre arbeidsvei",
+    "tekst": "På kartet finner du både tett utbygde gater og områder med ledige tomter. Går du langt nok ut, kan det bli billigere å skaffe byggeplass. For en arbeider kan den daglige reisen bli dyrere eller ta lengre tid. En god boligplan må derfor ses sammen med transport og hvor husholdningens inntekt kommer fra.",
+    "vilkar": {
+      "etter": "boligpress_1909",
+      "valg": "nybygg"
+    },
+    "valg": [
+      {
+        "id": "bolig",
+        "tekst": "Prioriter rimelig byggeplass i utredningen",
+        "resultat": "Utredningen i journalen viser hvor nybygg kan vurderes før du investerer på kartet."
+      },
+      {
+        "id": "jobb",
+        "tekst": "Prioriter avstand til arbeidsplassene",
+        "resultat": "Utredningen legger vekt på hvor folk allerede arbeider og hvilke reiser de må ta."
+      }
+    ]
+  },
+  {
+    "id": "wilse_oversikt",
+    "fortelling": "Byen som knutepunkt",
+    "strok": "vika",
+    "markor": "melding",
+    "bilde": "res://art/hendelseskort/historiske/kart_1887.jpg",
+    "tittel": "Byens anlegg kommer i forgrunnen",
+    "tekst": "Fotografen vil opp i høyden for å vise gater, skinner og større bygg i sammenheng. Bildet kan hjelpe kommunen å se hvor byen har vokst. Det kan også få et trangt gårdsrom til å forsvinne bak en hel rekke bygninger. Hva bør følge bildet når det legges fram for bystyret?",
+    "vilkar": {
+      "etter": "wilse_tilbake_1900",
+      "valg": "gater"
+    },
+    "valg": [
+      {
+        "id": "kart",
+        "tekst": "Legg ved kart og kartlegg arbeidsreisene",
+        "resultat": "Sakspapirene viser både ruter og anlegg. Når folk venter på transport, må andre kilder beskrive ventetiden."
+      },
+      {
+        "id": "foto",
+        "tekst": "Vis fotografiet alene",
+        "resultat": "Bildet blir lett å bruke som oversikt, og dokumenterer det fotografen kunne se fra ett sted."
+      }
+    ]
+  },
+  {
+    "id": "wilse_hverdag",
+    "fortelling": "Byen som knutepunkt",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/leiegarder.jpg",
+    "tittel": "En gård sett innenfra",
+    "tekst": "Noen leieboere viser hvor de henter vann og hvor barna leker. Andre vil ikke fotograferes. Fotografen må forholde seg til både dem som eier gården og dem som bor der. Et foto kan vise et sted svært godt og fortsatt gi lite informasjon om hva det koster å bo der, eller hvordan folk klarer seg gjennom året.",
+    "vilkar": {
+      "etter": "wilse_tilbake_1900",
+      "valg": "hus"
+    },
+    "valg": [
+      {
+        "id": "foto_og_stemmer",
+        "tekst": "Be om bilder og korte beboerberetninger",
+        "resultat": "I journalen kommer beboerne til orde sammen med det som faktisk vises på bildene."
+      },
+      {
+        "id": "gater",
+        "tekst": "Hold deg til det som kan fotograferes fra gata",
+        "resultat": "Oppdraget dokumenterer gate og fasade. Beboernes egne forklaringer samles ikke inn."
+      }
+    ]
+  },
+  {
+    "id": "sporvei_bruk",
+    "fortelling": "Byen som knutepunkt",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/elektrisk_trikk.jpg",
+    "tittel": "Sporveisbilletten møter dagslønna",
+    "tekst": "Sporveien du bevilget er på plass. En familie som før gikk til arbeidet, regner på hva to billetter hver arbeidsdag gjør med ukebudsjettet. En annen sparer nok tid til at reisen lønner seg. Kommunen får sprikende beskrivelser av den samme forbindelsen. Hvordan vil du undersøke hvem som i praksis får hjelp av investeringen?",
+    "vilkar": {
+      "etter": "sporvei_ost",
+      "valg": "spor",
+      "vent_perioder": 1
+    },
+    "valg": [
+      {
+        "id": "folk",
+        "tekst": "Spør reisende og dem som fortsatt går",
+        "resultat": "Utredningen sammenlikner tidsbruk og pris, også for innbyggere utenfor sporvognen."
+      },
+      {
+        "id": "passasjerer",
+        "tekst": "Be om trafikk- og billettall",
+        "resultat": "Utredningen viser faktisk trafikk. Den gir færre opplysninger om hvorfor andre velger å gå."
+      }
+    ]
+  },
+  {
+    "id": "avlop_befaring",
+    "fortelling": "Helse bak fasaden",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/leiegarder.jpg",
+    "tittel": "Klager på avløpet",
+    "tekst": "Leieboere på Grønland melder at avløpet svikter i flere bakgårder. Husholdninger som bruker samme vannpost og privet deler også følgene når renhold eller avløp bryter sammen. Opplysningene kommer fra dem som bor i gårdene. Kommunen må avgjøre om klagene skal føre til en befaring. En befaring bruker tid, men kan gi et grunnlag for å prioritere mellom gårdene.",
+    "vilkar": {
+      "forhold": "vann",
+      "under": 55,
+      "uten_tiltak": "vann"
+    },
+    "valg": [
+      {
+        "id": "befaring",
+        "tekst": "Bestill en befaring",
+        "resultat": "Befaringen gjør at kommunen kan ta stilling til en bevilgning.",
+        "signeres": true
+      },
+      {
+        "id": "avslutt",
+        "tekst": "Avslutt saken",
+        "resultat": "Kommunen avslutter klagesaken. Avløpet er som før."
+      }
+    ],
+    "fra_periode": 1,
+    "tre": {
+      "navn": "Befaring av avløp",
+      "trinn": 1
+    }
+  },
+  {
+    "id": "avlop_bevilgning",
+    "fortelling": "Helse bak fasaden",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/vann_avlop.jpg",
+    "tittel": "Bevilgning til vann og avløp",
+    "tekst": "Etter befaringen er det klart hvilke gårder som er avhengige av de samme vannpostene. Å utbedre hele strøket koster penger som også kan brukes på transport, hus eller møtelokaler. Bruk kartet og opplysningene om strøket for å vurdere hva som haster. Med bevilgning får du en forbedring i vannforholdene der beboerne opplevde problemet.",
+    "vilkar": {
+      "uten_tiltak": "vann",
+      "etter_vedtak": "avlop_befaring"
+    },
+    "valg": [
+      {
+        "id": "utbedre",
+        "tekst": "Bevilg penger til vann og kloakk",
+        "resultat": "Vann og avløp er utbedret på Grønland.",
+        "signeres": true,
+        "tiltak": "vann"
+      },
+      {
+        "id": "avslatt",
+        "tekst": "Avslå bevilgningen",
+        "resultat": "Det blir ingen utbedring gjennom dette vedtaket."
+      }
+    ],
+    "fra_periode": 2,
+    "tre": {
+      "navn": "Bevilgning til avløp",
+      "trinn": 2,
+      "krever": [
+        "avlop_befaring"
+      ]
+    }
+  },
+  {
+    "id": "avlop_etterkontroll",
+    "fortelling": "Helse bak fasaden",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/badeanstalt.jpg",
+    "tittel": "Vannposten er satt i stand",
+    "tekst": "Utbedringen gir husholdningene bedre vann og avløp. Ved neste gjennomgang melder en leieboer at gården fortsatt er overfylt. En annen opplever at vannet er lettere å komme til. De beskriver samme strøk og forskjellige sider av levekårene. Kommunen kan undersøke hva utbedringen løste og hvilke problemer som fortsatt krever andre tiltak.",
+    "vilkar": {
+      "etter": "avlop_bevilgning",
+      "valg": "utbedre",
+      "vent_perioder": 1
+    },
+    "valg": [
+      {
+        "id": "sporre",
+        "tekst": "Hent inn erfaringer fra flere gårder",
+        "resultat": "Kommunen får et bredere bilde av hvordan utbedringen virker for ulike beboere."
+      },
+      {
+        "id": "ferdig",
+        "tekst": "Arkiver saken som fullført",
+        "resultat": "Utbedringen er registrert. Kommunen samler ingen ytterligere erfaringer i denne saken."
+      }
+    ]
+  },
+  {
+    "id": "avlop_ny_klage",
+    "fortelling": "Helse bak fasaden",
+    "strok": "gronland",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/leiegarder.jpg",
+    "tittel": "Leieboerne kommer tilbake",
+    "tekst": "Leieboerne forteller at problemet fortsatt merkes i de mest brukte bakgårdene. De ber om et svar som forklarer hvor ansvaret ligger. En familie kan bytte gård hvis den har råd, mens andre er bundet av husleia og avstanden til arbeid. Bystyret må vurdere brevet på nytt, i lys av det som har skjedd siden klagen først kom.",
+    "vilkar": {
+      "etter": "avlop_befaring",
+      "valg": "avslutt",
+      "vent_perioder": 1,
+      "uten_tiltak": "vann"
+    },
+    "valg": [
+      {
+        "id": "utbedre",
+        "tekst": "Bevilg vann og avløp nå",
+        "resultat": "Kommunen bedrer vannforholdene på Grønland i ditt spill.",
+        "signeres": true,
+        "tiltak": "vann"
+      },
+      {
+        "id": "avslag",
+        "tekst": "Be gårdeierne følge opp klagene",
+        "resultat": "Kommunen bruker ikke penger fra sitt budsjett gjennom denne saken."
+      }
+    ]
+  }
+]

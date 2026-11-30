@@ -9,7 +9,7 @@ static func er_tilflytterstrok(m: Bymodell, s: Dictionary) -> bool:
 
 
 static func plass(m: Bymodell, type: String) -> int:
-	return int(m.regler_folk["plass_per_kvartal"].get(type, 0))
+	return int(m.regler_folk["plass_per_kvartal"].get(type, 0)) + int(Innovasjon.sum_i(m, "plass", type))
 
 
 static func kapasitet(m: Bymodell, s: Dictionary) -> int:
@@ -54,12 +54,33 @@ static func folk_i_slum(m: Bymodell, s: Dictionary) -> int:
 	return mini(int(s["folk"]), antall(s, "slum") * plass(m, "slum"))
 
 
-## Arbeidsplasser delt på arbeidssøkere i hele byen. 1 betyr arbeid til alle.
+## Andelen av arbeidssøkerne som har fått en jobb i arbeidsmodellen.
 static func sysselsetting(m: Bymodell) -> float:
-	var arbeid: Dictionary = m.regler_folk["arbeid"]
-	var jobber: float = m.privat_arbeid + m.antall_spillerbygg("fabrikk") * float(arbeid["jobber_per_fabrikk"])
-	var sokere := folk_totalt(m) * float(arbeid["andel_i_arbeid"])
-	return jobber / maxf(1.0, sokere)
+	var arbeid: Dictionary = m.arbeidsreiser
+	return float(arbeid.get("sysselsatte", 0)) / maxf(1.0, float(arbeid.get("sokere", 0)))
+
+
+## Fordeler et helt antall personer etter vekt. De største brøkrestene får de siste plassene.
+static func fordel_helt(antall: int, vekter: Dictionary) -> Dictionary:
+	var ut := {}
+	var sum := 0.0
+	for id in vekter:
+		sum += float(vekter[id])
+		ut[id] = 0
+	if sum <= 0.0 or antall <= 0:
+		return ut
+	var rester: Array[Dictionary] = []
+	var igjen := antall
+	for id in vekter:
+		var andel := antall * float(vekter[id]) / sum
+		ut[id] = floori(andel)
+		igjen -= int(ut[id])
+		rester.append({"id": id, "rest": andel - floorf(andel)})
+	rester.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return str(a["id"]) < str(b["id"]) if a["rest"] == b["rest"] else a["rest"] > b["rest"])
+	for i in igjen:
+		ut[rester[i]["id"]] += 1
+	return ut
 
 
 ## Hvor stor del av tomtene i strøkene uten tilflytting som er bygget i en
@@ -93,28 +114,25 @@ static func tilflytting_neste(m: Bymodell) -> int:
 	return int(m.regler_folk["tilflytting"][m.periode])
 
 
-## Tilflytterne fordeles mykt: store strøk, arbeid i nærheten og ledig plass trekker.
+## Ledig boligplass teller mest. Tomter med utbyggingsrom og tilgang på arbeid trekker også.
 static func fordeling(m: Bymodell, nye: int) -> Dictionary:
-	var drag := {}
-	var sum := 0.0
+	var vekter := {}
 	for s in m.strok:
-		if not er_tilflytterstrok(m, s):
+		var tomter: int = s["tomter"].size()
+		if tomter == 0:
 			continue
-		var kap := float(kapasitet(m, s) + planlagt_plass(m, s))
-		var ledig := clampf((kap - float(s["folk"])) / maxf(1.0, kap), 0.0, 0.3)
-		var arbeid := float(s.get("forhold", {}).get("arbeid", 50.0))
-		var d: float = s["tomter"].size() * (0.4 + 0.6 * arbeid / 100.0) * (1.0 + 1.5 * ledig)
-		drag[s["id"]] = d
-		sum += d
-	var ut := {}
-	for id in drag:
-		ut[id] = roundi(nye * drag[id] / maxf(0.001, sum))
-	return ut
+		var kap := kapasitet(m, s) + planlagt_plass(m, s)
+		var ledig_bolig := clampf((kap - float(s["folk"])) / maxf(1.0, kap), 0.0, 1.0)
+		var ledig_tomt := float(antall(s, "lokke")) / tomter
+		var arbeid := float(s.get("forhold", {}).get("arbeid", 50.0)) / 100.0
+		var grunn := 1.0 if er_tilflytterstrok(m, s) else float(m.regler_folk.get("tiltrekning_ovrige_strok", 0.55))
+		vekter[s["id"]] = grunn * sqrt(tomter) * (0.15 + 0.60 * sqrt(ledig_bolig) + 0.25 * ledig_tomt + 0.15 * arbeid)
+	return fordel_helt(nye, vekter)
 
 
 ## Hvor mange det ikke blir plass til i strøket etter neste periode.
 static func mangler(m: Bymodell, s: Dictionary, fordelt: Dictionary) -> int:
-	if m.periode >= m.siste_periode or not er_tilflytterstrok(m, s):
+	if m.periode >= m.siste_periode or m.slutt != "":
 		return 0
 	return maxi(0, int(s["folk"]) + int(fordelt.get(s["id"], 0)) - kapasitet(m, s) - planlagt_plass(m, s))
 
@@ -130,23 +148,18 @@ static func neste(m: Bymodell) -> Dictionary:
 			if t["bygg"] == "byggetomt":
 				t["bygg"] = t["type"]
 				privat += 1
-	var fyll_andre := float(m.regler_folk["fylt_ved_start"]["andre"])
 	for s in m.strok:
-		if er_tilflytterstrok(m, s):
-			s["folk"] += int(fordelt.get(s["id"], 0))
-		else:
-			s["folk"] = maxi(int(s["folk"]), roundi(kapasitet(m, s) * fyll_andre))
+		s["folk"] += int(fordelt.get(s["id"], 0))
 	var arbeid: Dictionary = m.regler_folk["arbeid"]
 	m.privat_arbeid += (folk_totalt(m) - for_totalt) * float(arbeid["andel_i_arbeid"]) * float(arbeid["privat_dekning_av_nye"])
 	if m.periode == int(arbeid["krakk_periode"]):
 		m.privat_arbeid *= 1.0 - float(arbeid["krakk_tap"])
 	var slum := {}
 	for s in m.strok:
-		if er_tilflytterstrok(m, s):
-			var antall_nye := _dann_slum(m, s)
-			if antall_nye > 0:
-				slum[s["navn"]] = antall_nye
-	Livskvalitet.beregn_alle(m)
+		var antall_nye := _dann_slum(m, s)
+		if antall_nye > 0:
+			slum[s["navn"]] = antall_nye
+	m.beregn()
 	planlegg(m)
 	return {"tilflyttere": nye, "privat": privat, "slum": slum}
 
@@ -154,7 +167,7 @@ static func neste(m: Bymodell) -> Dictionary:
 ## Bor det for mange i strøket, tar folk til seg de ytterste ledige tomtene.
 ## Er alt bygget ut, forfaller trehuskvartalene.
 static func _dann_slum(m: Bymodell, s: Dictionary) -> int:
-	var toleranse := float(m.regler_folk["slum_toleranse"])
+	var toleranse := float(m.regler_folk["slum_toleranse"]) + Innovasjon.sum(m, "slum_toleranse")
 	var nye := 0
 	while float(s["folk"]) > kapasitet(m, s) * toleranse:
 		var tomt := _slumtomt(s)

@@ -1,0 +1,105 @@
+{
+  "res://art/hendelseskort/historiske/fyrstikkstreik.jpg": {
+    "bildetekst": "Opprop til støttemøte for fyrstikkarbeiderne, 1889.",
+    "opphav": "Ukjent opphav. Skannet av Jakro64.",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Fyrstikkarbeiderstreiken.jpg"
+  },
+  "res://art/hendelseskort/historiske/oscar.jpg": {
+    "bildetekst": "Oscar II i 1905.",
+    "opphav": "Pressens Bild",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Oscar_II_of_Sweden_1905.jpg"
+  },
+  "res://art/hendelseskort/historiske/storting_7_juni.jpg": {
+    "bildetekst": "Stortingsmøtet 7. juni 1905. Statsminister Michelsen leser opp regjeringens meddelelse. Fargelagt fotografi.",
+    "opphav": "Frederik Hilfling-Rasmussen",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Stortingets_m%C3%B8te_7._juni_1905.jpg"
+  },
+  "res://art/hendelseskort/historiske/stockholm_1905.jpg": {
+    "bildetekst": "Demonstrasjon til støtte for kongehuset i Stockholm etter Stortingets vedtak, 1905.",
+    "opphav": "Ukjent fotograf / Nordiska museet, NMA.0034899",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Demonstration_f%C3%B6r_Konungahuset_efter_det_att_norska_stortinget_beslutat_om_unionens_uppl%C3%B6sning_1905%2C_Stockholm_-_Nordiska_Museet_-_NMA.0034899.jpg"
+  },
+  "res://art/hendelseskort/historiske/augustavstemning.jpg": {
+    "bildetekst": "Kristiania 13. august 1905.",
+    "opphav": "Narve Skarpmoen / Nasjonalbiblioteket",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Fra_Den_13_august_1905_-_no-nb_digifoto_20160418_00087_NB_NS_NM_10006.jpg"
+  },
+  "res://art/hendelseskort/historiske/qvam.jpg": {
+    "bildetekst": "Portrett av Fredrikke Marie Qvam.",
+    "opphav": "Nasjonalbiblioteket",
+    "lisens": "Ingen kjente opphavsrettsbegrensninger",
+    "lisens_url": "https://www.flickr.com/commons/usage/",
+    "side": "https://commons.wikimedia.org/wiki/File:Portrett_av_Fredrikke_Qvam_(6276082480).jpg"
+  },
+  "res://art/hendelseskort/historiske/karlstad.jpg": {
+    "bildetekst": "De norske og svenske delegasjonene i Karlstad 23. september 1905.",
+    "opphav": "K. Nyström / Hvar 8 Dag",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Unionsuppl%C3%B6sningen_sverige_norge_Karlstadkonventionen_den_23_september_1905.jpg"
+  },
+  "res://art/hendelseskort/historiske/flagget.jpg": {
+    "bildetekst": "Norsk flagg uten unionsmerket heises på Akershus i 1905.",
+    "opphav": "Anders Beer Wilse / DEXTRA Photo, Norsk Teknisk Museum",
+    "lisens": "CC BY-SA 3.0 NO",
+    "lisens_url": "https://creativecommons.org/licenses/by-sa/3.0/no/",
+    "side": "https://commons.wikimedia.org/wiki/File:Rene_flagget_heises_Akershus_DEX_W_00026.jpg"
+  },
+  "res://art/hendelseskort/historiske/kongeinntoget.jpg": {
+    "bildetekst": "Christian Michelsen tar imot Haakon og Olav om bord på Heimdal 25. november 1905.",
+    "opphav": "Frederik Hilfling-Rasmussen / Nasjonalbiblioteket",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Michelsen_Haakon_1905.jpg"
+  },
+  "res://art/hendelseskort/historiske/kongeeden.jpg": {
+    "bildetekst": "Haakon VII avlegger ed i Stortinget 27. november 1905.",
+    "opphav": "Severin Worm-Petersen / Oslo Museum, OB.A5031",
+    "lisens": "CC BY 3.0",
+    "lisens_url": "https://creativecommons.org/licenses/by/3.0/",
+    "side": "https://commons.wikimedia.org/wiki/File:Severin_Worm-Petersen_Haakon_VIIs_edsavleggelse_i_1905_OB.A5031.jpg"
+  },
+  "res://art/hendelseskort/historiske/rogstad.jpg": {
+    "bildetekst": "Anna Rogstad på Stortinget, fotografert 19. mars 1911.",
+    "opphav": "Anders Beer Wilse / Nasjonalbiblioteket, blds_05073",
+    "lisens": "CC BY 2.0",
+    "lisens_url": "https://creativecommons.org/licenses/by/2.0/",
+    "side": "https://commons.wikimedia.org/wiki/File:Portrett_av_Anna_Rogstad_p%C3%A5_Stortinget%2C_19._mars_1911.jpg"
+  },
+  "res://art/hendelseskort/historiske/seilduk.jpg": {
+    "bildetekst": "Vannturbin ved Christiania Seildugsfabrik, fotografert i 1906.",
+    "opphav": "Anders Beer Wilse / Oslo Museum, OB.Y4264",
+    "lisens": "CC BY 3.0",
+    "lisens_url": "https://creativecommons.org/licenses/by/3.0/",
+    "side": "https://commons.wikimedia.org/wiki/File:Water_turbine_at_Christiania_Seildugsfabrik.jpg"
+  },
+  "res://art/hendelseskort/historiske/kart_1887.jpg": {
+    "bildetekst": "Oversiktskart over Kristiania, 1887.",
+    "opphav": "Ukjent karttegner / Oslo byarkiv",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Oslo_kommune_byarkivet%2C_oversiktskart_1887_300_hele.jpg"
+  },
+  "res://art/hendelseskort/historiske/wilse_seattle.jpg": {
+    "bildetekst": "Biblioteket i Seattle, omkring 1899.",
+    "opphav": "Anders Beer Wilse / Museum of History and Industry, MOHAI 903",
+    "lisens": "Offentlig eie",
+    "side": "https://commons.wikimedia.org/wiki/File:Seattle_Public_Library%2C_Seattle%2C_ca_1899_(MOHAI_903).jpg"
+  },
+  "res://art/hendelseskort/historiske/bergensbanen.jpg": {
+    "bildetekst": "Åpningstoget på Finse 29. november 1909. Beskåret arkivfoto.",
+    "opphav": "Anders Beer Wilse / Norsk Folkemuseum, NF.W10873",
+    "lisens": "CC0",
+    "lisens_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "side": "https://commons.wikimedia.org/wiki/File:Bergensbanen_1909_km302_Finse_NF.W10873_(cropped).jpg"
+  },
+  "res://art/hendelseskort/historiske/paris.jpg": {
+    "bildetekst": "Besøkende og fotograf ved Champ de Mars under verdensutstillingen i Paris, 1900.",
+    "opphav": "Brooklyn Museum Archives",
+    "lisens": "Ingen kjente opphavsrettsbegrensninger",
+    "lisens_url": "https://www.flickr.com/commons/usage/",
+    "side": "https://commons.wikimedia.org/wiki/File:Paris_Exposition_Champ_de_Mars%2C_Paris%2C_France%2C_1900.jpg"
+  }
+}

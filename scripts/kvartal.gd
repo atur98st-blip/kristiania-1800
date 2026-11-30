@@ -10,6 +10,8 @@ const VEGG := {
 	"villa": ["e8dcc0", "d9c08f", "c8cdb8", "e2cfae"],
 	"fabrikk": ["8e4331", "7d3c2e"],
 	"slum": ["6f5a45", "807060", "5f5348", "8a6a4c"],
+	"arbeiderbolig": ["d6a95a", "c9964e", "e0b868"],
+	"hageby": ["efe6cc", "b9584a", "d8c58e", "9fb0a2"],
 }
 const TAK := {
 	"mur": ["5c5a58", "6a4b3c", "4f5258"],
@@ -18,6 +20,8 @@ const TAK := {
 	"villa": ["4d5560", "7c4434"],
 	"fabrikk": ["3f3a38"],
 	"slum": ["38302b", "55402f", "423f3a"],
+	"arbeiderbolig": ["4c5158", "5a4f48"],
+	"hageby": ["8c4634", "7a3c30", "5a5e64"],
 }
 
 
@@ -64,6 +68,21 @@ static func lag(type: String, fro: int) -> Dictionary:
 			hus.append(_hus(rng, type, Rect2(-0.42, -0.20, 0.66, 0.40), 3.8, 0.7))
 			hus.append(_hus(rng, type, Rect2(-0.30, 0.24, 0.40, 0.18), 2.4, 0.6))
 			pynt.append({"hva": "pipe", "pos": Vector2(0.34, rng.randf_range(-0.15, 0.2)), "h": rng.randf_range(11.0, 14.0)})
+		"arbeiderbolig":
+			# Lyse, lave gårder rundt et grønt tun.
+			grunn = Color("a9ac7c")
+			hus.append(_hus(rng, type, Rect2(-0.43, -0.42, 0.86, 0.24), 4.2, 1.5))
+			hus.append(_hus(rng, type, Rect2(-0.43, -0.12, 0.22, 0.52), 3.8, 1.3))
+			hus.append(_hus(rng, type, Rect2(0.21, -0.12, 0.22, 0.52), 3.8, 1.3))
+			pynt.append({"hva": "tre", "pos": Vector2(0.0, 0.14), "r": 0.1})
+			pynt.append({"hva": "tre", "pos": Vector2(0.04, 0.34), "r": 0.08})
+		"hageby":
+			grunn = Color("9cb06e")
+			for plass in [Vector2(-0.34, -0.34), Vector2(0.1, -0.32), Vector2(-0.14, 0.12), Vector2(0.18, 0.18)]:
+				var r := Rect2(plass + Vector2(rng.randf_range(-0.03, 0.03), rng.randf_range(-0.03, 0.03)), Vector2(0.2, 0.2))
+				hus.append(_hus(rng, type, r, rng.randf_range(2.0, 2.4), 1.7))
+			for i in 4:
+				pynt.append({"hva": "tre", "pos": _kant(rng), "r": rng.randf_range(0.07, 0.1)})
 		"slum":
 			# Skur og påbygg uten orden, gjørme og klesvask mellom dem.
 			grunn = Color("75604a")

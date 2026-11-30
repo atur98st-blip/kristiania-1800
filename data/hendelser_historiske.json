@@ -1,0 +1,915 @@
+[
+  {
+    "id": "wilse_reiser_1884",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1884,
+    "strok": "vika",
+    "markor": "handel",
+    "bilde": "res://art/hendelseskort/historiske/wilse_seattle.jpg",
+    "tittel": "En billett over Atlanteren",
+    "tekst": "Noen år før spillet starter reiser Anders Beer Wilse fra Kristiania for å prøve lykken i Amerika. Han er én av mange som drar i en tid da dampskip og etablerte reiseruter binder norske havner til andre verdensdeler. Brev og løfter om arbeid gjør overfarten tenkelig for folk som aldri har vært utenlands. Utvandringen viser at byen både tar imot folk fra norske bygder og sender mennesker videre. Fotografiet er fra Wilses senere tid i Seattle.",
+    "kilde": {
+      "navn": "Nasjonalbiblioteket om den norske utvandringen",
+      "url": "https://www.nb.no/historier-fra-samlingen/wilse-fra-fattig-emigrant-til-kjendisfotograf/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg Wilse i arkivet",
+        "resultat": "Om noen år får byen nytte av erfaring han skaffer seg i USA."
+      }
+    ]
+  },
+  {
+    "id": "bykart_1887",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "aar": 1887,
+    "strok": "kvadraturen",
+    "markor": "melding",
+    "bilde": "res://art/hendelseskort/historiske/kart_1887.jpg",
+    "tittel": "Et kart over en voksende by",
+    "tekst": "Kartet fra 1887 viser gateløp, fabrikkområder og en by som allerede har vokst ut over den gamle Kvadraturen. Kristiania har utvidet grensene flere ganger, sist i 1878, og folk flytter hit for handel, håndverk og industri. Gårder bygges der folk har råd til å leie, og der utbyggerne får tak i tomter. Sammenlikn kartet med byen i spillet. Hvor ser det lettest ut å få plass til nye boliger, og hvor må folk reise for å arbeide?",
+    "kilde": {
+      "navn": "Oslo kommunes historiske folketall",
+      "url": "https://www.oslo.kommune.no/get-file/1126998/4aa5c26342aa900006bc043d662b8f43acc5c47c147b1ce1d0809c061a73b2fc"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Legg kartet i journalen",
+        "resultat": "Du kan åpne kartbildet igjen fra saken eller finne originalen under Kilder."
+      }
+    ]
+  },
+  {
+    "id": "ullevaal_1887",
+    "fortelling": "Helse bak fasaden",
+    "aar": 1887,
+    "strok": "st_hanshaugen",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/distriktslege.jpg",
+    "tittel": "Ullevål åpner for epidemipasienter",
+    "tekst": "Kristiania tar i bruk epidemilasarettet på Ullevål. Egen isolasjon kan begrense smitten fra pasienter som trenger behandling. Bymyndighetene må også ta stilling til forholdene der folk bor. Når mange deler vannpost, toalett og gårdsrom, angår renhold og vannforsyning flere husholdninger samtidig. Kortet kommer til bystyret. Bildet er Christian Krohgs maleri av en syk pike fra 1881.",
+    "kilde": {
+      "navn": "Oslo byarkiv om helse og sanitære forhold",
+      "url": "https://www.oslo.kommune.no/OBA/tobias/pdf_arkiv/Tob1999-4.PDF"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Se helse som en kommunal oppgave",
+        "resultat": "I løpet av spillet kan det komme egne saker fra gårder med dårlige sanitærforhold."
+      }
+    ]
+  },
+  {
+    "id": "fyrstikkstreiken_1889",
+    "fortelling": "Arbeidernes by",
+    "aar": 1889,
+    "strok": "gronland",
+    "markor": "uro",
+    "bilde": "res://art/hendelseskort/historiske/fyrstikkstreik.jpg",
+    "tittel": "Fyrstikkarbeiderne legger ned arbeidet",
+    "tekst": "Høsten 1889 streiker kvinnelige fyrstikkarbeidere ved fabrikkene på Bryn og Grønvold. De protesterer mot blant annet lave lønninger og bøter. Støttemøter i Kristiania gjør konflikten kjent for flere enn dem som arbeider på fabrikkene. Det trykte oppropet på bildet forteller hvem som vil mobilisere støtte og hvor de vil samle folk. Du får et spørsmål i byen. Skal en kommunal kontakt legge til rette for at arbeiderne selv blir hørt, eller hente inn opplysninger først?",
+    "kilde": {
+      "navn": "Støtteopprop fra fyrstikkarbeiderstreiken",
+      "url": "https://commons.wikimedia.org/wiki/File:Fyrstikkarbeiderstreiken.jpg"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "arbeidere",
+        "tekst": "Hør arbeiderne på et møte",
+        "resultat": "I ditt spill forteller arbeiderne direkte om arbeidsvilkår og bøter.",
+        "folge": "Åpner et kort om støtte og organisering."
+      },
+      {
+        "id": "rapporter",
+        "tekst": "Be om opplysninger fra flere hold",
+        "resultat": "I ditt spill får du to beskrivelser av samme arbeidskonflikt.",
+        "folge": "Åpner et kort om hvem som får prege referatet."
+      }
+    ]
+  },
+  {
+    "id": "forslag_1890",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1890,
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/qvam.jpg",
+    "tittel": "Kravet om stemmerett når Stortinget",
+    "tekst": "I juni 1890 behandler Stortinget et forslag om stemmerett for kvinner. Kvinnestemmerettsforeningen har samlet tusenvis av underskrifter. Forslaget får støtte i salen, men blir nedstemt. Mange av dem som ber om en stemme har allerede erfaring med skole, yrkesliv og foreningsarbeid. For en kommune som bygger skoler, veier og vannledninger er spørsmålet konkret. Hvem skal kunne velge dem som bestemmer hvor pengene brukes?",
+    "kilde": {
+      "navn": "Stortingets oversikt over stemmerettskampen",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/kvinnestemmerett/stemmerettskampen-18901913/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Arkiver kravet",
+        "resultat": "Kravet om stemmerett kommer tilbake i flere omganger."
+      }
+    ],
+    "kartsted": "stortinget"
+  },
+  {
+    "id": "elektrisk_lys_1892",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1892,
+    "strok": "vika",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/brolegging.jpg",
+    "tittel": "Elektrisk lys i sentrum",
+    "tekst": "Byens kullfyrte elektrisitetsverk settes i drift i 1892. Noen sentrale plasser og gater får elektriske lykter, mens gass og olje fremdeles lyser opp store deler av byen. Teknologi som er utviklet og prøvd i andre land, blir del av Kristianias gatebilde. Strøm koster, og nettet må bygges ut. En velstående gate, en fabrikk og en trang bakgård kan derfor oppleve moderniseringen på svært ulikt tidspunkt.",
+    "kilde": {
+      "navn": "Oslo byarkiv om elektrisitet i Kristiania",
+      "url": "https://www.oslo.kommune.no/OBA/tobias/pdf_arkiv/Tob2005_1.pdf"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Se hvor lyset kommer først",
+        "resultat": "Elektrisitet gjør også en annen type sporvei mulig."
+      }
+    ]
+  },
+  {
+    "id": "blaatrikken_1894",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1894,
+    "strok": "kvadraturen",
+    "markor": "handel",
+    "bilde": "res://art/innovasjoner/elektrisk_trikk.jpg",
+    "tittel": "Den elektriske trikken går fra Jernbanetorget",
+    "tekst": "I 1894 åpner Kristiania Elektriske Sporvei linjen fra Jernbanetorget mot Majorstuen, med en avstikker til Skarpsno. Vognene går på strøm, og det private selskapet må ha trafikk nok til å dekke driften. En trikkelinje kan åpne nye steder å bo for dem som har råd til billetten. I bystyret i spillet kommer det et spørsmål om neste forbindelse. Skal en fortsettelse først og fremst gi flere boligtomter eller kortere vei fra arbeiderstrøk til jobb?",
+    "kilde": {
+      "navn": "Oslo kommune om sporveiens historie",
+      "url": "https://www.oslo.kommune.no/get-file/1127000/f3476f638f91dc8825d25a118e68a96dcf18943766e2af609cfb5014808dcd44"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "vest",
+        "tekst": "Utred en forbindelse ved Majorstuen",
+        "resultat": "I ditt spill ber kommunen om et forslag som kan gjøre det lettere å bo utenfor den tette byen.",
+        "folge": "Åpner en oppfølgingssak med et forslag ved Majorstuen."
+      },
+      {
+        "id": "ost",
+        "tekst": "Utred en forbindelse fra Grønland",
+        "resultat": "I ditt spill ber kommunen om et forslag rettet mot arbeidsreiser fra østsiden.",
+        "folge": "Åpner en oppfølgingssak med et forslag på Grønland."
+      }
+    ],
+    "kartsted": "ostbanen"
+  },
+  {
+    "id": "konsulat_1895",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1895,
+    "dato": "1895-06-07",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/oscar.jpg",
+    "tittel": "Egne konsuler for norsk skipsfart",
+    "tekst": "Norge har eget storting og egen regjering, men deler konge og utenrikspolitikk med Sverige. Konsuler i utenlandske havner hjelper blant annet sjøfolk og rederier. Norske skipsfartsinteresser vil ha et konsulatvesen som først og fremst kjenner deres behov. I 1895 velger Stortinget å gå inn i nye forhandlinger. For en havneby som Kristiania handler saken både om arbeid og handel og om hvem som har myndighet til å tale for Norge.",
+    "kilde": {
+      "navn": "Stortinget om konsulatsaken",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/stortinget-og-unionen-med-sverige/i-unionen/konsulatsaken/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Les om hvorfor konsulene betyr noe",
+        "resultat": "Saken ligger i journalen. I 1905 kommer det nye meldinger om forholdet til Sverige."
+      }
+    ]
+  },
+  {
+    "id": "holm_1898",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1898,
+    "strok": "majorstuen",
+    "markor": "handel",
+    "bilde": "res://art/innovasjoner/forstadsbane.jpg",
+    "tittel": "Ut av byen med Holmenkollbanen",
+    "tekst": "Den nye forstadsbanen går fra Majorstuen til Besserud fra 1898. Den gir lettere adgang til marka, men påvirker også hvor det blir attraktivt å bygge boliger. Fra en stasjon kan en pendler bo et stykke unna arbeidsplassen. Med en dårlig forbindelse eller en for dyr billett blir den samme boligen mindre aktuell. Kartet i spillet lar deg undersøke forskjellen mellom hvor det er byggeplass og hvor byens arbeidsplasser faktisk ligger.",
+    "kilde": {
+      "navn": "Oslo kommune om sporveiens historie",
+      "url": "https://www.oslo.kommune.no/get-file/1127000/f3476f638f91dc8825d25a118e68a96dcf18943766e2af609cfb5014808dcd44"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Se transport og bosetting i sammenheng",
+        "resultat": "Forbindelsen til forstedene kan endre byens boligmarked over flere år."
+      }
+    ]
+  },
+  {
+    "id": "menn_1898",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1898,
+    "strok": "hammersborg",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/bystyremoter.jpg",
+    "tittel": "Flere menn får stemmerett",
+    "tekst": "Stortinget fjerner de gamle økonomiske stemmerettskravene for menn. Reformen gir mange flere menn adgang til stortingsvalg. Samtidig blir stemmeretten suspendert for personer som mottar fattigunderstøttelse. I Kristiania kan to arbeidere bo i samme gate og ha forskjellige politiske rettigheter hvis den ene har trengt offentlig hjelp. Utvidelsen av stemmeretten gir dermed både flere velgere og et nytt skille å være oppmerksom på.",
+    "kilde": {
+      "navn": "Stortingsarkivet om fattigdom og stemmerett",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/stemmerettsjubileet-2019/fattigdom-stemmerett/artikkel-om-stemmerettens-historie/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Se hvem reformen omfatter",
+        "resultat": "Flere kan stemme ved nasjonale valg, mens fattigunderstøttede fortsatt kan miste stemmeretten."
+      }
+    ]
+  },
+  {
+    "id": "krakket_1899",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "aar": 1899,
+    "strok": "kvadraturen",
+    "markor": "uro",
+    "bilde": "res://art/innovasjoner/leiegarder.jpg",
+    "tittel": "Krakk i Kristiania",
+    "tekst": "På 1890-tallet bygges det leiegårder i raskt tempo. Grunn og bygninger kjøpes med forventning om at verdien skal stige, ofte med lånte penger. I 1899 brister mye av optimismen. Byggeaktiviteten stanser opp og flere banker får alvorlige problemer. En kreditor, en arbeidsledig murer og en leieboer opplever det samme krakket fra hver sin side. Du må velge hva kommunen først skal undersøke. Arbeid som forsvinner eller gårder som står tomme?",
+    "kilde": {
+      "navn": "Norges Bank om Kristianiakrakket i 1899",
+      "url": "https://www.norges-bank.no/tema/Om-Norges-Bank/historie/norges-banks-historie/e3-artikkel2/1899-/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "arbeid",
+        "tekst": "Undersøk følgene for bygningsarbeiderne",
+        "resultat": "I ditt spill vil murerne forklare hvordan bortfallet av arbeid rammer husstandene.",
+        "folge": "Åpner en senere sak fra arbeidere som står uten oppdrag."
+      },
+      {
+        "id": "boliger",
+        "tekst": "Kartlegg tomme boliger og husleie",
+        "resultat": "I ditt spill undersøker kommunen hvilke gårder som står tomme og hvem som har råd til dem.",
+        "folge": "Åpner en senere sak om leiegårder som kan stå tomme mens boliger mangler."
+      }
+    ],
+    "tema": "okonomi"
+  },
+  {
+    "id": "landsorganisasjonen_1899",
+    "fortelling": "Arbeidernes by",
+    "aar": 1899,
+    "strok": "sagene",
+    "markor": "møte",
+    "bilde": "res://art/innovasjoner/motelokaler.jpg",
+    "tittel": "Lokale fagforeninger slår seg sammen",
+    "tekst": "I 1899 blir Arbeidernes faglige landsorganisasjon stiftet. En fagforening på ett verksted kan forhandle lokalt. Med en organisasjon på tvers av steder kan den også få støtte og dele erfaringer når et oppgjør blir vanskelig. Den første lederen, Hans Jensen, var dansk arbeidsinnvandrer. Arbeiderbevegelsen i Kristiania formes av folk som flytter inn, og av kontakter mellom fagmiljøer i Norge og utenfor landet.",
+    "kilde": {
+      "navn": "LOs tidslinje og bilder fra Arbeiderbevegelsens arkiv",
+      "url": "https://www.lo.no/folketshjorne/tidslinje/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg arbeidet videre fra verkstedene",
+        "resultat": "Organiseringen mellom arbeidsplasser får betydning for hvilke avtaler som kan inngås."
+      }
+    ]
+  },
+  {
+    "id": "paris_1900",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1900,
+    "strok": "kvadraturen",
+    "markor": "melding",
+    "bilde": "res://art/hendelseskort/historiske/paris.jpg",
+    "tittel": "Levende bilder fra verdensutstillingen",
+    "tekst": "På verdensutstillingen i Paris i 1900 ser publikum nye maskiner, bygninger og varer fra mange land. Amerikanske filmfolk tar opp scener fra utstillingen. De levende bildene gjør det mulig for folk andre steder å få en forestilling om utstillingen uten å reise dit. De ser samtidig bare de utsnittene fotografen velger. Når kino blir et fast tilbud i Kristiania noen år senere, åpner det en ny måte å oppleve steder utenfor byen på.",
+    "kilde": {
+      "navn": "Library of Congress om film fra verdensutstillingen",
+      "url": "https://www.loc.gov/item/00694172/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg filmen inn i byen",
+        "resultat": "Det kommer en egen sak om kino i Kristiania."
+      }
+    ]
+  },
+  {
+    "id": "wilse_tilbake_1900",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1900,
+    "strok": "vika",
+    "markor": "handel",
+    "bilde": "res://art/hendelseskort/historiske/wilse_seattle.jpg",
+    "tittel": "Wilse kommer tilbake med et kamera",
+    "tekst": "Seksten år etter at Anders Beer Wilse reiste ut, vender han tilbake til Norge. I USA har han arbeidet med oppmåling og blitt fotograf i Seattle. Erfaring, utstyr og arbeidsmåter beveger seg over Atlanteren sammen med ham. Han etablerer seg videre som fotograf her hjemme. Bildene hans blir senere brukt til å dokumentere byen. Som bestiller i ditt spill må du velge hva et slikt bildeoppdrag skal vise.",
+    "kilde": {
+      "navn": "Nasjonalbiblioteket om den norske utvandringen",
+      "url": "https://www.nb.no/historier-fra-samlingen/wilse-fra-fattig-emigrant-til-kjendisfotograf/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "gater",
+        "tekst": "Bestill bilder av gater og nye anlegg",
+        "resultat": "I ditt spill vil oppdraget vise hvordan transport og bygging forandrer byen.",
+        "folge": "Åpner en sak om hva et oversiktsbilde kan vise."
+      },
+      {
+        "id": "hus",
+        "tekst": "Bestill bilder med vekt på hverdagsliv",
+        "resultat": "I ditt spill vil oppdraget vise mennesker og forholdene de lever under.",
+        "folge": "Åpner en sak om hva og hvem fotografen får tilgang til."
+      }
+    ]
+  },
+  {
+    "id": "kommunevalg_1901",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1901,
+    "strok": "hammersborg",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/qvam.jpg",
+    "tittel": "Kvinner kommer inn i kommunepolitikken",
+    "tekst": "Kvinner får begrenset stemmerett ved kommunevalg. Valgadgangen avhenger av økonomiske vilkår, knyttet til skattbar inntekt eller formue, også gjennom ektefellen. Kvinner kan også velges, og Anna Rogstad blir valgt inn i Kristiania bystyre. En kvinne med fast lærerinntekt står annerledes enn en kvinne med løsarbeid. Når byen innkaller til et åpent møte om kommunale spørsmål, må du velge hvordan innbyggerne får vite om det.",
+    "kilde": {
+      "navn": "Stortingets oversikt over stemmerettskampen",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/kvinnestemmerett/stemmerettskampen-18901913/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "bredt",
+        "tekst": "Send innkalling gjennom flere foreninger",
+        "resultat": "I ditt spill får også arbeidsfolk og kvinner uten stemmerett høre om møtet.",
+        "folge": "Åpner en oppfølging om hvem som kommer til møtet."
+      },
+      {
+        "id": "manntall",
+        "tekst": "Send innkalling til dem i manntallet",
+        "resultat": "I ditt spill går invitasjonen til registrerte velgere. Andre ber om å slippe til.",
+        "folge": "Åpner en oppfølging om hvem som faller utenfor."
+      }
+    ]
+  },
+  {
+    "id": "fredspris_1901",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1901,
+    "dato": "1901-12-10",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/innovasjoner/brolegging.jpg",
+    "tittel": "Fredsprisen deles ut i Kristiania",
+    "tekst": "Svensken Alfred Nobels testament gir en komité valgt av Stortinget ansvaret for fredsprisen. Den første går til sveitseren Henry Dunant, som var med på å grunnlegge Røde Kors, og franskmannen Frédéric Passy, som jobbet for fredelig løsning av konflikter. Samtidig foregår de fleste andre Nobelutdelingene i Stockholm. Kristiania får en internasjonal rolle mens Norge fremdeles fører utenrikspolitikk i union med Sverige.",
+    "kilde": {
+      "navn": "Nobelstiftelsens historikk om fredsprisen",
+      "url": "https://www.nobelprize.org/prizes/themes/the-nobel-peace-prize-1901-2000/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Før prisutdelingen i journalen",
+        "resultat": "Fredsprisen gir et eksempel på internasjonalt samarbeid i en periode med økende spenning i unionen."
+      }
+    ]
+  },
+  {
+    "id": "kino_1904",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1904,
+    "strok": "vika",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/brolegging.jpg",
+    "tittel": "Kino åpner i Stortingsgata",
+    "tekst": "I 1904 åpner en fast kino i Stortingsgata. Levende bilder har før vært vist som attraksjon. Med et fast lokale kan publikum komme tilbake for et nytt program. Mange kan nå se korte fortellinger eller opptak fra steder de aldri har besøkt. Et kinoprogram kan fortelle noe om hva publikum ble tilbudt. For å vite hvem som faktisk kom, må du også undersøke billettpris og hvor forestillingen ble vist.",
+    "kilde": {
+      "navn": "Oslo byarkiv om elektrisitet i Kristiania",
+      "url": "https://www.oslo.kommune.no/OBA/tobias/pdf_arkiv/Tob2005_1.pdf"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Se hvordan byen får nyheter og underholdning",
+        "resultat": "Filmen hører hjemme i samme historie som tog, telegraf og annen kontakt med omverdenen."
+      }
+    ]
+  },
+  {
+    "id": "ledig_1905",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "aar": 1905,
+    "strok": "grunerlokka",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/leiegarder.jpg",
+    "tittel": "Ledige leiligheter, dyre alternativer",
+    "tekst": "Etter krakket har mange flyttet ut av Kristiania. Rundt 1905 står flere leiligheter ledige, ifølge Byarkivets gjennomgang. En ledig bolig løser likevel bare problemet for en familie hvis husleien kan betales og boligen ligger slik at de voksne kommer seg på arbeid. Krisen skapte ledighet i byggebransjen. Når veksten vender tilbake, blir begrenset nybygging og trangboddhet en ny utfordring.",
+    "kilde": {
+      "navn": "Oslo byarkiv om boligmangel og kommunal boligbygging",
+      "url": "https://www.oslo.kommune.no/OBA/tobias/tobiasartikler/pdf_arkiv/tobias2016.pdf"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Sammenlikn ledig plass og boliger folk har råd til",
+        "resultat": "Denne saken kan ses sammen med kommunens oppfølging av krakket."
+      }
+    ],
+    "tema": "okonomi"
+  },
+  {
+    "id": "konsulat_veto_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-05-27",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/oscar.jpg",
+    "tittel": "Kongen sier nei i Stockholm",
+    "tekst": "Stortinget har vedtatt en lov om et eget norsk konsulatvesen. I statsråd på Stockholms slott 27. mai nekter kong Oscar II å godkjenne loven. Den norske regjeringen leverer sin avskjed. Kongen vil ikke godta avskjeden, siden han sier at han ikke kan skaffe en ny regjering. Hvem kan da utøve kongens myndighet i Norge? Svaret får betydning langt utover den opprinnelige striden om skipsfarten.",
+    "kilde": {
+      "navn": "Stortingets møte 7. juni og vedtakets ordlyd",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/stortinget-og-unionen-med-sverige/ut-av-unionen/ordenes-makt--revolusjon-med-blyant/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg saken til Stortinget",
+        "resultat": "Neste melding kommer fra stortingssalen 7. juni."
+      }
+    ]
+  },
+  {
+    "id": "sjuende_juni_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-06-07",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/storting_7_juni.jpg",
+    "tittel": "Stortinget erklærer unionen oppløst",
+    "tekst": "På formiddagen samles Stortinget i Kristiania. Statsminister Christian Michelsen leser opp regjeringens meddelelse. Representantene vedtar enstemmig at regjeringen skal utøve kongens myndighet, fordi Oscar II har opphørt å fungere som norsk konge. Slik erklærer de unionen oppløst. Sverige godtar ikke vedtaket med det samme. Ute i gatene prøver folk å forstå om meldingen betyr en fredelig overgang, en ny forhandling eller fare for krig.",
+    "kilde": {
+      "navn": "Stortingets møte 7. juni og vedtakets ordlyd",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/stortinget-og-unionen-med-sverige/ut-av-unionen/ordenes-makt--revolusjon-med-blyant/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "opplesning",
+        "tekst": "Organiser opplesning i et bystrøk",
+        "resultat": "I ditt spill samles folk om vedtaksteksten på Grønland. Spørsmålene deres kommer tilbake som en egen sak.",
+        "folge": "Åpner en lokal oppfølging med innbyggere som har spørsmål."
+      },
+      {
+        "id": "trykk",
+        "tekst": "Send et oppslag til handelsfolkene",
+        "resultat": "I ditt spill får handelsfolkene et skriftlig oppslag. De ber om en avklaring om trafikken over grensen.",
+        "folge": "Åpner en lokal oppfølging ved Østbanen."
+      }
+    ],
+    "kartsted": "stortinget",
+    "vilkar": {
+      "etter": "konsulat_veto_1905"
+    }
+  },
+  {
+    "id": "svensk_svar_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-06-08",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/stockholm_1905.jpg",
+    "tittel": "Stockholm avviser vedtaket",
+    "tekst": "Kong Oscar II avviser å ta imot utsendinger fra Stortinget. Fra svensk side framstår 7. juni som et ensidig brudd med reglene for unionen. Det oppstår også demonstrasjoner til støtte for kongehuset i Stockholm. Kristianias aviser må forklare hvordan to land kan forstå det samme vedtaket så forskjellig. De neste månedene må Stortingets erklæring følges av politisk arbeid på begge sider av grensen.",
+    "kilde": {
+      "navn": "Stortingets møte 7. juni og vedtakets ordlyd",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/stortinget-og-unionen-med-sverige/ut-av-unionen/ordenes-makt--revolusjon-med-blyant/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Les den svenske reaksjonen",
+        "resultat": "Følg hvordan folkeavstemningen og forhandlingene endrer situasjonen."
+      }
+    ],
+    "kartsted": "ostbanen",
+    "vilkar": {
+      "etter": "sjuende_juni_1905"
+    }
+  },
+  {
+    "id": "august_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-08-13",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/augustavstemning.jpg",
+    "tittel": "Avstemningen om unionsoppløsningen",
+    "tekst": "Stemmeberettigede menn går til urnene for å godkjenne eller forkaste Stortingets beslutning. I hele landet blir det 368 208 ja-stemmer mot 184 nei. Kvinner kan ikke delta, selv om noen allerede har kommunal stemmerett. Fattigunderstøttelse kan dessuten stenge menn ute. Resultatet gir norske forhandlere et stort flertall å vise til. I byen foregår det samtidig en annen mobilisering, med underskriftslister i stedet for stemmesedler.",
+    "kilde": {
+      "navn": "Stortinget om folkeavstemningen",
+      "url": "https://undervisning.stortinget.no/historie/1905-ut-av-unionen/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Les begge former for deltakelse",
+        "resultat": "Underskriftsaksjonen har eget kort i fortellingen om stemmerett."
+      }
+    ],
+    "kartsted": "akershus",
+    "vilkar": {
+      "etter": "svensk_svar_1905"
+    }
+  },
+  {
+    "id": "underskrifter_1905",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1905,
+    "dato": "1905-08-13",
+    "strok": "hammersborg",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/qvam.jpg",
+    "tittel": "Underskrifter uten stemmesedler",
+    "tekst": "Kvinner får ikke stemme i folkeavstemningen om unionen. Landskvindestemmeretsforeningen, ledet av Fredrikke Marie Qvam, organiserer i stedet en landsomfattende aksjon. Listene går rundt på arbeidsplasser og ligger i blant annet butikker og avisekspedisjoner. Nær en kvart million underskrifter viser støtte til unionsbruddet og gjør det vanskeligere å overse kvinnenes politiske arbeid. I Kristiania får du spørsmål fra en komité om hvordan listene kan nå folk i en by der mange arbeider lange dager.",
+    "kilde": {
+      "navn": "Stortingsarkivet om underskriftsaksjonen",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/Kvinnestemmerett/underskriftsaksjonen1905/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "lister",
+        "tekst": "Hjelp komiteen med flere steder å skrive under",
+        "resultat": "I ditt spill hjelper kommunen med å gjøre de lokale listene lettere å nå.",
+        "folge": "Åpner en egen sak om hvordan innsamlingen gikk i bystrøket."
+      },
+      {
+        "id": "behold",
+        "tekst": "La komiteen drive innsamlingen selv",
+        "resultat": "I ditt spill ordner komiteen innsamlingen selv. Den nasjonale aksjonen finner sted.",
+        "folge": "Åpner en egen sak når komiteen vil levere inn listene."
+      }
+    ],
+    "vilkar": {
+      "etter": "svensk_svar_1905"
+    }
+  },
+  {
+    "id": "karlstad_start_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-08-31",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/karlstad.jpg",
+    "tittel": "Forhandlingene flyttes til Karlstad",
+    "tekst": "Delegasjoner møtes i den svenske byen Karlstad. Svenskene vil blant annet ha garantier for grensen og krever endringer ved norske grensefestninger. Norske forhandlere må veie forsvar og selvstyre mot muligheten for en avtale. I Kristiania kan det se ut som om saken er avgjort etter folkeavstemningen. Likevel må de to statene bli enige om hvordan de skal leve som naboer. Fotografiet er fra avslutningen av forhandlingene.",
+    "kilde": {
+      "navn": "Stortinget om forhandlingene i Karlstad",
+      "url": "https://www.stortinget.no/no/stortinget-og-demokratiet/historikk/stortinget-og-unionen-med-sverige/ut-av-unionen/forhandlinger-i-karlstad/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg forhandlingene",
+        "resultat": "Når avtalen er klar, kommer det et nytt telegram om vilkårene."
+      }
+    ],
+    "kartsted": "ostbanen",
+    "vilkar": {
+      "etter": "august_1905"
+    }
+  },
+  {
+    "id": "karlstad_avtale_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-09-23",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/karlstad.jpg",
+    "tittel": "Forhandlerne blir enige",
+    "tekst": "De norske og svenske delegasjonene blir enige i Karlstad. Avtalene omfatter blant annet en nøytral sone langs deler av grensen og ordninger for fredelig løsning av framtidige tvister. Norge går med på krav knyttet til grensefestningene. Det er et kompromiss som gir begge land konkrete forpliktelser. Avtalen må fortsatt behandles politisk hjemme. Hva kan en by som handler over grensen vinne på at oppgjøret skjer ved forhandling?",
+    "kilde": {
+      "navn": "Stortinget om forhandlingene i Karlstad",
+      "url": "https://www.stortinget.no/no/stortinget-og-demokratiet/historikk/stortinget-og-unionen-med-sverige/ut-av-unionen/forhandlinger-i-karlstad/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Før avtalen i journalen",
+        "resultat": "Neste milepæl er Sveriges formelle anerkjennelse."
+      }
+    ],
+    "kartsted": "ostbanen",
+    "vilkar": {
+      "etter": "karlstad_start_1905"
+    }
+  },
+  {
+    "id": "anerkjent_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-10-26",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/flagget.jpg",
+    "tittel": "Sverige anerkjenner norsk selvstendighet",
+    "tekst": "26. oktober anerkjenner Sverige Norge som selvstendig, og Oscar II gir avkall på den norske tronen. Stortingets vedtak i juni, det norske folkeavstemningsresultatet i august og høstens forhandlinger har gjort hver sin del av arbeidet. Kristiania er nå hovedstad i en stat som skal opptre på egne vegne i utlandet. Bildet av det norske flagget uten unionsmerket på Akershus viser hvordan bruddet også ble synlig i byen.",
+    "kilde": {
+      "navn": "Stortinget om unionsbruddet",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/stortinget-og-unionen-med-sverige/ut-av-unionen/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg spørsmålet om styreform",
+        "resultat": "Neste sak gjelder den danske prinsen Carl og spørsmålet om Norge skal fortsette som kongedømme."
+      }
+    ],
+    "kartsted": "akershus",
+    "vilkar": {
+      "etter": "karlstad_avtale_1905"
+    }
+  },
+  {
+    "id": "kongevalg_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-11-12",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/kongeinntoget.jpg",
+    "tittel": "Monarki eller republikk?",
+    "tekst": "12. og 13. november stemmer velgerne over om regjeringen skal be prins Carl av Danmark om å la seg velge til norsk konge. Et nei vil styrke republikanernes sak. Prins Carl vil ha støtte fra velgerne før han sier ja. Tilhengere peker blant annet på forbindelsene til Danmark og Storbritannia. Et klart flertall svarer ja, og Stortinget velger prinsen 18. november. Bildet viser den nye kongen ved ankomsten senere i måneden.",
+    "kilde": {
+      "navn": "Kongehuset om kongevalget i 1905",
+      "url": "https://www.kongehuset.no/historie/et-eget-norsk-kongehus/kongevalget-i-1905"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Les resultatet av den andre folkeavstemningen",
+        "resultat": "Stortinget har valgt prins Carl. Nå er Kristiania klar for kongefamiliens ankomst."
+      }
+    ],
+    "kartsted": "stortinget",
+    "vilkar": {
+      "etter": "anerkjent_1905"
+    }
+  },
+  {
+    "id": "kongeinntog_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-11-25",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/kongeinntoget.jpg",
+    "tittel": "Kongefamilien kommer til Kristiania",
+    "tekst": "Prins Carl har tatt navnet Haakon VII. Han går i land på Vippetangen sammen med dronning Maud og sønnen Olav. Folk møter familien ved havna og langs gatene. Sønnens og farens norske kongenavn knytter det nye kongehuset til norsk historie. Dronning Maud er britisk og kongen danskfødt. Det nye monarkiet blir dermed både et uttrykk for norsk selvstendighet og en forbindelse til andre land.",
+    "kilde": {
+      "navn": "Kongehusets biografi om Haakon VII",
+      "url": "https://www.kongehuset.no/historie/kongelige-etter-1905/kong-haakon-vii/biografi"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg kongefamilien inn i byen",
+        "resultat": "Neste sak handler om eden kongen skal avlegge til Grunnloven."
+      }
+    ],
+    "kartsted": "akershus",
+    "vilkar": {
+      "etter": "kongevalg_1905"
+    }
+  },
+  {
+    "id": "kongeeden_1905",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1905,
+    "dato": "1905-11-27",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/kongeeden.jpg",
+    "tittel": "Haakon VII avlegger ed i Stortinget",
+    "tekst": "To dager etter ankomsten avlegger Haakon VII ed til Grunnloven i stortingssalen. I juni brukte Stortinget Grunnlovens ordning for å forklare hvorfor regjeringen kunne overta kongens myndighet. Nå sverger en ny konge å følge den samme grunnloven. Kongen og dronningen krones i Trondheim sommeren 1906. For Kristiania er det nye kongehuset én synlig endring. Skipsfart, arbeidsliv og stemmerett fortsetter å fylle sakspapirene etter feiringen.",
+    "kilde": {
+      "navn": "Kongehuset om kongevalget i 1905",
+      "url": "https://www.kongehuset.no/historie/et-eget-norsk-kongehus/kongevalget-i-1905"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Arkiver forløpet fra 1905",
+        "resultat": "I journalen ligger både vedtaket 7. juni og avtalene som fulgte. Sammen viser de hvordan unionsbruddet ble gjennomført."
+      }
+    ],
+    "kartsted": "stortinget",
+    "vilkar": {
+      "etter": "kongeinntog_1905"
+    }
+  },
+  {
+    "id": "jernavtalen_1907",
+    "fortelling": "Arbeidernes by",
+    "aar": 1907,
+    "strok": "sagene",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/seilduk.jpg",
+    "tittel": "En tariffavtale på tvers av verksteder",
+    "tekst": "I 1907 kommer en landsomfattende tariffavtale for jernindustrien. En avtalt minstelønn gjør det vanskeligere for arbeidsgivere å sette arbeidsfolk opp mot hverandre for å presse lønnen ned. For verkstedene ved Akerselva er det en endring når vilkårene kan forhandles mellom større organisasjoner på begge sider. Bildet viser industri langs den samme elva. Turbinen er fra seilduksfabrikken, som tilhørte en annen bransje.",
+    "kilde": {
+      "navn": "LOs tidslinje og bilder fra Arbeiderbevegelsens arkiv",
+      "url": "https://www.lo.no/folketshjorne/tidslinje/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Sammenlikn streiken i 1889 og avtalen i 1907",
+        "resultat": "Sammenlikningen ligger i journalen. Hvem forhandler, og på hvilket nivå?"
+      }
+    ]
+  },
+  {
+    "id": "storting_stemme_1907",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1907,
+    "dato": "1907-06-14",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/rogstad.jpg",
+    "tittel": "Kvinner får begrenset stemmerett ved stortingsvalg",
+    "tekst": "I 1907 får kvinner som oppfyller økonomiske vilkår stemmerett og valgbarhet ved stortingsvalg. Det gir flere en formell plass i rikspolitikken etter mange år med foreningsarbeid og underskriftsaksjoner. Stemmeretten er fortsatt ulikt fordelt mellom kvinner. En familie kan ha bidratt til aksjonen i 1905 og likevel mangle stemmerett ved neste stortingsvalg. Bildet viser Anna Rogstad, som etter denne reformen senere ble valgt som vara.",
+    "kilde": {
+      "navn": "Stortingets oversikt over stemmerettskampen",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/kvinnestemmerett/stemmerettskampen-18901913/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Følg endringene i valgreglene",
+        "resultat": "Ved kommunevalg utvides kvinners stemmerett igjen i 1910."
+      }
+    ],
+    "kartsted": "stortinget"
+  },
+  {
+    "id": "integritet_1907",
+    "fortelling": "Fra unionsstrid til egen stat",
+    "aar": 1907,
+    "dato": "1907-11-02",
+    "strok": "kvadraturen",
+    "markor": "diplomati",
+    "bilde": "res://art/hendelseskort/historiske/kongeeden.jpg",
+    "tittel": "Egen utenrikspolitikk etter unionsbruddet",
+    "tekst": "Som selvstendig stat fører Norge egne forhandlinger om sikkerheten sin. Gjennom integritetstraktaten i 1907 inngår Norge en avtale med Storbritannia, Frankrike, Tyskland og Russland om å respektere norsk territoriell integritet. Avtalen viser hvorfor forholdet til andre land fortsatt er avgjørende etter 1905. En liten stat kan få anerkjennelse og forhandle på egne vegne, samtidig som egen sikkerhet avhenger av hva stormaktene er villige til å love.",
+    "kilde": {
+      "navn": "Stortingets register over traktatsaken",
+      "url": "https://www.stortinget.no/contentassets/48ef6b89475a4f028a380b139db3fe88/1901-1924.pdf"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Legg avtalen i journalen",
+        "resultat": "Sammenlikn hvem Norge måtte forhandle med før og etter 1905."
+      }
+    ],
+    "kartsted": "stortinget"
+  },
+  {
+    "id": "boligpress_1909",
+    "fortelling": "Byggeboom, krakk og boligmangel",
+    "aar": 1909,
+    "strok": "toyen",
+    "markor": "melding",
+    "bilde": "res://art/innovasjoner/byggeforskrifter.jpg",
+    "tittel": "Boligpresset vender tilbake",
+    "tekst": "Mot slutten av tiåret stiger folketallet igjen. Den private byggeaktiviteten har bremset etter krakket. Byarkivet forteller at boliger som Sunnhetskommisjonen tidligere hadde kjent ubeboelige, igjen ble tatt i bruk. Det øker presset på kommunen for å gripe inn. Velg hva du vil undersøke først i ditt spill. En familie kan trenge en plass med en gang, mens en varig løsning også må ta hensyn til tomter, arbeid og sanitærforhold.",
+    "kilde": {
+      "navn": "Oslo byarkiv om boligmangel og kommunal boligbygging",
+      "url": "https://www.oslo.kommune.no/OBA/tobias/tobiasartikler/pdf_arkiv/tobias2016.pdf"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "utbedre",
+        "tekst": "Sjekk om eksisterende gårder kan utbedres",
+        "resultat": "Sunnhetsarbeidet undersøker gårder folk allerede bor i.",
+        "folge": "Åpner et forslag om vann og avløp på Tøyen."
+      },
+      {
+        "id": "nybygg",
+        "tekst": "Undersøk annen plass til nye boliger",
+        "resultat": "Kommunen lager en oversikt over plass og arbeidsreiser.",
+        "folge": "Åpner en sammenlikning av å bygge nær arbeid eller nær ledige tomter."
+      }
+    ],
+    "tema": "okonomi"
+  },
+  {
+    "id": "bergensbanen_1909",
+    "fortelling": "Byen som knutepunkt",
+    "aar": 1909,
+    "dato": "1909-11-27",
+    "strok": "kvadraturen",
+    "markor": "handel",
+    "bilde": "res://art/hendelseskort/historiske/bergensbanen.jpg",
+    "tittel": "Bergensbanen knytter øst og vest sammen",
+    "tekst": "Jernbanen over fjellet gir en sammenhengende forbindelse mellom Kristiania og Bergen. Reisetid og frakt endres når mennesker og varer kan gå med tog hele veien. For Kristiania betyr en ny forbindelse både tilgang på kunder og leverandører andre steder og større trafikk gjennom egen by. En ny rute over fjellet kan føles langt unna en familie på Grønland. Likevel kan den påvirke både prisen på varer og hvilke jobber som finnes ved jernbanen.",
+    "kilde": {
+      "navn": "Bane NORs landsverneplan og jernbanehistorie",
+      "url": "https://www.banenor.no/contentassets/ae771adc1e734d2dade953123754ffb4/landsverneplan-for-jernbanens-kulturminner-feb.2024.pdf"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Sammenlikn Bergensbanen med trikken",
+        "resultat": "Begge endrer avstand i hverdagen, på hver sin skala."
+      }
+    ],
+    "kartsted": "ostbanen"
+  },
+  {
+    "id": "kommunevalg_1910",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1910,
+    "strok": "hammersborg",
+    "markor": "møte",
+    "bilde": "res://art/innovasjoner/bystyremoter.jpg",
+    "tittel": "Samme stemmerettsregler i kommunen",
+    "tekst": "I 1910 får kvinner stemmerett på samme vilkår som menn ved kommunevalg. Det økonomiske særkravet for kvinner faller bort. En større del av befolkningen kan nå påvirke saker om skole, boliger og helse gjennom valg av bystyre. Reglene ved stortingsvalg har ennå et eget skille, og fattigunderstøttelse kan fortsatt føre til at stemmeretten blir suspendert. Lokalt og nasjonalt demokrati utvides i forskjellig tempo.",
+    "kilde": {
+      "navn": "Stortingets oversikt over stemmerettskampen",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/Historikk/kvinnestemmerett/stemmerettskampen-18901913/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Arkiver reformen",
+        "resultat": "Sammenlikn hvem som kunne stemme i 1901, 1905 og 1910."
+      }
+    ]
+  },
+  {
+    "id": "rogstad_1911",
+    "fortelling": "Hvem får bestemme?",
+    "aar": 1911,
+    "dato": "1911-03-17",
+    "strok": "kvadraturen",
+    "markor": "møte",
+    "bilde": "res://art/hendelseskort/historiske/rogstad.jpg",
+    "tittel": "Anna Rogstad tar plass på Stortinget",
+    "tekst": "Kristiania-læreren Anna Rogstad møter som vararepresentant for Gamle Aker. Hun er den første kvinnen som møter på Stortinget. Hun har erfaring fra kvinnesaksarbeid, arbeidet for lærerinner og Kristianias bystyre. På dette tidspunktet kan ennå ikke alle kvinner stemme ved stortingsvalg. Det endres i 1913, da kvinner får stemmerett på samme vilkår som menn også nasjonalt. Begrensningen knyttet til fattigunderstøttelse blir stående til 1919.",
+    "kilde": {
+      "navn": "Stortinget om Anna Rogstad",
+      "url": "https://www.stortinget.no/no/Stortinget-og-demokratiet/kvinner-pa-stortinget/Anna-Rogstad/"
+    },
+    "verifisert": true,
+    "valg": [
+      {
+        "id": "les",
+        "tekst": "Før Rogstads første dag i journalen",
+        "resultat": "Journalen viser hvordan lokale verv, organisering og nasjonale reformer henger sammen."
+      }
+    ],
+    "kartsted": "stortinget"
+  }
+]
